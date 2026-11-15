@@ -1,11 +1,16 @@
 import uuid
-from typing import Any
+from typing import Any, Optional
 
 from app.api.controllers.base_controller import BaseController
 from app.api.deps import CurrentUser, CurrentWorkspace, SessionDep
-from app.api.models.note import Note, NoteCreate, NoteUpdate
+from app.api.models.enums import NoteRole, Status
+from app.api.models.note import Note, NoteCreate, NoteFavorite, NoteUpdate
+from app.api.models.owner import Owner
 from app.api.models.query import PaginationQuery, QueryResult
 from app.api.services.note_service import NoteService
+from app.api.services.note_share_service import NoteShareService
+from app.api.services.note_version_service import NoteVersionService
+from app.api.services.user_note_service import UserNoteService
 
 
 class NoteController(BaseController[Note, NoteCreate, NoteUpdate]):
@@ -17,10 +22,26 @@ class NoteController(BaseController[Note, NoteCreate, NoteUpdate]):
     ):
         super().__init__(Note, session, user, workspace)
         self.service = NoteService(session)
+        self.user_note_service = UserNoteService(session)
+
+    def get(self, id: uuid.UUID, filter_by_workspace=True) -> Any:
+        obj = self.service.get_details(id)
+        if filter_by_workspace:
+            self.service.check_read_permission(Owner(user_id=self.user.id, workspace=self.workspace), obj)
+        else:
+            self.service.check_read_permission(Owner(user_id=self.user.id), obj)
+
+        return obj
 
     def save(self, item_in: NoteCreate) -> Any:
         item_in.last_edit_by = self.user.id
-        return super().save(item_in)
+        obj = super().save(item_in)
+        return self.service.get_details(obj.id)
+
+    def favorite(self, item_in: NoteFavorite) -> Any:
+        obj = super().get(item_in.id)
+        self.user_note_service.favorite(obj.id, self.user.id, item_in.favorite)
+        return self.get(item_in.id)
 
     def duplicate(self, id: uuid.UUID) -> Note:
         note = super().get(id)
@@ -38,6 +59,21 @@ class NoteController(BaseController[Note, NoteCreate, NoteUpdate]):
             )
         )
 
+    def delete(self, id: uuid.UUID) -> Any:
+        self.service.update(id, {"status": Status.INACTIVE})
+        return None
+
+    def delete_permanently(self, id: uuid.UUID) -> Any:
+        note_share_service = NoteShareService(self.session)
+        note_version_service = NoteVersionService(self.session)
+
+        super().delete(id)
+        self.user_note_service.delete_note(id, self.user.id)
+        note_share_service.delete_note(id, self.user.id)
+        note_version_service.delete_by_note(id, self.user.id)
+
+        return None
+
     def query_my(self, query: PaginationQuery) -> QueryResult[Note]:
         """
         Query my notes in current workspace
@@ -47,10 +83,19 @@ class NoteController(BaseController[Note, NoteCreate, NoteUpdate]):
         query.condition["workspaceId"] = self.workspace_id
         return self.service.query_my(query, self.user.id)
 
-    def find_all_by_workspace(self) -> list:
+    def query_row(self, query: PaginationQuery) -> QueryResult[Note]:
+        """
+        Query row notes in current workspace
+        1. Note created by myself
+        2. Note shared by team
+        """
+        query.condition["role"] = NoteRole.DATA_ROW.value
+        return super().query(query)
+
+    def find_all_by_workspace(self, condition: Optional[dict[str, object]] = None) -> list:
         """
         Find all my notes in current workspace
         1. Note created by myself
         2. Note shared by team
         """
-        return self.service.find_all_by_workspace(self.user.id, self.workspace_id)
+        return self.service.find_all_by_workspace(self.user.id, self.workspace_id, condition)

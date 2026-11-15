@@ -1,16 +1,15 @@
 <template>
   <div class="gallery-tab">
-    <section>
-      <div class="group text-readable">Default</div>
-      <section class="pi-view-grid">
-        <template v-for="(item, key) in DefaultCovers" :key="key">
-          <div class="">
-            <cover-item :data="item" @click="onCover(item)" />
-          </div>
-        </template>
-      </section>
+    <div class="group text-readable">Default</div>
+    <section class="pi-view-grid">
+      <template v-for="(item, key) in DefaultCovers" :key="key">
+        <div class="">
+          <cover-item :data="item" @click="onCover(item)" />
+        </div>
+      </template>
     </section>
-    <section v-if="uploadCovers.length">
+
+    <template v-if="uploadCovers.length">
       <div class="group text-readable">Uploaded</div>
       <section class="pi-view-grid">
         <template v-for="(item, key) in uploadCovers" :key="key">
@@ -19,7 +18,7 @@
           </div>
         </template>
       </section>
-    </section>
+    </template>
   </div>
 </template>
 
@@ -71,7 +70,7 @@ onActivated(() => {
 .note-cover-manager .gallery-tab {
   //height: 600px;
 
-  .group {
+  .group:not(:first-child) {
     padding: 10px 0 0 0;
   }
 

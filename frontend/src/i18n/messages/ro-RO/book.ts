@@ -19,11 +19,11 @@ export default {
     underline: 'Subliniere'
   },
   annotationType: {
+    ai: 'Căutare AI',
     all: 'Toate',
     bookmark: 'Marcaj',
     highlight: 'Adnotare',
-    note: 'Nota',
-    search: 'Căutare AI'
+    note: 'Nota'
   },
   author: 'Autor',
   basicInfo: 'Informații de bază',

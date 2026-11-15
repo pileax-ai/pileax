@@ -72,7 +72,7 @@ class BookAnnotationRepository(BaseRepository[BookAnnotation]):
         filter_mapping = {
             BookAnnotation: ["note", "title", "chapter", "book_id", "type", "workspace_id", "user_id"],
         }
-        filters = DbHelper.build_filters(filter_mapping, condition)
+        filters = DbHelper.build_filters(filter_mapping, condition, dialect=self.dialect)
 
         # 1.2 or filter
         if title:
@@ -83,7 +83,7 @@ class BookAnnotationRepository(BaseRepository[BookAnnotation]):
                 "title__icontains": title_value,
             }
 
-            or_filter = DbHelper.build_or_filters(filter_mapping, or_condition)
+            or_filter = DbHelper.build_or_filters(filter_mapping, or_condition, dialect=self.dialect)
             if or_filter is not None:
                 filters.append(or_filter)
 

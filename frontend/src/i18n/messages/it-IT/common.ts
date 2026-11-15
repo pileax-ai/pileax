@@ -102,11 +102,13 @@ export default {
   cover: 'Copertina',
   coverList: 'Elenco delle copertine',
   create: 'Creare',
+  creator: 'Creatore',
   current: 'Attuale',
   custom: 'Costume',
   dashboard: 'Pannello di controllo',
   delete: 'Eliminare',
   deleteConfirm: 'Vuoi davvero eliminare questo elemento?',
+  deletePermanently: 'Elimina definitivamente',
   description: 'Descrizione',
   details: 'Dettagli',
   developer: 'Sviluppatore',
@@ -118,6 +120,8 @@ export default {
   download: 'Scaricamento',
   downloaded: 'Scaricato',
   edit: 'Modificare',
+  editIcon: 'Icona di modifica',
+  editTitle: 'Modifica titolo',
   email: 'E-mail',
   enable: 'Abilitare',
   expand: 'Espandere',
@@ -125,12 +129,15 @@ export default {
   favorite: 'Preferiti',
   file: 'File',
   fileSize: 'Dimensione del file',
+  filter: 'Filtro',
   formRules: {
     length: '{length} caratteri'
   },
   fullscreen: 'A schermo intero',
   fullscreenExit: 'Esci dalla modalità a schermo intero',
   general: 'Generale',
+  getStarted: 'Inizia',
+  getStartedWith: 'Inizia con',
   groupBy: {
     book: 'Per libro',
     type: 'Per tipologia'
@@ -140,11 +147,13 @@ export default {
     center: 'Centro assistenza',
     faq: 'Domande frequenti'
   },
+  hide: 'Nascondere',
   home: 'Casa',
   icon: 'Icona',
   image: 'Immagine',
   import: 'Importare',
   language: 'Lingua',
+  library: 'Biblioteca',
   like: 'Come',
   locales: {
     language: 'Lingua',
@@ -160,10 +169,12 @@ export default {
   moveDown: 'Spostarsi verso il basso',
   moveUp: 'Spostarsi verso l\'alto',
   name: 'Nome',
+  new: 'Nuovo',
   noShowAgain: 'Non mostrare più',
   ok: 'OK',
   open: 'Aprire',
   options: 'Opzioni',
+  page: 'Pagina',
   password: 'Password',
   pin: 'Spillo',
   profile: 'Profilo dell\'account',
@@ -176,6 +187,7 @@ export default {
   quickstart: 'Avvio rapido',
   readonly: 'Sola lettura',
   ready: 'Pronto',
+  recent: 'Recente',
   recommend: 'Consigliato',
   refresh: 'Aggiorna',
   remove: 'Rimuovere',
@@ -196,6 +208,7 @@ export default {
   signout: 'disconnessione',
   signup: 'Iscrizione',
   smartRename: 'Rinomina intelligente',
+  sort: 'Ordinare',
   sortBy: {
     note: 'Nota',
     pageNumber: 'Numero di pagina',
@@ -204,6 +217,7 @@ export default {
     recentRead: 'Lettura recente',
     title: 'Titolo'
   },
+  source: 'Fonte',
   status: 'Stato',
   statusOptions: {
     disabled: 'Disabile',
@@ -263,11 +277,13 @@ export default {
   toc: 'Indice dei contenuti',
   today: 'Oggi',
   toolkit: 'Kit di strumenti',
+  trash: 'Spazzatura',
   tray: {
     openApp: 'Apri PileaX',
     quit: 'Uscita'
   },
   type: 'Tipo',
+  typeToSearch: 'Digita per cercare',
   unstar: 'Preferito',
   update: 'Aggiornamento',
   updater: {

@@ -135,7 +135,7 @@ class WorkspaceBookRepository(BaseRepository[WorkspaceBook]):
             Book: ["author", "description", "extension", "isbn", "publisher", "subtitle", "title", "title_pinyin"],
             UserBook: ["reading_status", "is_removed", "is_physical"],
         }
-        filters = DbHelper.build_filters(filter_mapping, condition)
+        filters = DbHelper.build_filters(filter_mapping, condition, dialect=self.dialect)
 
         # 1.2 or filter
         if title:
@@ -154,7 +154,7 @@ class WorkspaceBookRepository(BaseRepository[WorkspaceBook]):
                 if DbHelper.is_pinyin(title_value):
                     or_condition["title_pinyin__icontains"] = title_value
 
-            or_filter = DbHelper.build_or_filters(filter_mapping, or_condition)
+            or_filter = DbHelper.build_or_filters(filter_mapping, or_condition, dialect=self.dialect)
             if or_filter is not None:
                 filters.append(or_filter)
 
@@ -211,7 +211,7 @@ class WorkspaceBookRepository(BaseRepository[WorkspaceBook]):
             UserBook: ["reading_status", "is_removed", "is_physical"],
             BookCollection: ["id", "name"],
         }
-        filters = DbHelper.build_filters(filter_mapping, condition)
+        filters = DbHelper.build_filters(filter_mapping, condition, dialect=self.dialect)
 
         default_uuid = "00000000-0000-0000-0000-000000000000"
         filters.append(WorkspaceBook.book_group_id != default_uuid)
@@ -233,7 +233,7 @@ class WorkspaceBookRepository(BaseRepository[WorkspaceBook]):
                 if DbHelper.is_pinyin(title_value):
                     or_condition["title_pinyin__icontains"] = title_value
 
-            or_filter = DbHelper.build_or_filters(filter_mapping, or_condition)
+            or_filter = DbHelper.build_or_filters(filter_mapping, or_condition, dialect=self.dialect)
             if or_filter is not None:
                 filters.append(or_filter)
 

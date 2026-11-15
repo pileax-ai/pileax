@@ -1,9 +1,20 @@
-from typing import Dict, Generic, List, Literal, Optional, TypeVar
+from typing import Dict, Generic, List, Literal, Optional, TypeVar, Union
 
 from pydantic import BaseModel, Field
 
 T = TypeVar("T")
-SortOrder = Literal["asc", "desc"]
+SortDirection = Literal["asc", "desc"]
+
+
+class SortItem(BaseModel):
+    field: str
+    direction: SortDirection
+
+
+SortInput = Union[
+    dict[str, SortDirection],
+    list[SortItem],
+]
 
 
 class PaginationQuery(BaseModel):
@@ -52,7 +63,7 @@ class PaginationQuery(BaseModel):
     pageIndex: int = Field(1, ge=1)
     pageSize: int = Field(10, ge=1)
     condition: Optional[Dict[str, object]] = Field(default_factory=dict)
-    sort: Optional[Dict[str, SortOrder]] = Field(default_factory=dict)
+    sort: Optional[SortInput] = Field(default_factory=dict)
 
 
 class QueryResult(BaseModel, Generic[T]):

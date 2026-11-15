@@ -102,11 +102,13 @@ export default {
   cover: 'Крышка',
   coverList: 'Список обложек',
   create: 'Создавать',
+  creator: 'Создатель',
   current: 'Текущий',
   custom: 'Обычай',
   dashboard: 'Панель управления',
   delete: 'Удалить',
   deleteConfirm: 'Вы уверены, что удалите этот элемент?',
+  deletePermanently: 'Удалить навсегда',
   description: 'Описание',
   details: 'Подробности',
   developer: 'Разработчик',
@@ -118,6 +120,8 @@ export default {
   download: 'Скачать',
   downloaded: 'Загружено',
   edit: 'Редактировать',
+  editIcon: 'значок редактирования',
+  editTitle: 'Изменить заголовок',
   email: 'Электронная почта',
   enable: 'Давать возможность',
   expand: 'Расширять',
@@ -125,12 +129,15 @@ export default {
   favorite: 'Избранное',
   file: 'Файл',
   fileSize: 'Размер файла',
+  filter: 'Фильтр',
   formRules: {
     length: '{length} символов'
   },
   fullscreen: 'Полноэкранный',
   fullscreenExit: 'Выйти из полноэкранного режима',
   general: 'Общий',
+  getStarted: 'Начните',
+  getStartedWith: 'Начните с',
   groupBy: {
     book: 'По книге',
     type: 'По типу'
@@ -140,11 +147,13 @@ export default {
     center: 'Центр поддержки',
     faq: 'Часто задаваемые вопросы'
   },
+  hide: 'Скрывать',
   home: 'Дом',
   icon: 'Икона',
   image: 'Изображение',
   import: 'Импорт',
   language: 'Язык',
+  library: 'Библиотека',
   like: 'Нравиться',
   locales: {
     language: 'Язык',
@@ -160,10 +169,12 @@ export default {
   moveDown: 'Спуститесь вниз',
   moveUp: 'Поднимитесь выше',
   name: 'Имя',
+  new: 'Новый',
   noShowAgain: 'Больше не показываться',
   ok: 'Хорошо',
   open: 'Открыть',
   options: 'Параметры',
+  page: 'Страница',
   password: 'Пароль',
   pin: 'Приколоть',
   profile: 'Профиль учетной записи',
@@ -176,6 +187,7 @@ export default {
   quickstart: 'Быстрый старт',
   readonly: 'Только для чтения',
   ready: 'Готовый',
+  recent: 'Недавний',
   recommend: 'Рекомендовать',
   refresh: 'Обновить',
   remove: 'Удалять',
@@ -196,6 +208,7 @@ export default {
   signout: 'выход',
   signup: 'Зарегистрироваться',
   smartRename: 'Умное переименование',
+  sort: 'Сортировка',
   sortBy: {
     note: 'Примечание',
     pageNumber: 'Номер страницы',
@@ -204,6 +217,7 @@ export default {
     recentRead: 'Недавно прочитанное',
     title: 'Заголовок'
   },
+  source: 'Источник',
   status: 'Статус',
   statusOptions: {
     disabled: 'Неполноценный',
@@ -263,11 +277,13 @@ export default {
   toc: 'Содержание',
   today: 'Сегодня',
   toolkit: 'Набор инструментов',
+  trash: 'Мусор',
   tray: {
     openApp: 'Открыть ПилеаХ',
     quit: 'Выход'
   },
   type: 'Тип',
+  typeToSearch: 'Введите текст для поиска',
   unstar: 'Не избранное',
   update: 'Обновлять',
   updater: {

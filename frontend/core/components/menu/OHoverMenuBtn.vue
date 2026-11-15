@@ -15,7 +15,7 @@
             :offset="offset"
             :persistent="persistent"
             :class="menuClass">
-      <div :style="{minWidth: minWidth}">
+      <div :style="{ minWidth: minWidth, maxWidth: maxWidth, maxHeight: maxHeight }">
         <q-list no-border link inset-delimiter
                 @mouseenter="enableHover && (listOver = true)"
                 @mouseleave="enableHover && (listOver = false)">
@@ -27,7 +27,7 @@
 </template>
 
 <script setup lang="ts">
-import { debounce } from 'quasar'
+import { debounce, QMenu } from 'quasar'
 import type { PropType} from 'vue'
 import { onActivated, onDeactivated, onMounted, ref, watch } from 'vue'
 
@@ -74,14 +74,13 @@ const props = defineProps({
       return [0, 8]
     }
   },
-  minWidth: {
-    type: String,
-    default: '160px'
-  },
   menuClass: {
     type: String,
     default: 'pi-menu'
-  }
+  },
+  minWidth: { type: String, default: '240px' },
+  maxWidth: { type: String, default: 'none' },
+  maxHeight: { type: String, default: 'none' },
 })
 
 const menu = ref(false)

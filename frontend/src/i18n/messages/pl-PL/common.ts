@@ -102,11 +102,13 @@ export default {
   cover: 'Okładka',
   coverList: 'Lista okładek',
   create: 'Tworzyć',
+  creator: 'Twórca',
   current: 'Aktualny',
   custom: 'Zwyczaj',
   dashboard: 'Panel',
   delete: 'Usuwać',
   deleteConfirm: 'Czy na pewno chcesz usunąć ten element?',
+  deletePermanently: 'Usuń trwale',
   description: 'Opis',
   details: 'Bliższe dane',
   developer: 'Wywoływacz',
@@ -118,6 +120,8 @@ export default {
   download: 'Pobierać',
   downloaded: 'Pobrano',
   edit: 'Redagować',
+  editIcon: 'Edytuj ikonę',
+  editTitle: 'Edytuj tytuł',
   email: 'E-mail',
   enable: 'Włączać',
   expand: 'Zwiększać',
@@ -125,12 +129,15 @@ export default {
   favorite: 'Ulubione',
   file: 'Plik',
   fileSize: 'Rozmiar pliku',
+  filter: 'Filtr',
   formRules: {
     length: '{length} znaków'
   },
   fullscreen: 'Pełny ekran',
   fullscreenExit: 'Wyjdź z trybu pełnoekranowego',
   general: 'Ogólny',
+  getStarted: 'Zacznij',
+  getStartedWith: 'Zacznij od',
   groupBy: {
     book: 'Według książki',
     type: 'Według typu'
@@ -140,11 +147,13 @@ export default {
     center: 'Centrum pomocy',
     faq: 'Często zadawane pytania'
   },
+  hide: 'Ukrywać',
   home: 'Dom',
   icon: 'Ikona',
   image: 'Obraz',
   import: 'Import',
   language: 'Język',
+  library: 'Biblioteka',
   like: 'Tak jak',
   locales: {
     language: 'Język',
@@ -160,10 +169,12 @@ export default {
   moveDown: 'Opuszczać',
   moveUp: 'Podnieść',
   name: 'Nazwa',
+  new: 'Nowy',
   noShowAgain: 'Nie pokazuj ponownie',
   ok: 'OK',
   open: 'Otwarte',
   options: 'Opcje',
+  page: 'Strona',
   password: 'Hasło',
   pin: 'Szpilka',
   profile: 'Profil konta',
@@ -176,6 +187,7 @@ export default {
   quickstart: 'Szybki start',
   readonly: 'Tylko do odczytu',
   ready: 'Gotowy',
+  recent: 'Ostatni',
   recommend: 'Polecić',
   refresh: 'Odświeżać',
   remove: 'Usunąć',
@@ -196,6 +208,7 @@ export default {
   signout: 'Wyloguj się',
   signup: 'Zapisać się',
   smartRename: 'Inteligentna zmiana nazwy',
+  sort: 'Sortować',
   sortBy: {
     note: 'Notatka',
     pageNumber: 'Numer strony',
@@ -204,6 +217,7 @@ export default {
     recentRead: 'Ostatnio przeczytane',
     title: 'Tytuł'
   },
+  source: 'Źródło',
   status: 'Status',
   statusOptions: {
     disabled: 'Wyłączony',
@@ -263,11 +277,13 @@ export default {
   toc: 'Spis treści',
   today: 'Dzisiaj',
   toolkit: 'Zestaw narzędzi',
+  trash: 'Śmieci',
   tray: {
     openApp: 'Otwórz PileaX',
     quit: 'Wyjście'
   },
   type: 'Typ',
+  typeToSearch: 'Wpisz, aby wyszukać',
   unstar: 'Nielubiane',
   update: 'Aktualizacja',
   updater: {

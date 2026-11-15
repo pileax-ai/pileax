@@ -1,5 +1,5 @@
 <template>
-  <q-btn class="o-copy-btn" :icon="icon" @click="onCopy">
+  <q-btn :icon="icon" @click="onCopy">
     <o-tooltip v-if="tooltip">
       {{tooltip}}
     </o-tooltip>
@@ -37,8 +37,3 @@ function onCopy() {
   }, 1000)
 }
 </script>
-
-<style lang="scss">
-.o-copy-btn {
-}
-</style>

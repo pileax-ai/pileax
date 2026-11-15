@@ -102,11 +102,13 @@ export default {
   cover: 'カバー',
   coverList: '表紙一覧',
   create: '作成する',
+  creator: 'クリエイター',
   current: '現在',
   custom: 'カスタム',
   dashboard: 'ダッシュボード',
   delete: '消去',
   deleteConfirm: 'このアイテムを削除してもよろしいですか?',
+  deletePermanently: '完全に削除',
   description: '説明',
   details: '詳細',
   developer: '開発者',
@@ -118,6 +120,8 @@ export default {
   download: 'ダウンロード',
   downloaded: 'ダウンロード済み',
   edit: '編集',
+  editIcon: '編集アイコン',
+  editTitle: 'タイトルを編集',
   email: 'メール',
   enable: '有効にする',
   expand: '拡大する',
@@ -125,12 +129,15 @@ export default {
   favorite: 'お気に入り',
   file: 'ファイル',
   fileSize: 'ファイルサイズ',
+  filter: 'フィルター',
   formRules: {
     length: '{length}文字'
   },
   fullscreen: '全画面表示',
   fullscreenExit: '全画面表示を終了',
   general: '一般的な',
+  getStarted: 'さあ始めましょう',
+  getStartedWith: '始めるには',
   groupBy: {
     book: '書籍による',
     type: 'タイプ別'
@@ -140,11 +147,13 @@ export default {
     center: 'ヘルプセンター',
     faq: 'よくある質問'
   },
+  hide: '隠れる',
   home: '家',
   icon: 'アイコン',
   image: '画像',
   import: '輸入',
   language: '言語',
+  library: '図書館',
   like: 'のように',
   locales: {
     language: '言語',
@@ -160,10 +169,12 @@ export default {
   moveDown: '下に移動',
   moveUp: '上に移動',
   name: '名前',
+  new: '新しい',
   noShowAgain: '再度表示しない',
   ok: 'わかりました',
   open: '開ける',
   options: 'オプション',
+  page: 'ページ',
   password: 'パスワード',
   pin: 'ピン',
   profile: 'アカウントプロフィール',
@@ -176,6 +187,7 @@ export default {
   quickstart: 'クイックスタート',
   readonly: '読み取り専用',
   ready: '準備ができて',
+  recent: '最近の',
   recommend: '推薦する',
   refresh: 'リフレッシュ',
   remove: '取り除く',
@@ -196,6 +208,7 @@ export default {
   signout: 'サインアウト',
   signup: 'サインアップ',
   smartRename: 'スマートな名前変更',
+  sort: '選別',
   sortBy: {
     note: '注記',
     pageNumber: 'ページ番号',
@@ -204,6 +217,7 @@ export default {
     recentRead: '最近読んだ本',
     title: 'タイトル'
   },
+  source: 'ソース',
   status: '状態',
   statusOptions: {
     disabled: '無効',
@@ -263,11 +277,13 @@ export default {
   toc: '目次',
   today: '今日',
   toolkit: 'ツールキット',
+  trash: 'ごみ',
   tray: {
     openApp: 'PileaXを開く',
     quit: '出口'
   },
   type: 'タイプ',
+  typeToSearch: '検索する',
   unstar: 'お気に入りを解除',
   update: 'アップデート',
   updater: {

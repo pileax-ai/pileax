@@ -1,20 +1,101 @@
+import itertools
 import re
 from collections import OrderedDict
 from typing import Any, Optional
 
 from pypinyin import Style, pinyin
 from pypinyin.core import lazy_pinyin
-from sqlalchemy.sql.elements import BinaryExpression
-from sqlmodel import SQLModel, func, or_
+from sqlalchemy import (
+    BinaryExpression,
+    Numeric,
+    Select,
+    String,
+    cast,
+    exists,
+    func,
+    literal,
+    or_,
+    select,
+    type_coerce,
+)
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
+from sqlalchemy.dialects.postgresql import TEXT as PG_TEXT
+from sqlmodel import SQLModel
 
-from app.api.models.query import SortOrder
+from app.api.models.base import JSONString
+from app.api.models.query import SortDirection, SortInput, SortItem
 from app.libs.helper import StringHelper
+
+_ARRAY_OPS = {"anyof", "noneof"}
+_je_seq = itertools.count()
 
 
 class DbHelper:
     @staticmethod
+    def _json_extract(column, path: list[str], dialect: str):
+        if dialect == "postgresql":
+            expr = cast(column, JSONB)
+            for key in path[:-1]:
+                expr = expr[key]
+            return expr[path[-1]].astext
+
+        json_path = "$" + "".join(f".{k}" for k in path)
+        if dialect == "mysql":
+            return func.json_unquote(func.json_extract(column, json_path))
+        return func.json_extract(column, json_path)
+
+    @staticmethod
+    def _array_overlaps(column, path: str, values: list, dialect: str):
+        if dialect == "postgresql":
+            jb = cast(column, JSONB)[path]
+            return jb.op("?|")(cast(ARRAY(PG_TEXT), [str(v) for v in values]))
+
+        if dialect == "mysql":
+            arr = func.json_array(*values)
+            return func.json_overlaps(func.json_extract(column, f"$.{path}"), arr)
+
+        alias = f"je_{next(_je_seq)}"
+        je = func.json_each(column, f"$.{path}").table_valued("value").alias(alias)
+        return exists(select(literal(1)).select_from(je).where(je.c.value.in_(values)))
+
+    @staticmethod
+    def _json_path_missing(column, path: str, dialect: str):
+        if dialect == "postgresql":
+            return or_(column.is_(None), ~cast(column, JSONB).op("?")(path))
+        if dialect == "mysql":
+            return or_(
+                column.is_(None),
+                ~func.json_contains_path(column, "one", f"$.{path}"),
+            )
+        # sqlite
+        return or_(
+            column.is_(None),
+            func.json_type(column, f"$.{path}").is_(None),
+        )
+
+    @staticmethod
+    def _json_array_filter(column, path: str, op: str, value, dialect: str):
+        values = list(value) if isinstance(value, (list, tuple, set)) else [value]
+
+        if not values:
+            return literal(op == "noneof")
+
+        if op == "anyof":
+            return DbHelper._array_overlaps(column, path, values, dialect)
+
+        # noneof
+        overlap = DbHelper._array_overlaps(column, path, values, dialect)
+        return or_(
+            ~overlap,
+            DbHelper._json_path_missing(column, path, dialect),
+        )
+
+    @staticmethod
     def get_filters(
-        model: type[SQLModel], condition: Optional[dict[str, Any]], fields: Optional[list[str]] = None
+        model: type[SQLModel],
+        condition: Optional[dict[str, Any]],
+        fields: Optional[list[str]] = None,
+        dialect: str = "sqlite",
     ) -> list[BinaryExpression]:
         """
         Get filters for a SQLModel.
@@ -30,7 +111,11 @@ class DbHelper:
 
         for raw_field, value in condition.items():
             # value is required
-            if value is None or (isinstance(value, str) and value.strip() == ""):
+            if (
+                value is None
+                or (isinstance(value, str) and value.strip() == "")
+                or (isinstance(value, (list, tuple, set, dict)) and len(value) == 0)
+            ):
                 continue
 
             if "__" in raw_field:
@@ -38,7 +123,11 @@ class DbHelper:
             else:
                 field, op = raw_field, "eq"
 
-            field = StringHelper.to_snake(field)
+            # JSON: properties.title → ["properties"], ["title"]
+            parts = field.split(".")
+            field = StringHelper.to_snake(parts[0])
+            json_path = parts[1:]
+
             if not hasattr(model, field):
                 continue
 
@@ -49,33 +138,78 @@ class DbHelper:
             if column is None:
                 continue
 
-            # Operations: Basic comparison
-            simple_ops = {
-                "eq": column == value,
-                "ne": column != value,
-                "gt": column > value,
-                "lt": column < value,
-                "ge": column >= value,
-                "le": column <= value,
-                "like": column.op("GLOB")(f"*{value}*"),
-                "contains": column.op("GLOB")(f"*{value}*"),
-                "startswith": column.op("GLOB")(f"{value}*"),
+            if json_path:
+                if not isinstance(column.type, JSONString):
+                    continue
+                if op in _ARRAY_OPS:
+                    if len(json_path) != 1:
+                        continue
+                    filters.append(DbHelper._json_array_filter(column, json_path[0], op, value, dialect))
+                    continue
+
+                raw_text_col = DbHelper._json_extract(column, json_path, dialect)
+
+                # bool
+                if isinstance(value, bool):
+                    if dialect == "sqlite":
+                        text_col = raw_text_col
+                        cmp_col = raw_text_col
+                        value = 1 if value else 0
+                    else:
+                        text_col = type_coerce(raw_text_col, String)
+                        cmp_col = text_col
+                        value = "true" if value else "false"
+                else:
+                    text_col = type_coerce(raw_text_col, String)
+                    cmp_col = text_col
+                    if (
+                        dialect == "postgresql"
+                        and isinstance(value, (int, float))
+                        and not isinstance(value, bool)
+                        and op in ("eq", "ne", "gt", "lt", "ge", "le", "in", "notin")
+                    ):
+                        cmp_col = cast(text_col, Numeric)
+            else:
+                text_col = column
+                cmp_col = column
+
+            def _esc(v):
+                return str(v).replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+            esc = _esc(value)
+            pat = f"%{esc}%"
+
+            # Operations: Positive
+            positive_ops = {
+                "eq": cmp_col == value,
+                "gt": cmp_col > value,
+                "lt": cmp_col < value,
+                "ge": cmp_col >= value,
+                "le": cmp_col <= value,
+                "like": text_col.like(pat, escape="\\"),
+                "contains": text_col.like(pat, escape="\\"),
+                "icontains": func.lower(text_col).like(pat.lower(), escape="\\"),
+                "startswith": text_col.like(f"{esc}%", escape="\\"),
+                "istartswith": func.lower(text_col).like(f"{esc}%".lower(), escape="\\"),
+                "endswith": text_col.like(f"%{esc}", escape="\\"),
+                "iendswith": func.lower(text_col).like(f"%{esc}".lower(), escape="\\"),
+                "in": cmp_col.in_(value if isinstance(value, (list, tuple, set)) else [value]),
+                "isnull": text_col.is_(None),
+                "notnull": text_col.is_not(None),
             }
 
-            # Operations: Case-insensitive string match
-            icase_ops = {
-                "icontains": func.lower(column).contains(str(value).lower()),
-                "istartswith": func.lower(column).startswith(str(value).lower()),
-            }
-
-            # Operations: IN / NOT IN support
-            list_ops = {
-                "in": column.in_(value if isinstance(value, (list, tuple, set)) else [value]),
-                "notin": ~column.in_(value if isinstance(value, (list, tuple, set)) else [value]),
+            # Operations: Negative
+            negative_ops = {
+                "ne": or_(cmp_col != value, cmp_col.is_(None)),
+                "nocontains": or_(text_col.not_like(pat, escape="\\"), text_col.is_(None)),
+                "inocontains": or_(func.lower(text_col).not_like(pat.lower(), escape="\\"), text_col.is_(None)),
+                "notin": or_(
+                    ~cmp_col.in_(value if isinstance(value, (list, tuple, set)) else [value]), cmp_col.is_(None)
+                ),
             }
 
             # All supported ops
-            all_ops = {**simple_ops, **icase_ops, **list_ops}
+            all_ops = {**positive_ops, **negative_ops}
 
             if op in all_ops:
                 filters.append(all_ops[op])
@@ -83,7 +217,11 @@ class DbHelper:
         return filters
 
     @staticmethod
-    def build_filters(field_mapping: dict[type[SQLModel], Optional[list[str]]], condition: Optional[dict[str, Any]]):
+    def build_filters(
+        field_mapping: dict[type[SQLModel], Optional[list[str]]],
+        condition: Optional[dict[str, Any]],
+        dialect: str = "sqlite",
+    ):
         """
         Build multiple table filters.
 
@@ -93,12 +231,14 @@ class DbHelper:
         """
         filters: list[BinaryExpression] = []
         for model, fields in field_mapping.items():
-            filters += DbHelper.get_filters(model, condition, fields)
+            filters += DbHelper.get_filters(model, condition, fields, dialect)
         return filters
 
     @staticmethod
     def build_or_filters(
-        field_mapping: dict[type[SQLModel], Optional[list[str]]], or_condition: Optional[dict[str, Any]]
+        field_mapping: dict[type[SQLModel], Optional[list[str]]],
+        or_condition: Optional[dict[str, Any]],
+        dialect: str = "sqlite",
     ) -> Optional[BinaryExpression]:
         """
         Build OR filters from a flat dictionary of conditions.
@@ -110,32 +250,107 @@ class DbHelper:
         or_filters: list[BinaryExpression] = []
         for model, fields in field_mapping.items():
             # Gather all sub-filters that belong to the OR condition
-            or_filters += DbHelper.get_filters(model, or_condition, fields)
+            or_filters += DbHelper.get_filters(model, or_condition, fields, dialect)
 
         # Wrap with or_() if any filters are matched
         return or_(*or_filters) if or_filters else None
 
     @staticmethod
-    def apply_sort(stmt, models: list[type[SQLModel]], sort: Optional[dict[str, SortOrder]]):
-        """
-        Sort, like {"user.name": "asc", "tenant.created_at": "desc"}
-        """
+    def _normalize_sort(sort: Optional[SortInput]) -> list[tuple[str, SortDirection]]:
         if not sort:
-            return stmt
+            return []
 
-        # Build column mapping, like {"user.name": User.name, "tenant.name": Tenant.name}
-        columns_map = OrderedDict()
+        if isinstance(sort, dict):
+            return [(field, DbHelper._normalize_direction(direction)) for field, direction in sort.items()]
+
+        result: list[tuple[str, SortDirection]] = []
+        for item in sort:
+            if isinstance(item, SortItem):
+                result.append((item.field, item.direction))
+            elif isinstance(item, dict):
+                field = item.get("field")
+                if field:
+                    result.append((field, DbHelper._normalize_direction(item.get("direction"))))
+        return result
+
+    @staticmethod
+    def _normalize_direction(direction: Optional[str]) -> SortDirection:
+        if direction and str(direction).lower() == "desc":
+            return "desc"
+        return "asc"
+
+    @staticmethod
+    def _build_columns_map(
+        models: list[type[SQLModel]],
+    ) -> tuple[OrderedDict[str, object], set[str]]:
+        """
+        Return (columns_map, ambiguous_names)：
+        - columns_map: {"created_at": Column, "user.created_at": Column, ...}
+        - ambiguous_names:
+        """
+        columns_map: OrderedDict[str, object] = OrderedDict()
+        name_owners: dict[str, list[type[SQLModel]]] = {}
+
         for model in models:
             model_prefix = model.__name__.lower()
             for col in model.__table__.columns:
-                columns_map[col.name] = getattr(model, col.name)
-                columns_map[f"{model_prefix}.{col.name}"] = getattr(model, col.name)
+                attr = getattr(model, col.key)
+                columns_map[f"{model_prefix}.{col.key}"] = attr
+                if col.name != col.key:
+                    columns_map[f"{model_prefix}.{col.name}"] = attr
 
-        for field, direction in sort.items():
+                columns_map[col.key] = attr
+                if col.name != col.key:
+                    columns_map[col.name] = attr
+
+                name_owners.setdefault(col.key, []).append(model)
+                if col.name != col.key:
+                    name_owners.setdefault(col.name, []).append(model)
+
+        ambiguous_names = {name for name, owners in name_owners.items() if len(owners) > 1}
+
+        return columns_map, ambiguous_names
+
+    @staticmethod
+    def apply_sort(
+        stmt: Select,
+        models: list[type[SQLModel]],
+        sort: SortInput,
+        *,
+        strict: bool = False,
+    ) -> Select:
+        """
+        Sort, like {"user.name": "asc", "tenant.created_at": "desc"}
+        """
+        pairs = DbHelper._normalize_sort(sort)
+        if not pairs:
+            return stmt
+
+        columns_map, ambiguous_names = DbHelper._build_columns_map(models)
+
+        for field, direction in pairs:
             field_snake = StringHelper.to_snake(field)
-            column = columns_map.get(field) or columns_map.get(field_snake)
-            if column:
-                stmt = stmt.order_by(column.desc() if direction == "desc" else column.asc())
+
+            column = columns_map.get(field)
+            if column is None:
+                column = columns_map.get(field_snake)
+
+            if column is None:
+                if field in ambiguous_names or field_snake in ambiguous_names:
+                    if strict:
+                        raise ValueError(
+                            f"Ambiguous sort field '{field}': "
+                            f"multiple models have column '{field_snake}'. "
+                            f"Use a prefixed name like '<model>.<column>'."
+                        )
+                    continue
+
+                if strict:
+                    raise ValueError(f"Unknown sort field: '{field}'")
+                continue
+
+            stmt = stmt.order_by(column.desc() if direction == "desc" else column.asc())
+
         return stmt
 
     @staticmethod

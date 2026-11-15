@@ -11,23 +11,20 @@ export default function () {
   })
   const view = ref('details')
 
-  const { t, dialog } = useCommon()
+  const { t } = useCommon()
 
-  function onOpenSide(width = '30vw', viewAlt = 'details', printable = false, icon = '', title = '') {
+  function openSide(width = '50vw', viewAlt = 'details') {
     view.value = viewAlt
     side.value = {
       ...side.value,
       show: true,
-      title: title || t('details'),
-      action: true,
-      printable: printable,
       style: {
         width: width,
         minWidth: '600px'
       }
     }
   }
-  function onCloseSide (notify = true) {
+  function closeSide (notify = false) {
     side.value.show = false
     if (notify) notifyDone()
   }
@@ -35,7 +32,7 @@ export default function () {
   return {
     view,
     side,
-    onOpenSide,
-    onCloseSide,
+    openSide,
+    closeSide,
   }
 }

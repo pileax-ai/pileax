@@ -3,6 +3,7 @@
              :anchor="anchorAlt"
              :self="selfAlt"
              :delay="delay"
+             :hide-delay="hideDelay"
              :transition-show="transitionShow"
              :transition-hide="transitionHide"
              @show="onShow">
@@ -22,6 +23,7 @@
 
 <script setup lang="ts">
 import { computed, type PropType, ref } from 'vue'
+import { QTooltip } from 'quasar'
 
 const props = defineProps({
   message: {
@@ -62,11 +64,15 @@ const props = defineProps({
   },
   delay: {
     type: Number,
+    default: 0
+  },
+  hideDelay: {
+    type: Number,
     default: 100
   },
 })
 
-const tooltipRef = ref(null)
+const tooltipRef = ref<InstanceType<typeof QTooltip>>()
 
 const anchorAlt = computed(() => {
   if (props.anchor) return props.anchor
@@ -138,6 +144,7 @@ function onShow() {
 
 <style lang="scss">
 .o-tooltip {
+  display: block !important;
   font-size: 1rem;
 
   .title {

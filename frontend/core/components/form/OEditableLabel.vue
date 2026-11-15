@@ -1,8 +1,9 @@
 <template>
-  <div class="o-editable-label"
+  <div class="o-editable-label" :class="{ 'empty': !text && !tempText }"
        ref="labelRef"
        :contenteditable="editing"
        @click="startEdit"
+       @input="onInput"
        @blur="stopEdit"
        @keydown.enter.prevent="stopEdit">
     {{ text }}
@@ -26,6 +27,7 @@ const emit = defineEmits(['update:modelValue'])
 
 const labelRef = ref<HTMLElement | null>(null)
 const editing = ref(false)
+const tempText = ref('')
 
 const text = computed({
   get() {
@@ -37,24 +39,42 @@ const text = computed({
 })
 
 const startEdit = async () => {
-  if (!props.editable) return
+  if (!props.editable || editing.value) return
 
   editing.value = true
   await nextTick()
-  labelRef.value?.focus()
+  if (labelRef.value) {
+    labelRef.value.innerText = text.value
+    labelRef.value.focus()
+  }
 }
 
 const stopEdit = () => {
+  if (!editing.value) return
+  if (labelRef.value) {
+    text.value = labelRef.value.innerText.trim()
+  }
   editing.value = false
-  text.value = labelRef.value?.innerText.trim() || ''
 }
+
+const onInput = (e: Event) => {
+  if (labelRef.value) {
+    tempText.value = labelRef.value.innerText.trim()
+  }
+}
+
+defineExpose({
+  startEdit
+})
 </script>
 
 <style lang="scss">
 .o-editable-label {
   position: relative;
-  display: inline-flex;
+  display: inline-block;
   cursor: text;
+  min-width: 160px;
+  vertical-align: middle;
 
   &:focus {
     outline: none;
@@ -64,9 +84,14 @@ const stopEdit = () => {
     content: '';
     position: absolute;
     inset: -4px;
-    border: 2px solid var(--q-primary);
     border-radius: 4px;
     pointer-events: none;
+  }
+
+  &.empty:after {
+    content: attr(data-placeholder);
+    pointer-events: none;
+    opacity: 0.5;
   }
 }
 </style>

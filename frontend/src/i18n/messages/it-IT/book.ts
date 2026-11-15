@@ -19,11 +19,11 @@ export default {
     underline: 'Sottolineare'
   },
   annotationType: {
+    ai: 'Ricerca basata sull\'intelligenza artificiale',
     all: 'Tutto',
     bookmark: 'Segnalibro',
     highlight: 'Annotazione',
-    note: 'Nota',
-    search: 'Ricerca basata sull\'intelligenza artificiale'
+    note: 'Nota'
   },
   author: 'Autore',
   basicInfo: 'Informazioni di base',

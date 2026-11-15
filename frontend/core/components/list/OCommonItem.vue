@@ -25,11 +25,14 @@
         <slot name="sublabel"></slot>
       </q-item-label>
     </q-item-section>
-    <q-item-section class="side-label" side v-if="sideIcon || sideLabel || rightSide">
-      <o-icon :name="sideIcon" class="side-icon" v-if="sideIcon" />
-      <q-item-label v-if="sideLabel">{{sideLabel}}</q-item-label>
-      <q-item-label caption v-if="sideSublabel">{{sideSublabel}}</q-item-label>
-      <slot name="side"></slot>
+    <q-item-section class="side-label" side v-if="sideIcon || sideLabel || rightSide || more">
+      <div class="row items-center">
+        <q-item-label v-if="sideLabel">{{sideLabel}}</q-item-label>
+        <q-item-label caption v-if="sideSublabel">{{sideSublabel}}</q-item-label>
+        <slot name="side"></slot>
+        <o-icon :name="sideIcon" class="side-icon" v-if="sideIcon" />
+        <o-icon name="chevron_right" v-if="more" />
+      </div>
     </q-item-section>
 
     <slot></slot>
@@ -118,6 +121,10 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
+  more: {
+    type: Boolean,
+    default: false
+  },
   active: {
     type: Boolean,
     default: false
@@ -170,13 +177,21 @@ const props = defineProps({
       min-height: unset;
     }
   }
-}
 
-.o-common-item.dense {
-  min-height: unset;
+  &.dense {
+    min-height: unset;
+    max-height: 32px;
 
-  .q-avatar {
-    font-size: 2.4rem !important;
+    .q-avatar {
+      font-size: 2.4rem !important;
+    }
+  }
+
+  &.drag-item {
+    .q-avatar {
+      opacity: 0.5;
+      cursor: grab;
+    }
   }
 }
 </style>

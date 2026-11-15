@@ -64,7 +64,7 @@ class WorkspaceMemberRepository(BaseRepository[WorkspaceMember]):
             WorkspaceMember: ["workspace_id", "user_id"],
             User: ["name"],
         }
-        filters = DbHelper.build_filters(filter_mapping, query.condition)
+        filters = DbHelper.build_filters(filter_mapping, query.condition, dialect=self.dialect)
 
         # 2. stmt
         stmt = select(WorkspaceMember, User).join(User, User.id == WorkspaceMember.user_id)

@@ -28,6 +28,8 @@ export const useNaviStore = defineStore('navi', {
     openedMenus: [] as MenuItem[],
     starMenus: [] as MenuItem[],
     currentMenu: {} as MenuItem,
+    sideWidth: '50vw',
+    noteSideWidth: '50vw',
   }),
   getters: {
     getActivity: (state) => state.leftDrawer.activity,
@@ -143,6 +145,12 @@ export const useNaviStore = defineStore('navi', {
     },
     clearStarMenus() {
       this.starMenus = []
+    },
+    setSideWidth(val: string) {
+      this.sideWidth = val
+    },
+    setNoteSideWidth(val: string) {
+      this.noteSideWidth = val
     },
   },
   persist: {

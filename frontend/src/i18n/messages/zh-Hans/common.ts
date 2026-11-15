@@ -102,11 +102,13 @@ export default {
   cover: '封面',
   coverList: '封面列表',
   create: '创建',
+  creator: '创建者',
   current: '当前',
   custom: '自定义',
   dashboard: '仪表盘',
   delete: '删除',
   deleteConfirm: '你确定删除该项？',
+  deletePermanently: '永久删除',
   description: '描述',
   details: '详情',
   developer: '开发者',
@@ -118,6 +120,8 @@ export default {
   download: '下载',
   downloaded: '已下载',
   edit: '编辑',
+  editIcon: '编辑图标',
+  editTitle: '编辑标题',
   email: '邮箱',
   enable: '启用',
   expand: '展开',
@@ -125,12 +129,15 @@ export default {
   favorite: '收藏',
   file: '文件',
   fileSize: '文件大小',
+  filter: '筛选',
   formRules: {
     length: '{length} 字符'
   },
   fullscreen: '全屏',
   fullscreenExit: '退出全屏',
   general: '通用',
+  getStarted: '开始使用',
+  getStartedWith: '开始使用',
   groupBy: {
     book: '按书',
     type: '按类型'
@@ -140,11 +147,13 @@ export default {
     center: '帮助中心',
     faq: '常见问题'
   },
+  hide: '隐藏',
   home: '首页',
   icon: '图标',
   image: '图片',
   import: '导入',
   language: '语言',
+  library: '库',
   like: '喜欢',
   locales: {
     language: '语言',
@@ -160,10 +169,12 @@ export default {
   moveDown: '向下移',
   moveUp: '向上移',
   name: '名称',
+  new: '新建',
   noShowAgain: '不再显示',
   ok: '确定',
   open: '打开',
   options: '选项',
+  page: '页面',
   password: '密码',
   pin: '固定',
   profile: '账户详情',
@@ -176,6 +187,7 @@ export default {
   quickstart: '快速开始',
   readonly: '只读',
   ready: '就绪',
+  recent: '最近',
   recommend: '推荐',
   refresh: '刷新',
   remove: '移除',
@@ -196,6 +208,7 @@ export default {
   signout: '退出登录',
   signup: '注册',
   smartRename: '智能重命名',
+  sort: '排序',
   sortBy: {
     note: '笔记',
     pageNumber: '页码',
@@ -204,6 +217,7 @@ export default {
     recentRead: '最近阅读',
     title: '标题'
   },
+  source: '来源',
   status: '状态',
   statusOptions: {
     disabled: '禁用',
@@ -263,11 +277,13 @@ export default {
   toc: '目录',
   today: '今天',
   toolkit: '工具箱',
+  trash: '回收站',
   tray: {
     openApp: '打开 PileaX',
     quit: '退出'
   },
   type: '类型',
+  typeToSearch: '输入并搜索',
   unstar: '取消收藏',
   update: '更新',
   updater: {

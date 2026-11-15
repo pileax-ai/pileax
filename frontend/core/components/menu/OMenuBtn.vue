@@ -1,5 +1,6 @@
 <template>
   <q-btn class="o-menu-btn"
+         :class="{ 'menu-shown': menu }"
          @mouseenter="enableHover && (menuOver = true)"
          @mouseleave="enableHover && (menuOver = false)">
     <slot name="icon"></slot>
@@ -13,6 +14,7 @@
 
     <q-icon :name="iconRight" class="text-tips" v-if="iconRight" />
     <q-icon :name="menu ? 'mdi-chevron-up' : 'mdi-chevron-down'"
+            class="dropdown"
             v-if="dropdown" />
 
     <q-menu v-model="menu"
@@ -26,6 +28,15 @@
         <q-list no-border link inset-delimiter
                 @mouseenter="enableHover && (listOver = true)"
                 @mouseleave="enableHover && (listOver = false)">
+          <template v-for="(item, index) in actions" :key="index">
+            <template v-if="!item.hidden">
+              <q-separator class="bg-accent" v-if="item.separator" />
+              <o-common-item clickable closable
+                             v-bind="item"
+                             @click="emit('action', item)" />
+            </template>
+          </template>
+
           <slot name="menu"></slot>
         </q-list>
       </div>
@@ -73,11 +84,11 @@ const props = defineProps({
   },
   anchor: {
     type: String as PropType<PositionType>,
-    default: 'bottom right'
+    default: 'bottom left'
   },
   self: {
     type: String as PropType<PositionType>,
-    default: 'top right'
+    default: 'top left'
   },
   offset: {
     type: Array,
@@ -96,9 +107,13 @@ const props = defineProps({
   menuClass: {
     type: String,
     default: 'pi-menu'
-  }
+  },
+  actions: {
+    type: Array as PropType<Indexable[]>,
+    default: () => ([])
+  },
 })
-const emit = defineEmits(['before-show'])
+const emit = defineEmits(['before-show', 'action'])
 
 const menu = ref(false)
 const menuOver = ref(false)
@@ -113,6 +128,14 @@ const onBeforeShow = () => {
 const toggleMenu = debounce(() => {
   menu.value = menuOver.value || listOver.value
 }, 200)
+
+const close = () => {
+  menu.value = false
+}
+
+const show = () => {
+  menu.value = true
+}
 
 watch(menuOver, () => {
   toggleMenu()
@@ -139,10 +162,25 @@ onActivated(() => {
 onDeactivated(() => {
   menu.value = false
 })
+
+defineExpose({
+  close,
+  show
+})
 </script>
 
 <style lang="scss">
 .o-menu-btn {
+  &.text-lowercase {
+    .label {
+      text-transform: lowercase;
+    }
+  }
+
+  &.q-btn--outline:before {
+    border: solid 0.5px var(--p-text-tertiary);
+  }
+
   .q-btn__content {
     .label {
       margin: 0 4px;
@@ -150,6 +188,11 @@ onDeactivated(() => {
   }
   .q-icon {
     font-size: 1.4rem;
+
+    &.dropdown {
+      font-size: 1.2rem;
+      color: var(--p-text-tertiary);
+    }
   }
   svg {
     height: 1.2rem;

@@ -32,6 +32,10 @@ export abstract class BaseService {
     return POST({ name: this.apiName, path: '/query', body })
   }
 
+  queryDetails(body: Indexable): Promise<any> {
+    return POST({ name: this.apiName, path: '/query/details', body })
+  }
+
   getAll(query?: Indexable): Promise<any> {
     return GET({ name: this.apiName, path: '/all', query })
   }

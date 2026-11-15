@@ -4,13 +4,20 @@
           :anchor="anchor"
           :self="self"
           :offset="offset">
-    <q-tabs v-model="currentTab"
-            align="left"
-            inline-label narrow-indicator switch-indicator>
-      <template v-for="(item, index) in tabs" :key="index">
-        <q-tab :name="item.value" :label="item.label" />
-      </template>
-    </q-tabs>
+    <nav class="row items-start justify-between">
+      <q-tabs v-model="currentTab"
+              align="left"
+              inline-label narrow-indicator switch-indicator>
+        <template v-for="(item, index) in tabs" :key="index">
+          <q-tab :name="item.value" :label="item.label" />
+        </template>
+      </q-tabs>
+      <div class="row items-center full-height actions">
+        <q-btn :label="$t('remove')" flat
+               class="bg-accent"
+               @click="emit('select', { value: '' })" />
+      </div>
+    </nav>
 
     <q-tab-panels v-model="currentTab"
                   class="bg-transparent"
@@ -84,27 +91,46 @@ function onSelectIcon(option: Indexable) {
 <style lang="scss">
 .o-general-icon-menu {
   padding: 0;
-  width: 460px;
-  height: 468px;
+  width: 448px;
+  height: 480px;
+
+  nav {
+    height: 40px;
+    .actions {
+      padding: 0 12px;
+
+      .q-btn {
+        min-height: 32px;
+      }
+    }
+  }
 
   .q-tabs {
+    .q-tab {
+      min-height: 36px;
+    }
   }
 
   .q-tab-panel {
-    padding: 0 4px;
-    height: 420px;
+    padding: 0;
+    height: 440px;
 
     .o-emoji-select {
       width: 100%;
 
       .o-scroll {
-        max-height: 320px!important;
+        max-height: 344px!important;
+        padding: 0 8px 8px 8px;
       }
 
       .item {
         width: 36px;
         height: 36px;
         font-size: 30px;
+      }
+
+      .search {
+        padding-top: 1px !important;
       }
     }
   }

@@ -1,13 +1,22 @@
-export interface Note {
+
+export interface NoteBase {
   id: string;
   parent: string;
   title: string;
-  content: Indexable;
   icon?: string;
   cover?: string;
   favorite?: number;
   scope?: number;
-  styles?: Indexable;
   createTime?: string;
-  updateTime?: string;
+  updateTime: string;
+}
+
+export interface Note extends NoteBase {
+  content: Indexable;
+  contentMarkdown: string;
+  styles?: Indexable;
+  role: string;
+  type: string;
+  properties?: Indexable;
+  dataSourceId: string;
 }

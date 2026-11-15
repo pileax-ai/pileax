@@ -85,7 +85,7 @@ export default function () {
 
   function findTopConsoleMenu(name :string) {
     const menu = consoleMenus.value.find(e => e.name === name)
-    return menu || {}
+    return menu || {} as MenuItem
   }
 
   function closeOpenedMenu(menu :MenuItem) {
@@ -131,6 +131,11 @@ export default function () {
     naviStore.setRightDrawerItem({key: 'hoverShow', value: value})
   }
 
+  function isActive(item: MenuItem) {
+    return currentMenu.value?.id === item?.id
+      || currentMenu.value?.parentId === item?.id
+  }
+
   return {
     menus,
     consoleMenus,
@@ -160,5 +165,6 @@ export default function () {
     onLeftDrawerLeave,
     toggleRightDrawer,
     setRightDrawerHoverShow,
+    isActive
   }
 }

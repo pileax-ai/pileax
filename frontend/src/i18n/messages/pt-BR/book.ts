@@ -19,11 +19,11 @@ export default {
     underline: 'Sublinhado'
   },
   annotationType: {
+    ai: 'Busca por IA',
     all: 'Todos',
     bookmark: 'Adicionar aos favoritos',
     highlight: 'Anotação',
-    note: 'Observação',
-    search: 'Busca por IA'
+    note: 'Observação'
   },
   author: 'Autor',
   basicInfo: 'Informações básicas',

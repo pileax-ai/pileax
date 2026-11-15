@@ -11,10 +11,6 @@ import { POST } from 'src/hooks/useRequest'
 export class NoteVersionService extends BaseService {
   protected apiName = 'noteVersion'
 
-
-  queryDetails(body: Indexable): Promise<any> {
-    return POST({ name: this.apiName, path: '/query/details', body })
-  }
 }
 
 export const noteVersionService = new NoteVersionService()

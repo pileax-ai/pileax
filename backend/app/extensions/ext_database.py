@@ -67,7 +67,7 @@ def run_migrations():
     Run migrations after app started.
     Use lock_file to ensure run once.
     """
-    logger.info("Running migrations: %s", str(app_config.SQLALCHEMY_DATABASE_URI))
+    logger.info("Running migrations: %s", str(app_config.DB_PROVIDER))
     lock_file = get_migration_lock_file()
 
     with FileLock(lock_file):

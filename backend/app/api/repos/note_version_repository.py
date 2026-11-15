@@ -3,6 +3,7 @@ from itertools import starmap
 from sqlalchemy import func
 from sqlmodel import select
 
+from app.api.models.note import Note
 from app.api.models.note_version import NoteVersion
 from app.api.models.query import PaginationQuery, QueryResult
 from app.api.models.user import User
@@ -19,12 +20,19 @@ class NoteVersionRepository(BaseRepository[NoteVersion]):
         filter_mapping = {
             NoteVersion: ["note_id", "workspace_id"],
         }
-        filters = DbHelper.build_filters(filter_mapping, query.condition)
+        filters = DbHelper.build_filters(filter_mapping, query.condition, dialect=self.dialect)
 
         # 2. stmt
-        stmt = select(NoteVersion, User).join(User, NoteVersion.user_id == User.id, isouter=True)
+        stmt = (
+            select(NoteVersion, Note, User)
+            .join(Note, NoteVersion.note_id == Note.id, isouter=True)
+            .join(User, NoteVersion.user_id == User.id, isouter=True)
+        )
         count_stmt = (
-            select(func.count()).select_from(NoteVersion).join(User, NoteVersion.user_id == User.id, isouter=True)
+            select(func.count())
+            .select_from(NoteVersion)
+            .join(Note, NoteVersion.note_id == Note.id, isouter=True)
+            .join(User, NoteVersion.user_id == User.id, isouter=True)
         )
         if filters:
             stmt = stmt.where(*filters)
@@ -48,9 +56,10 @@ class NoteVersionRepository(BaseRepository[NoteVersion]):
         )
 
     @staticmethod
-    def build_details(note_version: NoteVersion, user: User) -> dict:
+    def build_details(note_version: NoteVersion, note: Note, user: User) -> dict:
         return {
             **note_version.model_dump(),
-            "user_name": user.name,
-            "user_avatar": user.avatar,
+            "role": note.role if note else None,
+            "user_name": user.name if user else None,
+            "user_avatar": user.avatar if user else None,
         }

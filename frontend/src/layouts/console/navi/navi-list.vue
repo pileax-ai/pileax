@@ -90,7 +90,7 @@ onBeforeMount(() => {
   .q-expansion-item {
     .q-item {
       .q-icon {
-        font-size: 1.5rem;
+        font-size: 20px;
       }
       svg {
         width: 1.6rem;

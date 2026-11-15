@@ -4,7 +4,7 @@
  * @version 1.0
  */
 
-import { Notify } from 'quasar'
+import { Dialog, Notify } from 'quasar'
 
 // ------------------------------------------------------------
 // Notify
@@ -91,5 +91,12 @@ export function notifyDone (timeout = 1500) {
     timeout: timeout,
     position: 'center',
     classes: 'o-notify-done o-animation-center'
+  })
+}
+
+export function showNewDialog(component: any, props: Indexable) {
+  return Dialog.create({
+    component: component,
+    componentProps: props
   })
 }

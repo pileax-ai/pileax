@@ -102,11 +102,13 @@ export default {
   cover: 'Cover',
   coverList: 'Cover List',
   create: 'Create',
+  creator: 'Creator',
   current: 'Current',
   custom: 'Custom',
   dashboard: 'Dashboard',
   delete: 'Delete',
   deleteConfirm: 'Are you sure to delete this item?',
+  deletePermanently: 'Delete Permanently',
   description: 'Description',
   details: 'Details',
   developer: 'Developer',
@@ -118,6 +120,8 @@ export default {
   download: 'Download',
   downloaded: 'Downloaded',
   edit: 'Edit',
+  editIcon: 'Edit icon',
+  editTitle: 'Edit title',
   email: 'Email',
   enable: 'Enable',
   expand: 'Expand',
@@ -125,12 +129,15 @@ export default {
   favorite: 'Favorites',
   file: 'File',
   fileSize: 'File Size',
+  filter: 'Filter',
   formRules: {
     length: '{length} characters'
   },
   fullscreen: 'Full Screen',
   fullscreenExit: 'Exit Full Screen',
   general: 'General',
+  getStarted: 'Get started',
+  getStartedWith: 'Get started with',
   groupBy: {
     book: 'By Book',
     type: 'By Type'
@@ -140,11 +147,13 @@ export default {
     center: 'Help Center',
     faq: 'FAQ'
   },
+  hide: 'Hide',
   home: 'Home',
   icon: 'Icon',
   image: 'Image',
   import: 'Import',
   language: 'Language',
+  library: 'Library',
   like: 'Like',
   locales: {
     language: 'Language',
@@ -160,10 +169,12 @@ export default {
   moveDown: 'Move down',
   moveUp: 'Move up',
   name: 'Name',
+  new: 'New',
   noShowAgain: 'Do not show again',
   ok: 'Ok',
   open: 'Open',
   options: 'Options',
+  page: 'Page',
   password: 'Password',
   pin: 'Pin',
   profile: 'Account Profile',
@@ -176,6 +187,7 @@ export default {
   quickstart: 'Quick Start',
   readonly: 'Readonly',
   ready: 'Ready',
+  recent: 'Recent',
   recommend: 'Recommend',
   refresh: 'Refresh',
   remove: 'Remove',
@@ -196,6 +208,7 @@ export default {
   signout: 'Sign out',
   signup: 'Signup',
   smartRename: 'Smart rename',
+  sort: 'Sort',
   sortBy: {
     note: 'Note',
     pageNumber: 'Page Number',
@@ -204,6 +217,7 @@ export default {
     recentRead: 'Recent Read',
     title: 'Title'
   },
+  source: 'Source',
   status: 'Status',
   statusOptions: {
     disabled: 'Disabled',
@@ -263,11 +277,13 @@ export default {
   toc: 'Table of Content',
   today: 'Today',
   toolkit: 'Toolkit',
+  trash: 'Trash',
   tray: {
     openApp: 'Open PileaX',
     quit: 'Exit'
   },
   type: 'Type',
+  typeToSearch: 'Type to search',
   unstar: 'Unfavorite',
   update: 'Update',
   updater: {

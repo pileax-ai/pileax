@@ -214,7 +214,7 @@ function onConfirm() {
     if (currentTab.value === 'add') {
       addNote({ parent: selectedNote.value?.id, source: 'chat' })
     } else {
-      openNote(selectedNote.value, 'chat')
+      openNote(selectedNote.value, { source: 'chat' })
     }
   }
 }

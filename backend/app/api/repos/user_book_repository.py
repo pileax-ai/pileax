@@ -51,7 +51,7 @@ class UserBookRepository(BaseRepository[UserBook]):
             UserBook: ["workspace_id", "user_id", "reading_status"],
             Book: ["title", "extension"],
         }
-        filters = DbHelper.build_filters(filter_mapping, query.condition)
+        filters = DbHelper.build_filters(filter_mapping, query.condition, dialect=self.dialect)
 
         # 2. stmt
         stmt = select(UserBook, Book).join(Book, Book.id == UserBook.book_id)

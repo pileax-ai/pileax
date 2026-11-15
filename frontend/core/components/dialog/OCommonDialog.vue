@@ -1,5 +1,5 @@
 <template>
-  <q-dialog ref="modal"
+  <q-dialog ref="dialogRef"
             :maximized="maximized"
             :no-backdrop-dismiss="noDismiss"
             :position="position"
@@ -49,6 +49,7 @@
 
 <script setup lang="ts">
 import {onMounted, ref, watch} from 'vue'
+import { QDialog } from 'quasar'
 
 const props = defineProps({
   show: {
@@ -109,20 +110,33 @@ const props = defineProps({
 
 const emit = defineEmits(['ok', 'close', 'open', 'show'])
 
-const modal = ref()
+const dialogRef = ref<InstanceType<typeof QDialog>>()
+
+function showDialog() {
+  dialogRef.value?.show()
+}
+
+function hideDialog() {
+  dialogRef.value?.hide()
+}
 
 watch(() => props.show, (newValue) => {
   if (newValue) {
-    modal.value.show()
+    showDialog()
   } else {
-    modal.value.hide()
+    hideDialog()
   }
 })
 
 onMounted(() => {
   if (props.show) {
-    modal.value.show()
+    showDialog()
   }
+})
+
+defineExpose({
+  hide: hideDialog,
+  show: showDialog
 })
 </script>
 

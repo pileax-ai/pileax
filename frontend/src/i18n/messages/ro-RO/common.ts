@@ -102,11 +102,13 @@ export default {
   cover: 'Acoperi',
   coverList: 'Listă de copertă',
   create: 'Crea',
+  creator: 'Creator',
   current: 'Actual',
   custom: 'Personalizat',
   dashboard: 'Bord',
   delete: 'Şterge',
   deleteConfirm: 'Sigur ștergeți acest element?',
+  deletePermanently: 'Ștergeți definitiv',
   description: 'Descriere',
   details: 'Detalii',
   developer: 'Dezvoltator',
@@ -118,6 +120,8 @@ export default {
   download: 'Descărcare',
   downloaded: 'Descărcat',
   edit: 'Edita',
+  editIcon: 'Pictogramă Editare',
+  editTitle: 'Editați titlul',
   email: 'E-mail',
   enable: 'Permite',
   expand: 'Extinde',
@@ -125,12 +129,15 @@ export default {
   favorite: 'Favorite',
   file: 'Fişier',
   fileSize: 'Dimensiunea fișierului',
+  filter: 'Filtra',
   formRules: {
     length: '{length} caractere'
   },
   fullscreen: 'Ecran complet',
   fullscreenExit: 'Ieșire din ecran complet',
   general: 'General',
+  getStarted: 'Începeți',
+  getStartedWith: 'Începeți cu',
   groupBy: {
     book: 'După carte',
     type: 'După tip'
@@ -140,11 +147,13 @@ export default {
     center: 'Centru de ajutor',
     faq: 'FAQ'
   },
+  hide: 'Ascunde',
   home: 'Acasă',
   icon: 'Pictogramă',
   image: 'Imagine',
   import: 'Import',
   language: 'Limbă',
+  library: 'Bibliotecă',
   like: 'Ca',
   locales: {
     language: 'Limbă',
@@ -160,10 +169,12 @@ export default {
   moveDown: 'Mută în jos',
   moveUp: 'Mută în sus',
   name: 'Nume',
+  new: 'Nou',
   noShowAgain: 'Nu mai afișa',
   ok: 'Bine',
   open: 'Deschide',
   options: 'Opțiuni',
+  page: 'Pagină',
   password: 'Parolă',
   pin: 'Fixează',
   profile: 'Profilul contului',
@@ -176,6 +187,7 @@ export default {
   quickstart: 'Pornire rapidă',
   readonly: 'Numai citire',
   ready: 'Gata',
+  recent: 'Recent',
   recommend: 'Recomanda',
   refresh: 'Reîmprospăta',
   remove: 'Elimina',
@@ -196,6 +208,7 @@ export default {
   signout: 'Sign out',
   signup: 'Înregistrare',
   smartRename: 'Redenumire inteligentă',
+  sort: 'Sorta',
   sortBy: {
     note: 'Nota',
     pageNumber: 'Numărul paginii',
@@ -204,6 +217,7 @@ export default {
     recentRead: 'Citiri recente',
     title: 'Titlu'
   },
+  source: 'Sursă',
   status: 'Stare',
   statusOptions: {
     disabled: 'Persoane cu dizabilități',
@@ -263,11 +277,13 @@ export default {
   toc: 'Cuprins',
   today: 'Astăzi',
   toolkit: 'Trusă de instrumente',
+  trash: 'Gunoi',
   tray: {
     openApp: 'Deschide PileaX',
     quit: 'Ieșire'
   },
   type: 'Tip',
+  typeToSearch: 'Tastați pentru a căuta',
   unstar: 'Eliminare favorită',
   update: 'Actualizare',
   updater: {

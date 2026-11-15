@@ -5,7 +5,7 @@ from fastapi import HTTPException, status
 from sqlmodel import Session, SQLModel
 
 from app.api.models.owner import Owner
-from app.api.models.query import PaginationQuery, SortOrder
+from app.api.models.query import PaginationQuery, SortDirection
 from app.api.repos.base_repository import BaseRepository
 from app.libs.exception.business_error import BusinessError
 
@@ -64,7 +64,7 @@ class BaseService(Generic[ModelType]):
     def find_one(
         self,
         condition: Optional[dict[str, object]] = None,
-        sort: Optional[dict[str, SortOrder]] = None,
+        sort: Optional[dict[str, SortDirection]] = None,
         raise_exception=False,
     ) -> ModelType | None:
         obj = self.repo.find_one(condition, sort)

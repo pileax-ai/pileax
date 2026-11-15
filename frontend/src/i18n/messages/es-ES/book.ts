@@ -19,11 +19,11 @@ export default {
     underline: 'Subrayar'
   },
   annotationType: {
+    ai: 'Búsqueda de IA',
     all: 'Todo',
     bookmark: 'Marcador',
     highlight: 'Anotación',
-    note: 'Nota',
-    search: 'Búsqueda de IA'
+    note: 'Nota'
   },
   author: 'Autor',
   basicInfo: 'Información básica',

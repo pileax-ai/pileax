@@ -19,11 +19,11 @@ export default {
     underline: 'Podkreślać'
   },
   annotationType: {
+    ai: 'Wyszukiwanie AI',
     all: 'Wszystko',
     bookmark: 'Zakładka w książce',
     highlight: 'Adnotacja',
-    note: 'Notatka',
-    search: 'Wyszukiwanie AI'
+    note: 'Notatka'
   },
   author: 'Autor',
   basicInfo: 'Informacje podstawowe',

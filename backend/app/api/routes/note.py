@@ -1,10 +1,18 @@
 import uuid
 from typing import Any
 
-from fastapi import Depends
+from fastapi import Depends, Request
 
 from app.api.controllers.note_controller import NoteController
-from app.api.models.note import NoteCreate, NotePublic, NoteUpdate
+from app.api.models.note import (
+    NoteCreate,
+    NoteFavorite,
+    NoteListDetails,
+    NotePublic,
+    NoteRow,
+    NoteSimple,
+    NoteUpdate,
+)
 from app.api.models.query import PaginationQuery, QueryResult
 from app.api.router import ApiRouter
 
@@ -31,16 +39,32 @@ async def delete(id: uuid.UUID, controller: NoteController = Depends()) -> Any:
     return controller.delete(id)
 
 
-@router.api_post("/query", response_model=QueryResult[NotePublic])
+@router.api_delete("/permanently")
+async def delete_permanently(id: uuid.UUID, controller: NoteController = Depends()) -> Any:
+    return controller.delete_permanently(id)
+
+
+@router.api_post("/query", response_model=QueryResult[NoteListDetails])
 async def query(query: PaginationQuery, controller: NoteController = Depends()) -> Any:
     return controller.query_my(query)
 
 
-@router.api_get("/all", response_model=list[NotePublic])
-async def find_all(controller: NoteController = Depends()) -> Any:
-    return controller.find_all_by_workspace()
+@router.api_post("/query/row", response_model=QueryResult[NoteRow])
+async def query_row(query: PaginationQuery, controller: NoteController = Depends()) -> Any:
+    return controller.query_row(query)
+
+
+@router.api_get("/all", response_model=list[NoteSimple])
+async def find_all(request: Request, controller: NoteController = Depends()) -> Any:
+    condition: dict[str, Any] = {key: value for key, value in request.query_params.items() if value != ""}
+    return controller.find_all_by_workspace(condition)
 
 
 @router.api_post("/duplicate", response_model=NotePublic)
 async def duplicated(id: uuid.UUID, controller: NoteController = Depends()) -> Any:
     return controller.duplicate(id)
+
+
+@router.api_post("/favorite", response_model=NotePublic)
+async def favorite(item_in: NoteFavorite, controller: NoteController = Depends()) -> Any:
+    return controller.favorite(item_in)

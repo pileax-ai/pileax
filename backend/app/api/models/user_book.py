@@ -2,7 +2,7 @@ import enum
 import uuid
 from datetime import datetime
 
-from sqlalchemy import Integer, text
+from sqlalchemy import Index, Integer, text
 from sqlmodel import Field, UniqueConstraint
 
 from app.api.models.base import BaseApiModel, BaseMixin, BaseSQLModel, JSONString, time_field, uuid_field
@@ -18,7 +18,10 @@ class ReadStatus(enum.IntEnum):
 
 class UserBook(BaseSQLModel, BaseMixin, table=True):
     __tablename__ = "user_book"
-    __table_args__ = (UniqueConstraint("user_id", "book_id", name="unique_user_book"),)
+    __table_args__ = (
+        UniqueConstraint("user_id", "book_id", name="unique_user_book"),
+        Index("ix_user_book_book_user_removed", "book_id", "user_id", "is_removed"),
+    )
 
     book_id: uuid.UUID = uuid_field()
     user_id: uuid.UUID = uuid_field()

@@ -1,35 +1,36 @@
 <template>
   <section class="note-list fit" :style="`max-width: ${maxWidth}px`">
-    <section class="panel favorite"
-             :class="{ 'top': favoriteTop, 'bottom': !favoriteTop }">
-      <header class="row col-12 justify-between items-center section text-tips">
-        <div>
+    <q-expansion-item class="panel favorite"
+                      header-class="panel-header text-tips"
+                      default-opened>
+      <template #header>
+        <div class="row items-center">
           {{ $t('favorite') }}
         </div>
-        <div class="top-actions">
-          <q-btn icon="more_horiz" class="action" flat>
-            <o-context-menu anchor="top end" self="top start"
-                            :offset="[-50, 6]"
-                            :list="panelCommands"
-                            @command="onCommand">
-              <template #list>
-              </template>
-            </o-context-menu>
-          </q-btn>
+        <div class="row items-center panel-actions">
+          <o-menu-btn icon="more_horiz" class="action"
+                      min-width="200px"
+                      :actions="panelCommands"
+                      @action="onCommand"
+                      @click.stop="() => {}"
+                      flat icon-only />
         </div>
-      </header>
+      </template>
+
       <section class="note-tree-panel">
         <note-tree scope="favorite" />
       </section>
-    </section>
+    </q-expansion-item>
 
-    <section class="panel">
-      <header class="row col-12 justify-between items-center section text-tips">
-        <div>
+    <q-expansion-item class="panel"
+                      header-class="panel-header text-tips"
+                      default-opened>
+      <template #header>
+        <div class="row items-center">
           {{ $t('workspace.types.personal') }}
         </div>
-        <div class="top-actions">
-          <q-btn icon="search" class="action q-mr-sm" flat
+        <div class="row items-center panel-actions">
+          <q-btn icon="search" class="action" flat
                  @click.stop="onSearch">
             <o-tooltip :message="$t('note.search')" :caption="nativeShortcut('mod + P')" />
           </q-btn>
@@ -38,42 +39,77 @@
             <o-tooltip :message="$t('note.add')" />
           </q-btn>
         </div>
-      </header>
+      </template>
+
       <section class="note-tree-panel">
         <note-tree scope="personal" />
       </section>
-    </section>
+    </q-expansion-item>
 
-    <section class="panel" v-if="workspace.type === 'team'">
-      <header class="row col-12 justify-between items-center section text-tips">
-        <div>
+    <q-expansion-item class="panel"
+                      header-class="panel-header text-tips"
+                      default-opened>
+      <template #header>
+        <div class="row items-center">
           {{ $t('workspace.types.team') }}
         </div>
-        <div class="top-actions">
+        <div class="row items-center panel-actions">
           <q-btn icon="add" class="action" flat
                  @click.stop="addNote({ scope: 2 })"
                  v-permission="['owner', 'admin', 'editor']">
             <o-tooltip :message="$t('note.add')" />
           </q-btn>
         </div>
-      </header>
+      </template>
+
       <section class="note-tree-panel">
         <note-tree scope="team" />
       </section>
-    </section>
+    </q-expansion-item>
+
+    <q-expansion-item class="panel"
+                      header-class="panel-header text-tips"
+                      default-opened>
+      <template #header>
+        <div class="row items-center">
+          {{ $t('more') }}
+        </div>
+        <div class="row items-center panel-actions">
+          <o-menu-btn icon="more_horiz" class="action"
+                      min-width="200px"
+                      :actions="panelCommands"
+                      @action="onCommand"
+                      @click.stop="() => {}"
+                      flat icon-only />
+        </div>
+      </template>
+
+      <template v-for="(item, index) in noteMenus.children" :key="index">
+        <o-navi-item :item="item"
+                     class="data-item"
+                     :class="{'active': isActive(item)}"
+                     show-item-icon />
+      </template>
+    </q-expansion-item>
   </section>
 </template>
 
 <script setup lang="ts">
 import { computed, onBeforeMount, ref } from 'vue'
+import type { MenuItem } from 'core/types/menu'
 import useCommon from 'core/hooks/useCommon'
 import useDialog from 'core/hooks/useDialog'
 import useShortcut from 'core/hooks/useShortcut'
+import useNavi from 'src/hooks/useNavi'
 import useNote from 'src/hooks/useNote'
 import useWorkspace from 'src/hooks/useWorkspace'
 
 import NoteTree from './note-tree.vue'
 import OContextMenu from 'core/components/menu/OContextMenu.vue'
+import ONaviItem from 'core/components/navi/ONaviItem.vue'
+
+import { defaultConsoleMenus } from 'src/app/default-menu'
+import OMenuBtn from 'core/components/menu/OMenuBtn.vue'
 
 defineProps({
   maxWidth: {
@@ -85,10 +121,16 @@ defineProps({
 const { t } = useCommon()
 const { openDialog } = useDialog()
 const { nativeShortcut } = useShortcut()
+const { isActive } = useNavi()
 const { noteStore, addNote, } = useNote()
 const { workspace } = useWorkspace()
 
 const favoriteTop = ref(true)
+
+const noteMenus = computed<MenuItem>(() => {
+  return defaultConsoleMenus.find(item => item.id === 'note-group') || {} as MenuItem
+})
+
 const panelCommands = computed(() => {
   return [
     {
@@ -133,19 +175,12 @@ onBeforeMount(() => {
 </script>
 
 <style lang="scss">
-.navi-list:hover {
-  .note-list {
-    .top-actions .action {
-      visibility: visible;
-    }
-  }
-}
 .note-list {
   display: flex;
   flex-direction: column;
 
   .panel {
-    order: 1;
+    order: 0;
 
     &.top {
       order: 0;
@@ -159,25 +194,47 @@ onBeforeMount(() => {
         display: none;
       }
     }
-  }
 
-  header.section {
-    height: 40px;
-    padding: 0 8px 0 8px;
-
-    .top-actions {
+    .q-item {
       padding: 0 4px;
+      min-height: 30px;
+      border-radius: 4px;
 
-      .action {
-        width: 28px;
-        height: 28px;
+      &.o-navi-item {
+        padding: 0 4px;
+        margin: 2px 8px;
+      }
+
+      &.panel-header {
+        margin: 0 4px;
+
+        .q-item__section--side {
+          .q-icon {
+            font-size: 1.2rem;
+          }
+        }
+
+        &:hover {
+          .panel-actions .action {
+            visibility: visible;
+          }
+        }
       }
     }
 
-    &:hover {
-      .action {
-        visibility: visible;
+    .q-expansion-item__content {
+      padding: 1px 0;
+      .q-item {
+        .q-avatar {
+          font-size: 2rem !important;
+        }
       }
+    }
+
+    .panel-actions {
+      position: absolute;
+      right: 8px;
+      height: 100%;
     }
   }
 
@@ -186,9 +243,13 @@ onBeforeMount(() => {
     min-width: 24px;
     min-height: 24px;
     padding: 0;
+
+    &.menu-shown {
+      visibility: visible !important;
+    }
+
     .q-icon {
       font-size: 20px;
-      min-height: 20px;
     }
   }
 

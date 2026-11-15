@@ -1,7 +1,7 @@
 <template>
   <div class="note-cover-manager">
-    <header class="row col-12 items-center justify-between">
-      <div>
+    <header class="row col-12 items-end justify-between">
+      <div class="">
         <q-tabs v-model="currentTab"
                 align="left"
                 inline-label>
@@ -10,7 +10,7 @@
           </template>
         </q-tabs>
       </div>
-      <div>
+      <div class="row items-center full-height">
         <q-btn label="Remove" class="text-readable" flat
                @click="emit('cover', {type: 'remove', cover: ''})" />
       </div>
@@ -58,18 +58,16 @@ const tabs = computed(() => {
 <style lang="scss">
 .note-cover-manager {
   width: 600px;
-  padding: 10px 0;
+  padding: 0;
 
   header {
     padding: 0 10px;
+    height: 42px;
     border-bottom: solid 1px var(--q-dark);
   }
   .q-tab, .q-btn {
-    min-height: 30px;
+    min-height: 20px;
     border-radius: 4px;
-  }
-  .q-tab-panel {
-    //padding: 10px;
   }
 }
 </style>

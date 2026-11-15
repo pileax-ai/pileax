@@ -102,7 +102,12 @@ const getRecentConversations = () => {
 }
 
 const getRecentNotes = () => {
-  noteService.query(recentQuery).then(res => {
+  noteService.query({
+    ...recentQuery,
+    condition: {
+      type: 'page'
+    }
+  }).then(res => {
     notes.value = res.list
   })
 }

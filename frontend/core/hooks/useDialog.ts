@@ -1,11 +1,14 @@
 import { computed } from 'vue'
 import { useComponentStoreWithOut } from 'src/stores/component'
+import { useNaviStoreWithOut } from 'stores/navi'
 
 const componentStore = useComponentStoreWithOut()
+const naviStore = useNaviStoreWithOut()
 
 export default function () {
   const dialog = computed(() => componentStore.dialog)
   const dialogType = computed(() => componentStore.dialog.type)
+  const sideWidth = computed(() => naviStore.sideWidth)
 
   function openDialog(dialog: Indexable) {
     componentStore.setDialog(dialog)
@@ -33,14 +36,20 @@ export default function () {
     componentStore.setDialog({})
   }
 
+  function setSideWidth(val: string) {
+    naviStore.setSideWidth(val)
+  }
+
   return {
     dialog,
     dialogType,
+    sideWidth,
 
     openDialog,
     openNoteSearchDialog,
     openSettingsDialog,
     onHide,
-    onOk
+    onOk,
+    setSideWidth,
   }
 }

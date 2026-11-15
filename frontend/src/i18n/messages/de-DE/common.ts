@@ -102,11 +102,13 @@ export default {
   cover: 'Abdeckung',
   coverList: 'Deckliste',
   create: 'Erstellen',
+  creator: 'Schöpfer',
   current: 'Aktuell',
   custom: 'Brauch',
   dashboard: 'Armaturenbrett',
   delete: 'Löschen',
   deleteConfirm: 'Sind Sie sicher, dass Sie diesen Eintrag löschen möchten?',
+  deletePermanently: 'Endgültig löschen',
   description: 'Beschreibung',
   details: 'Details',
   developer: 'Entwickler',
@@ -118,6 +120,8 @@ export default {
   download: 'Herunterladen',
   downloaded: 'Heruntergeladen',
   edit: 'Bearbeiten',
+  editIcon: 'Bearbeiten-Symbol',
+  editTitle: 'Titel bearbeiten',
   email: 'E-Mail',
   enable: 'Aktivieren',
   expand: 'Expandieren',
@@ -125,12 +129,15 @@ export default {
   favorite: 'Favoriten',
   file: 'Datei',
   fileSize: 'Dateigröße',
+  filter: 'Filter',
   formRules: {
     length: '{length} Zeichen'
   },
   fullscreen: 'Vollbildmodus',
   fullscreenExit: 'Vollbildmodus beenden',
   general: 'Allgemein',
+  getStarted: 'Los geht\'s!',
+  getStartedWith: 'Legen Sie los mit',
   groupBy: {
     book: 'Nach dem Buch',
     type: 'Nach Typ'
@@ -140,11 +147,13 @@ export default {
     center: 'Hilfezentrum',
     faq: 'Häufig gestellte Fragen'
   },
+  hide: 'Verstecken',
   home: 'Heim',
   icon: 'Symbol',
   image: 'Bild',
   import: 'Import',
   language: 'Sprache',
+  library: 'Bibliothek',
   like: 'Wie',
   locales: {
     language: 'Sprache',
@@ -160,10 +169,12 @@ export default {
   moveDown: 'Nach unten schieben',
   moveUp: 'Aufsteigen',
   name: 'Name',
+  new: 'Neu',
   noShowAgain: 'Nicht erneut anzeigen',
   ok: 'OK',
   open: 'Offen',
   options: 'Optionen',
+  page: 'Seite',
   password: 'Passwort',
   pin: 'Stift',
   profile: 'Kontoprofil',
@@ -176,6 +187,7 @@ export default {
   quickstart: 'Schnellstart',
   readonly: 'Schreibgeschützt',
   ready: 'Bereit',
+  recent: 'Jüngste',
   recommend: 'Empfehlen',
   refresh: 'Aktualisieren',
   remove: 'Entfernen',
@@ -196,6 +208,7 @@ export default {
   signout: 'Abmelden',
   signup: 'Melden Sie sich an',
   smartRename: 'Intelligente Umbenennung',
+  sort: 'Sortieren',
   sortBy: {
     note: 'Notiz',
     pageNumber: 'Seitenzahl',
@@ -204,6 +217,7 @@ export default {
     recentRead: 'Zuletzt gelesen',
     title: 'Titel'
   },
+  source: 'Quelle',
   status: 'Status',
   statusOptions: {
     disabled: 'Deaktiviert',
@@ -263,11 +277,13 @@ export default {
   toc: 'Inhaltsverzeichnis',
   today: 'Heute',
   toolkit: 'Werkzeugkasten',
+  trash: 'Müll',
   tray: {
     openApp: 'Öffnen Sie PileaX',
     quit: 'Ausfahrt'
   },
   type: 'Typ',
+  typeToSearch: 'Zum Suchen eingeben',
   unstar: 'Unbeliebt',
   update: 'Aktualisieren',
   updater: {
