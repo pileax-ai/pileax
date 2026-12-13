@@ -148,7 +148,7 @@ const editorRef = ref<HTMLInputElement | HTMLSelectElement | null>(null)
 
 const rawValue = computed(() => props.cell.getValue())
 
-const displayValue = computed<string>(() => {
+const displayValue = computed(() => {
   const formatter = columnMeta.value?.format
   if (typeof formatter === 'function') {
     const formatted = formatter(rawValue.value, props.row.original)

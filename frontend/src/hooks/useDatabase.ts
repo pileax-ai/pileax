@@ -19,7 +19,7 @@ export default function () {
     onApiAction,
     registerViewState
   } = useDatabaseApi()
-  const { noteData, getNoteData, setNoteData } = useRowNote()
+  const { noteData, setNoteData } = useRowNote()
 
   // Database
   const columnVisibility = ref<Indexable>({})

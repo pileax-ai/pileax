@@ -33,7 +33,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onActivated, onDeactivated, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { nodeViewProps } from '@tiptap/vue-3'
 import {
@@ -52,7 +52,7 @@ import useCommon from 'core/hooks/useCommon'
 const props = defineProps(nodeViewProps)
 
 const route = useRoute()
-const { t, dialog, showDialog, hideDialog } = useCommon()
+const { dialog, showDialog, hideDialog } = useCommon()
 const {
   databaseState,
   databaseAction,

@@ -90,8 +90,8 @@
                   :key="cell.id"
                 >
                   <grid-cell :cell="cell"
-                                :row="row"
-                                :table="table"
+                                :row="row as any"
+                                :table="table as any"
                                 @open="onOpen(row)" />
                 </template>
               </div>
@@ -148,7 +148,6 @@ function toggleSearch() {
 }
 
 function onOpen(row: any) {
-  console.log('open', row)
   openNote({ id: row.original.targetId }, { type: 'database', dataSourceId: row.id })
 }
 

@@ -33,10 +33,10 @@ import { computed, ref } from 'vue'
 import type { Header } from '@tanstack/vue-table'
 
 import OIconInput from 'components/database/properties/fields/OIconInput.vue'
+import OMenu from 'core/components/menu/OMenu.vue'
 import SortMenu from './menu/SortMenu.vue'
 import useCommon from 'core/hooks/useCommon'
 import useDatabaseView from 'src/hooks/useDatabaseView'
-import OMenu from 'core/components/menu/OMenu.vue'
 
 const props = defineProps<{
   header: Header<any, any, any>
@@ -56,7 +56,6 @@ const columnMeta = computed(() => column.value.meta as any)
 const columnId = computed(() => getColumnId(column.value))
 const property = computed(() => getProperty(column.value))
 const showFilter = computed(() => property.value?.filter || columnMeta.value?.isPrimaryColumn)
-// const showSort = computed(() => property.value?.sort || columnMeta.value?.isPrimaryColumn)
 const showSort = computed(() => ['createTime', 'updateTime'].includes(property.value?.value) || columnMeta.value?.isPrimaryColumn)
 
 const actions = computed(() => {

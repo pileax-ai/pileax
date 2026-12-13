@@ -44,6 +44,5 @@ function onSelectItem(item: Indexable) {
 
 <style lang="scss">
 .o-checkbox-filter {
-
 }
 </style>

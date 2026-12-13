@@ -32,7 +32,6 @@ export default function () {
   // Action
   // --------------------------------------------------------------------------
   function onApiAction(action: Indexable) {
-    console.log('apiAction', action)
     switch (action.value) {
       case 'updateProperty':
         updateProperty(action)

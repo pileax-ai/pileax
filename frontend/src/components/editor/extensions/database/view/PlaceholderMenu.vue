@@ -37,7 +37,7 @@ import { computed,  ref } from 'vue'
 
 import useCommon from 'core/hooks/useCommon'
 import OMenu from 'core/components/menu/OMenu.vue'
-import { databaseService, dataSourceService, dataViewService } from 'src/api/service/remote'
+import { databaseService, dataSourceService } from 'src/api/service/remote'
 
 const props = defineProps({
   targetId: {

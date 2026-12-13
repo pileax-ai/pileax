@@ -167,13 +167,13 @@ import { computed, nextTick, PropType, ref } from 'vue'
 import type { Cell, Row, Table } from '@tanstack/vue-table'
 import { NoteDefaultIcon } from 'core/constants/constant'
 import { DatabaseViewProps } from 'src/types/database'
-import { getArrayItem } from 'src/app/metadata'
 import ODateInput from 'components/database/properties/fields/ODateInput.vue'
 import ONumberInput from 'components/database/properties/fields/ONumberInput.vue'
 import OSelect from 'components/database/properties/fields/OSelect.vue'
 import OSecretInput from 'components/database/properties/fields/OSecretInput.vue'
 import OUrlInput from 'components/database/properties/fields/OUrlInput.vue'
 import OInput from 'components/database/properties/fields/OInput.vue'
+import { getArrayItem } from 'src/app/metadata'
 import useCommon from 'core/hooks/useCommon'
 
 type Props = {
@@ -226,20 +226,20 @@ const iconValue = computed<string>(() => {
   return raw == null ? defaultIcon.value : String(raw)
 })
 const rawValue = computed(() => props.cell.getValue())
-const displayValues = computed<string[]>(() => {
+const displayValues = computed(() => {
   const v = rawValue.value
   if (Array.isArray(v)) return v
   return v == null || v === '' ? [] : v
 })
 
-const displayValue = computed<string>(() => {
+const displayValue = computed(() => {
   const formatter = columnMeta.value?.format
   if (typeof formatter === 'function') {
     const formatted = formatter(rawValue.value, props.row.original)
     return formatted == null || formatted === '' ? '' : String(formatted)
   }
   const v = rawValue.value
-  return v == null || v === '' ? defaultValue.value : f
+  return v == null || v === '' ? defaultValue.value : v
 })
 
 function enterEdit() {
@@ -258,13 +258,6 @@ function commit(value: unknown) {
 }
 
 function onSelectChange(val: any) {
-  // const target = event.target as HTMLSelectElement
-  // if (propertyType.value === 'multiSelect') {
-  //   const selected = Array.from(target.selectedOptions).map((o) => o.value)
-  //   commit(selected)
-  // } else {
-  //   commit(target.value)
-  // }
   commit(val)
   exitEdit()
 }

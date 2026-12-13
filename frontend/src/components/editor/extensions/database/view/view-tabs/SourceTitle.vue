@@ -34,7 +34,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch, nextTick } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import OEditableLabel from 'core/components/form/OEditableLabel.vue'
 import OMenuBtn from 'core/components/menu/OMenuBtn.vue'
 
@@ -50,7 +50,7 @@ const props = defineProps({
 const emit = defineEmits(['action', 'delete', 'duplicate'])
 
 const { targetId, targetRole } = props.extension.options
-const { t, confirm } = useCommon()
+const { t } = useCommon()
 const titleInputRef = ref<InstanceType<typeof OEditableLabel>>()
 const icon = ref('')
 const name = ref('')
