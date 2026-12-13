@@ -1,27 +1,31 @@
 <template>
   <q-page ref="notePage"
-          class="note-version-viewer"
+          class="pi-note in-version"
+          :class="`role-${version.role}`"
           :style="`--note-font: ${font}; --note-font-size: ${ styles.smallText ? '85%' : '100%' }`">
     <q-scroll-area class="o-scroll-wrapper">
-      <section class="layout" :class="[pageView]">
-        <header class="layout-full col-12 cover"
+      <section class="layout" :class="[pageView, version.role]">
+        <header class="layout-full col-12 note-cover"
                  v-if="version.cover">
           <img :src="version.cover" alt="cover" />
         </header>
 
-        <section class="layout-content row justify-center note-meta"
+        <section class="layout-content note-meta"
                 :class="`${pageView} ${version.cover && version.icon ? 'with-cover' : ''}`">
           <section class="note-meta-wrapper">
-            <div class="icon text-readable" v-if="version.icon">
+            <div class="note-icon text-readable" v-if="version.icon">
               <o-icon :name="version.icon" />
             </div>
           </section>
-        </section>
 
-        <section class="layout-content title">
-          <q-input :model-value="version.title"
-                   class=""
-                   borderless readonly />
+          <section class="row items-center note-title">
+            <div class="note-icon text-readable" v-if="version.icon">
+              <o-icon :name="version.icon" />
+            </div>
+            <q-input :model-value="version.title"
+                     class=""
+                     borderless readonly />
+          </section>
         </section>
 
         <YiiEditor ref="yiiEditor"
@@ -42,6 +46,7 @@ import ONotePage from 'components/page/ONotePage.vue'
 import * as Y from 'yjs'
 import { base64ToUint8Array } from 'core/utils/format'
 import { yXmlFragmentToProseMirrorRootNode } from '@tiptap/y-tiptap'
+import { ODatabaseBlock } from 'components/editor/extensions'
 
 const props = defineProps({
   ydoc: {
@@ -66,7 +71,6 @@ const options = computed(() => {
     editable: false,
     locale: localeAlt.value,
     darkMode: darkMode.value,
-    title: true,
     showMainMenu: false,
     showBubbleMenu: false,
     sideMenu: {
@@ -75,6 +79,7 @@ const options = computed(() => {
     pageView: pageView.value,
     extensions: [
       OStarterKit.configure(),
+      ODatabaseBlock,
       'InlineMath',
       'Markdown',
       'OAiBlock',

@@ -4,7 +4,7 @@ from typing import Any, Generic, Optional, TypeVar, cast
 from sqlalchemy import delete, exists
 from sqlmodel import Session, SQLModel, func, select
 
-from app.api.models.query import PaginationQuery, QueryResult, SortOrder
+from app.api.models.query import PaginationQuery, QueryResult, SortDirection
 from app.libs.db_helper import DbHelper
 
 ModelType = TypeVar("ModelType", bound=SQLModel)
@@ -14,6 +14,7 @@ class BaseRepository(Generic[ModelType]):
     def __init__(self, model: type[ModelType], session: Session):
         self.model = model
         self.session = session
+        self.dialect = session.get_bind().dialect.name
 
     def get(self, id: uuid.UUID) -> ModelType | None:
         return self.session.get(self.model, id)
@@ -78,7 +79,7 @@ class BaseRepository(Generic[ModelType]):
 
     def query(self, query: PaginationQuery) -> QueryResult[ModelType]:
         # 1. Basic Filter
-        filters = DbHelper.get_filters(self.model, query.condition)
+        filters = DbHelper.get_filters(self.model, query.condition, dialect=self.dialect)
 
         # 2. stmt
         stmt = select(self.model)
@@ -92,6 +93,7 @@ class BaseRepository(Generic[ModelType]):
 
         # 4. Pagination
         stmt = DbHelper.apply_pagination(stmt, query.pageIndex, query.pageSize)
+        # print(stmt.compile(compile_kwargs={"literal_binds": True}))
 
         # 5. Query
         total = self.session.exec(count_stmt).one()
@@ -105,7 +107,7 @@ class BaseRepository(Generic[ModelType]):
         )
 
     def find_one(
-        self, condition: Optional[dict[str, object]] = None, sort: Optional[dict[str, SortOrder]] = None
+        self, condition: Optional[dict[str, object]] = None, sort: Optional[dict[str, SortDirection]] = None
     ) -> ModelType | None:
         stmt = select(self.model)
 

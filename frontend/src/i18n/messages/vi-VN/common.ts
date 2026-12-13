@@ -102,11 +102,13 @@ export default {
   cover: 'Che phủ',
   coverList: 'Danh sách bìa',
   create: 'Tạo nên',
+  creator: 'Người sáng tạo',
   current: 'Hiện hành',
   custom: 'Phong tục',
   dashboard: 'Bảng điều khiển',
   delete: 'Xóa bỏ',
   deleteConfirm: 'Bạn có chắc chắn muốn xóa mục này không?',
+  deletePermanently: 'Xóa vĩnh viễn',
   description: 'Sự miêu tả',
   details: 'Chi tiết',
   developer: 'Nhà phát triển',
@@ -118,6 +120,8 @@ export default {
   download: 'Tải xuống',
   downloaded: 'Đã tải xuống',
   edit: 'Biên tập',
+  editIcon: 'Biểu tượng chỉnh sửa',
+  editTitle: 'Chỉnh sửa tiêu đề',
   email: 'E-mail',
   enable: 'Cho phép',
   expand: 'Mở rộng',
@@ -125,12 +129,15 @@ export default {
   favorite: 'Mục yêu thích',
   file: 'Tài liệu',
   fileSize: 'Kích thước tệp',
+  filter: 'Lọc',
   formRules: {
     length: '{length} ký tự'
   },
   fullscreen: 'Toàn màn hình',
   fullscreenExit: 'Thoát chế độ toàn màn hình',
   general: 'Tổng quan',
+  getStarted: 'Bắt đầu',
+  getStartedWith: 'Bắt đầu với',
   groupBy: {
     book: 'Theo sách',
     type: 'Theo loại'
@@ -140,11 +147,13 @@ export default {
     center: 'Trung tâm trợ giúp',
     faq: 'Câu hỏi thường gặp'
   },
+  hide: 'Trốn',
   home: 'Trang chủ',
   icon: 'Biểu tượng',
   image: 'Hình ảnh',
   import: 'Nhập khẩu',
   language: 'Ngôn ngữ',
+  library: 'Thư viện',
   like: 'Giống',
   locales: {
     language: 'Ngôn ngữ',
@@ -160,10 +169,12 @@ export default {
   moveDown: 'Di chuyển xuống',
   moveUp: 'Tiến lên',
   name: 'Tên',
+  new: 'Mới',
   noShowAgain: 'Không hiển thị lại',
   ok: 'Được rồi',
   open: 'Mở',
   options: 'Tùy chọn',
+  page: 'Trang',
   password: 'Mật khẩu',
   pin: 'Ghim',
   profile: 'Hồ sơ tài khoản',
@@ -176,6 +187,7 @@ export default {
   quickstart: 'Hướng dẫn nhanh',
   readonly: 'Chỉ đọc',
   ready: 'Sẵn sàng',
+  recent: 'Gần đây',
   recommend: 'Gợi ý',
   refresh: 'Làm cho khỏe lại',
   remove: 'Di dời',
@@ -196,6 +208,7 @@ export default {
   signout: 'Đăng xuất',
   signup: 'Đăng ký',
   smartRename: 'Đổi tên thông minh',
+  sort: 'Loại',
   sortBy: {
     note: 'Ghi chú',
     pageNumber: 'Số trang',
@@ -204,6 +217,7 @@ export default {
     recentRead: 'Bài đọc gần đây',
     title: 'Tiêu đề'
   },
+  source: 'Nguồn',
   status: 'Trạng thái',
   statusOptions: {
     disabled: 'Tàn tật',
@@ -263,11 +277,13 @@ export default {
   toc: 'Mục lục',
   today: 'Hôm nay',
   toolkit: 'Bộ công cụ',
+  trash: 'Rác',
   tray: {
     openApp: 'Mở PileaX',
     quit: 'Ra'
   },
   type: 'Kiểu',
+  typeToSearch: 'Nhập để tìm kiếm',
   unstar: 'Không được ưa thích',
   update: 'Cập nhật',
   updater: {

@@ -19,11 +19,11 @@ export default {
     underline: '밑줄'
   },
   annotationType: {
+    ai: 'AI 검색',
     all: '모두',
     bookmark: '서표',
     highlight: '주석',
-    note: '메모',
-    search: 'AI 검색'
+    note: '메모'
   },
   author: '작가',
   basicInfo: '기본 정보',

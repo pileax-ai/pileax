@@ -59,19 +59,18 @@
         <q-btn icon="add" class="action" flat
                @click.stop="addNote({ parent: prop.node.key, scope: prop.node.data.scope || 1 })"
                v-permission="['owner', 'admin', 'editor']" />
-        <q-btn icon="more_horiz" class="action" flat
-               @click.stop="() => {}">
-          <o-context-menu anchor="top end" self="top start"
-                          :offset="[-50, 6]"
-                          :list="noteCommands(prop.node.data)"
-                          @command="onCommand($event, prop.node.data as Indexable)">
-            <template #list>
-              <q-separator class="bg-accent" />
-              <o-common-item icon="schedule" class="text-tips"
-                             :label="timeMulti(prop.node.data.updateTime).timestamp" />
-            </template>
-          </o-context-menu>
-        </q-btn>
+        <o-menu-btn icon="more_horiz" class="action"
+                    min-width="280px"
+                    :actions="noteCommands(prop.node.data)"
+                    @action="onCommand($event, prop.node.data as Indexable)"
+                    @click.stop="() => {}"
+                    flat icon-only>
+          <template #menu>
+            <q-separator class="bg-accent" />
+            <o-common-item icon="schedule" class="text-tips"
+                           :label="timeMulti(prop.node.data.updateTime).timestamp" />
+          </template>
+        </o-menu-btn>
       </section>
     </template>
   </q-tree>
@@ -82,9 +81,11 @@ import {computed, ref, watch} from 'vue'
 import { timeMulti } from 'core/utils/format'
 import { NoteDefaultIcon } from 'core/constants/constant'
 import OContextMenu from 'core/components/menu/OContextMenu.vue'
+import useNavi from 'src/hooks/useNavi'
 import useNote from 'src/hooks/useNote'
 import useCommon from 'core/hooks/useCommon'
 import useShortcut from 'core/hooks/useShortcut'
+import OMenuBtn from 'core/components/menu/OMenuBtn.vue'
 
 const props = defineProps({
   scope: {
@@ -95,8 +96,10 @@ const props = defineProps({
 
 const { t, confirm } = useCommon()
 const { nativeShortcut } = useShortcut()
+const { currentMenu } = useNavi()
 const {
   notes,
+  pageyNotes,
   currentNote,
   addNote,
   openNote,
@@ -117,17 +120,17 @@ const selected = ref('')
 const noteTree = computed(() => {
   switch (props.scope) {
     case 'personal': {
-      const personalNotes = notes.value.filter(item => item.scope === 1)
+      const personalNotes = pageyNotes.value.filter(item => item.scope === 1)
       return buildNoteTree(personalNotes, null, true)
     }
     case 'team': {
-      const teamNotes = notes.value.filter(item => item.scope === 2)
+      const teamNotes = pageyNotes.value.filter(item => item.scope === 2)
       return buildNoteTree(teamNotes, null, true)
     }
     case 'favorite':
       return buildFavoriteTree(notes.value,  true)
     default:
-      return buildNoteTree(notes.value, null, true)
+      return buildNoteTree(pageyNotes.value, null, true)
   }
 })
 
@@ -271,7 +274,7 @@ function onDrop (e: DragEvent, node: Indexable) {
   target.classList.remove('drag-enter')
 }
 
-watch(() => currentNote.value, (newValue) => {
+watch(() => currentMenu.value, (newValue) => {
   selected.value = newValue.id
 })
 
@@ -290,7 +293,7 @@ watch(() => currentNote.value, (newValue) => {
       }
 
       .note-item {
-        height: 36px;
+        height: 30px;
         padding: 0 4px;
         border-radius: 4px;
 
@@ -346,7 +349,7 @@ watch(() => currentNote.value, (newValue) => {
       }
 
       .q-tree__node-header {
-        height: 36px;
+        height: 30px;
         padding: 0;
         margin: 2px 8px 0 8px;
         border-radius: 2px;

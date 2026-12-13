@@ -46,7 +46,7 @@ function onClick() {
 <style lang="scss">
 .o-navi-item {
   padding: 0 10px;
-  min-height: 48px;
+  min-height: 36px;
   border-radius: 4px;
   margin: 2px 0;
 
@@ -63,6 +63,7 @@ function onClick() {
     content: "";
     width: 100%;
     height: 100%;
+    border-radius: 4px;
     position: absolute;
     left: 0;
     top: 0;

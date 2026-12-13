@@ -19,11 +19,11 @@ export default {
     underline: 'Souligner'
   },
   annotationType: {
+    ai: 'Recherche IA',
     all: 'Tous',
     bookmark: 'Signet',
     highlight: 'Annotation',
-    note: 'Note',
-    search: 'Recherche IA'
+    note: 'Note'
   },
   author: 'Auteur',
   basicInfo: 'Informations de base',

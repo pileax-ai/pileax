@@ -102,11 +102,13 @@ export default {
   cover: '씌우다',
   coverList: '표지 목록',
   create: '만들다',
+  creator: '창조자',
   current: '현재의',
   custom: '관습',
   dashboard: '계기반',
   delete: '삭제',
   deleteConfirm: '이 항목을 삭제하시겠습니까?',
+  deletePermanently: '영구 삭제',
   description: '설명',
   details: '세부',
   developer: '개발자',
@@ -118,6 +120,8 @@ export default {
   download: '다운로드',
   downloaded: '다운로드됨',
   edit: '편집하다',
+  editIcon: '편집 아이콘',
+  editTitle: '제목 수정',
   email: '이메일',
   enable: '할 수 있게 하다',
   expand: '확장하다',
@@ -125,12 +129,15 @@ export default {
   favorite: '즐겨찾기',
   file: '파일',
   fileSize: '파일 크기',
+  filter: '필터',
   formRules: {
     length: '{length} 문자'
   },
   fullscreen: '전체 화면',
   fullscreenExit: '전체 화면 종료',
   general: '일반적인',
+  getStarted: '시작하기',
+  getStartedWith: '시작하기',
   groupBy: {
     book: '책으로',
     type: '유형별로'
@@ -140,11 +147,13 @@ export default {
     center: '도움말 센터',
     faq: '자주 묻는 질문'
   },
+  hide: '숨다',
   home: '집',
   icon: '상',
   image: '영상',
   import: '수입',
   language: '언어',
+  library: '도서관',
   like: '좋다',
   locales: {
     language: '언어',
@@ -160,10 +169,12 @@ export default {
   moveDown: '아래로 이동',
   moveUp: '위로 이동',
   name: '이름',
+  new: '새로운',
   noShowAgain: '다시 표시하지 않음',
   ok: '좋아요',
   open: '열려 있는',
   options: '옵션',
+  page: '페이지',
   password: '비밀번호',
   pin: '핀',
   profile: '계정 프로필',
@@ -176,6 +187,7 @@ export default {
   quickstart: '빠른 시작',
   readonly: '읽기 전용',
   ready: '준비가 된',
+  recent: '최근의',
   recommend: '추천하다',
   refresh: '새로 고치다',
   remove: '제거하다',
@@ -196,6 +208,7 @@ export default {
   signout: '로그아웃',
   signup: '회원가입',
   smartRename: '스마트 이름 변경',
+  sort: '종류',
   sortBy: {
     note: '메모',
     pageNumber: '페이지 번호',
@@ -204,6 +217,7 @@ export default {
     recentRead: '최근 읽은 글',
     title: '제목'
   },
+  source: '원천',
   status: '상태',
   statusOptions: {
     disabled: '장애가 있는',
@@ -263,11 +277,13 @@ export default {
   toc: '목차',
   today: '오늘',
   toolkit: '툴킷',
+  trash: '쓰레기',
   tray: {
     openApp: '파일렉스 열기',
     quit: '출구'
   },
   type: '유형',
+  typeToSearch: '검색하려면 입력하세요',
   unstar: '싫어함',
   update: '업데이트',
   updater: {

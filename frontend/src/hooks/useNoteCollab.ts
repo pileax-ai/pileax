@@ -21,7 +21,7 @@ export default function () {
     setCurrentNote
   } = useNote()
 
-  const metaKeys = ['icon', 'cover', 'title']
+  const metaKeys = ['icon', 'cover', 'title', 'role', 'properties']
   const noteId = ref('')
 
   // collab
@@ -162,7 +162,7 @@ export default function () {
   }
   const throttleUpdateTime = throttle(updateTime, 5000)
 
-  const setMeta = (key: string, value: string) => {
+  const setMeta = (key: string, value: string, updateMenu = true) => {
     if (!metaKeys.includes(key)) return
 
     if (collabEnabled.value) {
@@ -174,7 +174,7 @@ export default function () {
       saveNote({
         id: currentNote.value.id,
         [key]: value
-      }, true)
+      }, true, updateMenu)
     }
   }
   const debounceSetMeta = debounce(setMeta, 1000)
@@ -255,32 +255,41 @@ export default function () {
   /**
    * Add or update icon
    */
-  const addIcon = () => {
+  const addIcon = (updateMenu = true) => {
     const icons = NoteDefaultIcons
     const index = Math.floor(Math.random() * icons.length)
     const icon = icons[index] ?? NoteDefaultIcon
-    setMeta('icon', icon)
+    setMeta('icon', icon, updateMenu)
   }
 
-  const updateIcon = (option: Indexable) => {
-    setMeta('icon', option.value)
+  const updateIcon = (option: Indexable, updateMenu = true) => {
+    setMeta('icon', option.value, updateMenu)
   }
 
   /**
    * Set cover
    */
-  const setCover = (cover = 'random') => {
+  const setCover = (cover = 'random', updateMenu = true) => {
     if (cover === 'random') {
       const covers = NoteDefaultCovers
       const index = Math.floor(Math.random() * covers.length)
       cover = covers[index] ?? '/images/book/dark-bubble_nebula.jpg'
     }
-    setMeta('cover', cover)
+    setMeta('cover', cover, updateMenu)
   }
 
-  const setTitle = (title?: any ) => {
+  const setTitle = (title?: any, updateMenu = true) => {
     // console.log('setTitle', title)
-    setMeta('title', title || '')
+    setMeta('title', title || '', updateMenu)
+  }
+
+  const setRole = (role?: any, updateMenu = true) => {
+    // console.log('setType', title)
+    setMeta('role', role || 'note', updateMenu)
+  }
+
+  const setProperties = (val?: any, updateMenu = true) => {
+    setMeta('properties', val || {}, updateMenu)
   }
 
   onDeactivated(() => {
@@ -296,6 +305,8 @@ export default function () {
     updateIcon,
     setCover,
     setTitle,
+    setRole,
+    setProperties,
     throttleUpdateTime,
   }
 }

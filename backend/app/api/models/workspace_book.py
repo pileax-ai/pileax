@@ -1,6 +1,7 @@
 import uuid
 
 import sqlalchemy as sa
+from sqlalchemy import Index
 from sqlmodel import Field, UniqueConstraint, text
 
 from app.api.models.base import GUID, BaseApiModel, BaseMixin, BaseSQLModel, uuid_field
@@ -12,7 +13,11 @@ from app.constants import UUID_NIL
 class WorkspaceBook(BaseSQLModel, BaseMixin, table=True):
     __tablename__ = "workspace_book"
 
-    __table_args__ = (UniqueConstraint("workspace_id", "book_id", "user_id", name="unique_workspace_user_book"),)
+    __table_args__ = (
+        UniqueConstraint("workspace_id", "book_id", "user_id", name="unique_workspace_user_book"),
+        Index("ix_workspace_book_user_ws_group", "user_id", "workspace_id", "book_group_id"),
+        Index("ix_workspace_book_group_user_ws", "book_group_id", "user_id", "workspace_id"),
+    )
 
     workspace_id: uuid.UUID = uuid_field()
     book_id: uuid.UUID = uuid_field()

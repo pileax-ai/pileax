@@ -35,7 +35,7 @@ export default function () {
   const id = ref('')
   const view = ref('details')
 
-  const { t, confirm, dialog } = useCommon()
+  const { t, confirm } = useCommon()
   const componentStore = useComponentStoreWithOut()
 
   function initQuery({api = '', path = '/query', columnList = [], title = ''}) {

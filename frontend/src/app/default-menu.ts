@@ -41,6 +41,27 @@ export const defaultConsoleMenus: MenuItem[] = [
     action: 1,
     meta: {icon: 'notes'},
     children: [
+      {
+        id: 'note-library',
+        name: 'library',
+        action: 1,
+        path: '/note/library',
+        meta: {icon: 'icon-book-library', hidden: true},
+      },
+      {
+        id: 'note-database',
+        name: 'data.database._',
+        action: 1,
+        path: '/note/database',
+        meta: {icon: 'mdi-database-outline', hidden: true},
+      },
+      {
+        id: 'note-trash',
+        name: 'trash',
+        action: 1,
+        path: '/note/trash',
+        meta: {icon: 'mdi-trash-can-outline', hidden: true},
+      },
     ]
   },
   {

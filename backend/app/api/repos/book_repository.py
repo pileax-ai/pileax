@@ -59,7 +59,7 @@ class BookRepository(BaseRepository[Book]):
         filter_mapping = {
             Book: ["author", "description", "extension", "isbn", "publisher", "subtitle", "title", "title_pinyin"],
         }
-        filters = DbHelper.get_filters(Book, query.condition)
+        filters = DbHelper.get_filters(Book, query.condition, dialect=self.dialect)
         filters.append(or_(Book.user_id == user_id, Book.workspace_id == workspace_id))
 
         # 1.2 or filter
@@ -79,7 +79,7 @@ class BookRepository(BaseRepository[Book]):
                 if DbHelper.is_pinyin(title_value):
                     or_condition["title_pinyin__icontains"] = title_value
 
-            or_filter = DbHelper.build_or_filters(filter_mapping, or_condition)
+            or_filter = DbHelper.build_or_filters(filter_mapping, or_condition, dialect=self.dialect)
             if or_filter is not None:
                 filters.append(or_filter)
 

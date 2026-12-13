@@ -41,16 +41,21 @@
 
 <script setup lang="ts">
 import { ref, reactive, onBeforeMount } from 'vue'
-import useNote from 'src/hooks/useNote'
 import NoteCoverManager from './note-cover-manager/index.vue'
 
+const props = defineProps({
+  noteHook: {
+    type: Function,
+    required: true
+  }
+})
 const emit = defineEmits(['cover'])
 
 const {
   currentNote,
   currentNoteCover,
   saveNote,
-} = useNote()
+} = props.noteHook()
 
 const isDragging = ref(false)
 const coverPosition = ref(50) // Default middle (50%)

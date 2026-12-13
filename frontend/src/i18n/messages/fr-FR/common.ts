@@ -102,11 +102,13 @@ export default {
   cover: 'Couverture',
   coverList: 'Liste des couvertures',
   create: 'Créer',
+  creator: 'Créateur',
   current: 'Actuel',
   custom: 'Coutume',
   dashboard: 'Tableau de bord',
   delete: 'Supprimer',
   deleteConfirm: 'Êtes-vous sûr de vouloir supprimer cet élément ?',
+  deletePermanently: 'Supprimer définitivement',
   description: 'Description',
   details: 'Détails',
   developer: 'Promoteur',
@@ -118,6 +120,8 @@ export default {
   download: 'Télécharger',
   downloaded: 'Téléchargé',
   edit: 'Modifier',
+  editIcon: 'Icône Modifier',
+  editTitle: 'Modifier le titre',
   email: 'E-mail',
   enable: 'Activer',
   expand: 'Développer',
@@ -125,12 +129,15 @@ export default {
   favorite: 'Favoris',
   file: 'Déposer',
   fileSize: 'Taille du fichier',
+  filter: 'Filtre',
   formRules: {
     length: '{length} caractères'
   },
   fullscreen: 'Plein écran',
   fullscreenExit: 'Quitter le mode plein écran',
   general: 'Général',
+  getStarted: 'Commencer',
+  getStartedWith: 'Commencez par',
   groupBy: {
     book: 'Par le livre',
     type: 'Par type'
@@ -140,11 +147,13 @@ export default {
     center: 'Centre d\'aide',
     faq: 'FAQ'
   },
+  hide: 'Cacher',
   home: 'Maison',
   icon: 'Icône',
   image: 'Image',
   import: 'Importer',
   language: 'Langue',
+  library: 'Bibliothèque',
   like: 'Comme',
   locales: {
     language: 'Langue',
@@ -160,10 +169,12 @@ export default {
   moveDown: 'Descendre',
   moveUp: 'Monter en gamme',
   name: 'Nom',
+  new: 'Nouveau',
   noShowAgain: 'Ne plus afficher',
   ok: 'D\'accord',
   open: 'Ouvrir',
   options: 'Options',
+  page: 'Page',
   password: 'Mot de passe',
   pin: 'Épingle',
   profile: 'Profil du compte',
@@ -176,6 +187,7 @@ export default {
   quickstart: 'Démarrage rapide',
   readonly: 'Lecture seule',
   ready: 'Prêt',
+  recent: 'Récent',
   recommend: 'Recommander',
   refresh: 'Rafraîchir',
   remove: 'Retirer',
@@ -196,6 +208,7 @@ export default {
   signout: 'se déconnecter',
   signup: 'S\'inscrire',
   smartRename: 'Renommage intelligent',
+  sort: 'Trier',
   sortBy: {
     note: 'Note',
     pageNumber: 'Numéro de page',
@@ -204,6 +217,7 @@ export default {
     recentRead: 'Lecture récente',
     title: 'Titre'
   },
+  source: 'Source',
   status: 'Statut',
   statusOptions: {
     disabled: 'Désactivé',
@@ -263,11 +277,13 @@ export default {
   toc: 'Table des matières',
   today: 'Aujourd\'hui',
   toolkit: 'boîte à outils',
+  trash: 'Poubelle',
   tray: {
     openApp: 'Ouvrir PileaX',
     quit: 'Sortie'
   },
   type: 'Taper',
+  typeToSearch: 'Saisissez votre recherche',
   unstar: 'Défavorisé',
   update: 'Mise à jour',
   updater: {

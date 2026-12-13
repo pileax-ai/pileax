@@ -13,7 +13,7 @@
         <q-breadcrumbs-el :to="`/note/${item.id}`"
                           :class="{ 'is-icon': isIcon(item.icon || '') }"
                           class="text-tips">
-          <q-icon :name="item.icon || NoteDefaultIcon" />
+          <o-icon :name="item.icon || NoteDefaultIcon" />
           <div class="label">
             {{ item.title }}
           </div>
@@ -25,7 +25,7 @@
       <q-breadcrumbs-el :to="`/note/${currentNote.id}`"
                         :class="{ 'is-icon': isIcon(currentNote.icon || '') }"
                         class="text-tips">
-        <q-icon :name="currentNote.icon || NoteDefaultIcon" />
+        <o-icon :name="currentNote.icon || NoteDefaultIcon" />
         <div class="label">
           {{ currentNote.title || 'New page' }}
         </div>
@@ -84,16 +84,23 @@ const links = computed(() => {
   }
 
   a {
+    display: flex !important;
     padding: 2px 4px;
+    align-items: center;
+    flex-shrink: 0;
+    line-height: 1;
 
     &:hover {
       background: var(--q-accent);
       border-radius: 4px;
     }
 
-    .q-icon {
-      margin-top: -6px;
+    .o-icon {
+      font-size: 16px;
+      //margin-top: -6px;
       margin-right: 4px;
+
+
     }
     .is-icon {
       .q-icon {

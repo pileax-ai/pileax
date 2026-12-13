@@ -19,11 +19,11 @@ export default {
     underline: 'Unterstreichen'
   },
   annotationType: {
+    ai: 'KI-Suche',
     all: 'Alle',
     bookmark: 'Lesezeichen',
     highlight: 'Anmerkung',
-    note: 'Notiz',
-    search: 'KI-Suche'
+    note: 'Notiz'
   },
   author: 'Autor',
   basicInfo: 'Grundlegende Informationen',

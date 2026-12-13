@@ -53,11 +53,19 @@ export default function () {
     return noteStore.value.notes
   })
 
+  const pageyNotes = computed(() => {
+    return notes.value.filter(item => item.type === 'page')
+  })
+
   const currentNoteId = computed(() => {
     return noteStore.value.noteId
   })
 
-  function setCurrentNote(note: Note | null, refresh = true, publish = false) {
+  const noteSideWidth = computed(() => {
+    return naviStore.noteSideWidth
+  })
+
+  function setCurrentNote(note: Note | null, refresh = true, publish = false, updateMenu = true) {
     // console.log('setCurrentNote', note)
     if (!note) return
 
@@ -65,28 +73,32 @@ export default function () {
     noteStore.value.setCurrentNote(note)
 
     // update menu/tab
-    const menu = {
-      id: note.id,
-      name: note.title || 'New page',
-      path: `/note/${note.id}`,
-      action: 1,
-      meta: {
-        type: 'note',
-        icon: note.icon || '✍',
-        iconClass: 'emoji'
-      }
-    } as MenuItem
-    naviStore.setCurrentMenu(menu)
+    if (updateMenu) {
+      const menu = {
+        id: note.id,
+        name: note.title || 'New page',
+        path: `/note/${note.id}`,
+        action: 1,
+        meta: {
+          type: 'note',
+          icon: note.icon || '✍',
+          iconClass: 'emoji'
+        }
+      } as MenuItem
+      naviStore.setCurrentMenu(menu)
+    }
 
     // refresh
     if (refresh) {
-      refreshNote(note, publish)
+      refreshNote(note, publish, updateMenu)
     }
   }
 
   async function initNoteData() {
     try {
-      const notes = await noteService.getAll()
+      const notes = await noteService.getAll({
+        status: 1
+      })
       noteStore.value.setNotes(notes)
     } catch (err) {
       if (axios.isAxiosError(err) && err?.response?.status === 403) {
@@ -95,7 +107,7 @@ export default function () {
     }
   }
 
-  function refreshNote(note: Note, publish = true) {
+  function refreshNote(note: Note, publish = true, updateMenu = true) {
     // console.log('refreshNote', note, publish)
     const index = notes.value.findIndex((n) => n.id === note.id)
     if (index >= 0) {
@@ -105,7 +117,7 @@ export default function () {
     }
 
     if (note.id === currentNote.value.id) {
-      setCurrentNote(note, false)
+      setCurrentNote(note, false, false, updateMenu)
     }
 
     if (publish) {
@@ -131,13 +143,15 @@ export default function () {
   function addNote({
      parent = '',
      source = '',
-     scope = 1 } = {}
+     scope = 1,
+     type = '' } = {}
   ) {
     const id = UUID()
     const query = {} as Indexable
     if (parent) query.parent = parent
     if (source) query.source = source
     if (scope) query.scope = scope
+    if (type) query.type = type
 
     router.push({
       name: 'note',
@@ -146,10 +160,10 @@ export default function () {
     })
   }
 
-  function saveNoteRemote(data: Indexable): Promise<Indexable> {
+  function saveNoteRemote(data: Indexable, updateMenu = true): Promise<Indexable> {
     return new Promise((resolve, reject) => {
       noteService.save(data).then(res => {
-        refreshNote(res)
+        refreshNote(res, true, updateMenu)
         resolve(res)
       }).catch(err => {
         reject(err)
@@ -159,16 +173,16 @@ export default function () {
 
   const debounceSaveNoteRemote = debounce(saveNoteRemote, 2500)
 
-  function saveNote(data: Indexable, debounce = false) {
+  function saveNote(data: Indexable, debounce = false, updateMenu = true) {
     refreshNote({
       ...currentNote.value,
       ...data,
-    })
+    }, true, updateMenu)
 
     if (debounce) {
-      debounceSaveNoteRemote(data)
+      debounceSaveNoteRemote(data, updateMenu)
     } else {
-      saveNoteRemote(data)
+      saveNoteRemote(data, updateMenu)
     }
     debounceCreateVersion()
   }
@@ -200,13 +214,14 @@ export default function () {
     })
   }
 
-  function beforeDeleteNote(note: Indexable) {
+  function beforeDeleteNote(note: Indexable, { callback = () => {} } = {}) {
     confirm(t('deleteConfirm'),
       {
         icon: note.icon,
         label: note.title,
         onOk: () => {
           deleteNote(note)
+          callback()
         }
       }
     )
@@ -240,6 +255,29 @@ export default function () {
     }
   }
 
+
+  function beforeDeletePermanently(note: Indexable, { callback = () => {} } = {}) {
+    console.log('aa', note)
+    confirm(t('deleteConfirm'),
+      {
+        icon: note.icon,
+        label: note.title,
+        onOk: async () => {
+          await deletePermanently(note.id)
+          callback()
+        }
+      }
+    )
+  }
+
+  async function deletePermanently(id: string) {
+    try {
+      await noteService.deletePermanently(id)
+    } catch (err) {
+      console.error(err)
+    }
+  }
+
   function setParent(id: string, newParent: string) {
     saveNote({
       id: id,
@@ -248,9 +286,11 @@ export default function () {
   }
 
   function toggleFavorite(data: Indexable) {
-    saveNote({
+    noteService.favorite({
       id: data.id,
       favorite: data.favorite === 1 ? 0 : 1
+    }).then(res => {
+      refreshNote(res, true, false)
     })
   }
 
@@ -300,7 +340,9 @@ export default function () {
           parent: item.parent,
           data: item,
           allowDrop: true,
-          children: buildNoteTree(items, item.id, addEmptyNode)
+          children: item.type === 'page'
+            ? buildNoteTree(items, item.id, addEmptyNode)
+            : []
         }
       })
     if (list.length == 0 && addEmptyNode) {
@@ -315,6 +357,39 @@ export default function () {
         children: []
       })
     }
+    return list
+  }
+
+  function buildTableData(view = 'recent') {
+    let list = [...notes.value]
+    switch (view) {
+      case 'recent':
+        list = list.toSorted((a, b) => b.updateTime.localeCompare(a.updateTime))
+        break
+      case 'favorite':
+        list = list.filter(item => item.favorite === 1)
+        break
+      case 'private':
+        list = list.filter(item => item.scope === 1)
+        break
+      case 'team':
+        list = list.filter(item => item.scope === 2)
+        break
+    }
+
+    return list
+    // return buildNoteTreeTable(list)
+  }
+
+  function buildNoteTreeTable(items: Note[], id: string | null = null, addEmptyNode = false) {
+    const list: any[] = items
+      .filter(item => item['parent'] === id)
+      .map((item) => {
+        return {
+          ...item,
+          children: buildNoteTreeTable(items, item.id, addEmptyNode)
+        }
+      })
     return list
   }
 
@@ -336,11 +411,17 @@ export default function () {
     return list
   }
 
-  function openNote(note: Indexable, source = '') {
+  function openNote(note: Indexable, {
+    source = '',
+    type = '',
+    dataSourceId = '',
+  } = {}) {
     const id = note.id
     if (id) {
       const query = {} as Indexable
       if (source) query.source = source
+      if (type) query.type = type
+      if (dataSourceId) query.dataSourceId = dataSourceId
       router.push({
         name: 'note',
         params: { id },
@@ -391,23 +472,32 @@ export default function () {
     return isOwner(note.userId) || hasAdminPermission()
   }
 
+  function setNoteSideWidth(val: string) {
+    naviStore.setNoteSideWidth(val)
+  }
+
   return {
     noteStore,
     noteService,
     notes,
+    pageyNotes,
     recentNotes,
     currentNote,
     currentNoteCover,
     currentNoteId,
+    noteSideWidth,
 
     setCurrentNote,
     initNoteData,
     getRecentNotes,
     buildNoteTree,
+    buildNoteTreeTable,
     buildFavoriteTree,
+    buildTableData,
     addNote,
     openNote,
     beforeDeleteNote,
+    beforeDeletePermanently,
     saveNote,
     saveNoteRemote,
     saveNoteMarkdown,
@@ -422,6 +512,7 @@ export default function () {
     deleteNote,
     exportMarkdown,
     canEdit,
-    canAdmin
+    canAdmin,
+    setNoteSideWidth,
   }
 }

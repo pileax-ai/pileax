@@ -13,10 +13,6 @@ export class WorkspaceBookService extends BaseService {
     return GET({ name: this.apiName, path: '/stats'})
   }
 
-  async queryDetails(body: Indexable): Promise<any> {
-    return POST({ name: this.apiName, path: '/query/details', body })
-  }
-
   deleteBatch(body: string[]) {
     return POST({ name: this.apiName, path: '/batch', body })
   }

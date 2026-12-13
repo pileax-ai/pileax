@@ -232,7 +232,6 @@ const tab = computed(() => {
 
 const type = computed(() => dialog.value.type)
 
-
 const onPan = (evt: any) => {
   if (isMaximized.value) return
   pos.x += evt.delta.x

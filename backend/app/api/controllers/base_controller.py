@@ -48,11 +48,11 @@ class BaseController(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
                 item["userId"] = self.user.id
             return self.service.create(self.model(**item))
 
-    def get(self, id: UUID, filter_by_workspace=True) -> Any:
+    def get(self, id: UUID, filter_by_workspace=True, raise_exception=True) -> Any:
         if filter_by_workspace:
-            return self.service.get_by_owner(Owner(user_id=self.user.id, workspace=self.workspace), id)
+            return self.service.get_by_owner(Owner(user_id=self.user.id, workspace=self.workspace), id, raise_exception)
         else:
-            return self.service.get_by_owner(Owner(user_id=self.user.id), id)
+            return self.service.get_by_owner(Owner(user_id=self.user.id), id, raise_exception)
 
     def update(self, item_in: UpdateSchemaType, exclude_defaults=True) -> Any:
         return self.service.update_by_owner(

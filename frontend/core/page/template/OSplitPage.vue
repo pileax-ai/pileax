@@ -257,7 +257,6 @@ onMounted(() => {
     z-index: 2002;
     background: var(--q-secondary);
 
-
     .q-splitter--vertical, .q-splitter--horizontal {
       height: 100vh;
     }

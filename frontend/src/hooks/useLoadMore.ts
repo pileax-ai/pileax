@@ -36,7 +36,7 @@ export default function () {
   const view = ref('details')
 
   const { getScrollTarget, setVerticalScrollPosition } = scroll
-  const { t, confirm, dialog } = useCommon()
+  const { t } = useCommon()
   const componentStore = useComponentStoreWithOut()
 
   function initQuery({

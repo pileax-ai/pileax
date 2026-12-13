@@ -1,10 +1,11 @@
 import { Platform, Dialog, copyToClipboard } from 'quasar'
 import { useI18n } from 'vue-i18n'
-import { notifySuccess } from 'core/utils/control'
+import { notifySuccess, showNewDialog } from 'core/utils/control'
 import { useComponentStoreWithOut } from 'stores/component'
 import { ipcProvider, ipcService } from 'src/api/ipc'
+import { computed, markRaw } from 'vue'
+import OTipsDialog from 'core/components/dialog/OTipsDialog.vue'
 import OBadge from 'core/components/misc/OBadge.vue'
-import { markRaw } from 'vue'
 
 export const isMobile = Platform.is.mobile
 export const getArrayItem = (array :Indexable[], value :string, field = '') => {
@@ -48,8 +49,8 @@ export default function () {
       icon = '',
       label = '',
       color = 'red',
-      onCancel = (res: any) => {},
-      onOk = (res: any) => {},
+      onCancel = (res?: any) => {},
+      onOk = (res?: any) => {},
     } = {}
   ) => {
     const messages: Indexable[] = [
@@ -67,13 +68,12 @@ export default function () {
       },)
     }
 
-    componentStore.setDialog({
-      type: 'tips',
+    const dialog = showNewDialog(OTipsDialog, {
       icon: badge,
       title: t('tips'),
-      message: messages,
-      onCancel: onCancel,
-      onOk: onOk,
+      messages: messages,
+      okHandler: onOk,
+      cancelHandler: onCancel,
     })
   }
 
@@ -86,7 +86,7 @@ export default function () {
     return await ipcService.publicPath(url)
   }
 
-  const dialog = Dialog.create
+  const dialog = computed(() => componentStore.dialog)
 
   return {
     t,

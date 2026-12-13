@@ -84,6 +84,21 @@ const routes: RouteRecordRaw[] = [
         component: () => import('pages/console/note/note/index.vue'),
         name: 'note',
       },
+      {
+        path: 'database',
+        component: () => import('pages/console/note/database/index.vue'),
+        name: 'note-database',
+      },
+      {
+        path: 'library',
+        component: () => import('pages/console/note/library/index.vue'),
+        name: 'note-library',
+      },
+      {
+        path: 'trash',
+        component: () => import('pages/console/note/trash/index.vue'),
+        name: 'note-trash',
+      },
     ]
   },
   {

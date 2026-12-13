@@ -19,11 +19,11 @@ export default {
     underline: 'Gạch chân'
   },
   annotationType: {
+    ai: 'Tìm kiếm AI',
     all: 'Tất cả',
     bookmark: 'Đánh dấu trang',
     highlight: 'Chú thích',
-    note: 'Ghi chú',
-    search: 'Tìm kiếm AI'
+    note: 'Ghi chú'
   },
   author: 'Tác giả',
   basicInfo: 'Thông tin cơ bản',

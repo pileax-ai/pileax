@@ -1,7 +1,7 @@
 <template>
   <section class="book-details">
     <q-card flat v-if="!descExpanded">
-      <q-responsive :ratio="1">
+      <q-responsive :ratio="1" class="full-width">
         <div class="cover">
           <img :src="coverUrl" />
         </div>

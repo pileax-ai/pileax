@@ -9,10 +9,6 @@ import { BaseService } from 'src/api/service/remote/base'
 export class WorkspaceMemberService extends BaseService {
   protected apiName = 'workspaceMember'
 
-  async queryDetails(body: Indexable): Promise<any> {
-    return POST({ name: this.apiName, path: '/query/details', body })
-  }
-
   async acceptInvite(id: string): Promise<any> {
     return POST({ name: this.apiName, path: '/accept', query: { id } })
   }

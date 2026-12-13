@@ -7,6 +7,7 @@
               :style="`--svg-icon-size: ${size};`"
               colored
               v-else-if="name.indexOf('icon') === 0" />
+  <span :class="`o-icon codicon ${name}`" v-else-if="name.indexOf('codicon') === 0"></span>
   <img :src="$public(pngPath)" alt="icon" class="o-icon" v-bind="$attrs"
        v-else-if="name.indexOf('png') === 0" />
   <img :src="name" alt="icon" class="o-icon" v-bind="$attrs"
@@ -19,12 +20,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { isIcon } from 'core/utils/misc'
-import ONotePage from 'components/page/ONotePage.vue'
 
 const props = defineProps({
   name: {
     type: String,
-    default: ''
+    default: '',
+    required: true
   },
   size: {
     type: String,

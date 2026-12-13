@@ -19,11 +19,11 @@ export default {
     underline: 'Menggarisbawahi'
   },
   annotationType: {
+    ai: 'Pencarian AI',
     all: 'Semua',
     bookmark: 'Tandai',
     highlight: 'Anotasi',
-    note: 'Catatan',
-    search: 'Pencarian AI'
+    note: 'Catatan'
   },
   author: 'Pengarang',
   basicInfo: 'Informasi Dasar',

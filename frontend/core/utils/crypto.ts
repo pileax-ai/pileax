@@ -35,3 +35,10 @@ export const Base64HmacSha1 = (message: string, privateKey: string) => {
 export const UUID = () => {
   return uuidv4()
 }
+
+export const shortId = (length = 8) => {
+  if (length < 2) length = 2
+  if (length > 32) length = 32
+  const uuid = uuidv4().replace(/-/g, '')
+  return uuid.slice(0, length)
+}

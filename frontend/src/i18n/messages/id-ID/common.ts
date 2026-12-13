@@ -102,11 +102,13 @@ export default {
   cover: 'Menutupi',
   coverList: 'Daftar Sampul',
   create: 'Membuat',
+  creator: 'Pencipta',
   current: 'Saat ini',
   custom: 'Kebiasaan',
   dashboard: 'Dasbor',
   delete: 'Menghapus',
   deleteConfirm: 'Apakah Anda yakin ingin menghapus item ini?',
+  deletePermanently: 'Hapus Secara Permanen',
   description: 'Keterangan',
   details: 'Detail',
   developer: 'Pengembang',
@@ -118,6 +120,8 @@ export default {
   download: 'Unduh',
   downloaded: 'Diunduh',
   edit: 'Edit',
+  editIcon: 'Ikon edit',
+  editTitle: 'Edit judul',
   email: 'E-mail',
   enable: 'Memungkinkan',
   expand: 'Memperluas',
@@ -125,12 +129,15 @@ export default {
   favorite: 'Favorit',
   file: 'Mengajukan',
   fileSize: 'Ukuran File',
+  filter: 'Menyaring',
   formRules: {
     length: '{length} karakter'
   },
   fullscreen: 'Layar Penuh',
   fullscreenExit: 'Keluar dari Layar Penuh',
   general: 'Umum',
+  getStarted: 'Mulai',
+  getStartedWith: 'Mulailah dengan',
   groupBy: {
     book: 'Oleh Buku',
     type: 'Berdasarkan Jenis'
@@ -140,11 +147,13 @@ export default {
     center: 'Pusat Bantuan',
     faq: 'Pertanyaan yang Sering Diajukan (FAQ)'
   },
+  hide: 'Bersembunyi',
   home: 'Rumah',
   icon: 'Ikon',
   image: 'Gambar',
   import: 'Impor',
   language: 'Bahasa',
+  library: 'Perpustakaan',
   like: 'Menyukai',
   locales: {
     language: 'Bahasa',
@@ -160,10 +169,12 @@ export default {
   moveDown: 'Turun ke bawah',
   moveUp: 'Naikkan',
   name: 'Nama',
+  new: 'Baru',
   noShowAgain: 'Jangan tampilkan lagi',
   ok: 'Oke',
   open: 'Membuka',
   options: 'Opsi',
+  page: 'Halaman',
   password: 'Kata sandi',
   pin: 'Pin',
   profile: 'Profil Akun',
@@ -176,6 +187,7 @@ export default {
   quickstart: 'Panduan Singkat',
   readonly: 'Hanya baca',
   ready: 'Siap',
+  recent: 'Terkini',
   recommend: 'Menyarankan',
   refresh: 'Menyegarkan',
   remove: 'Menghapus',
@@ -196,6 +208,7 @@ export default {
   signout: 'Keluar',
   signup: 'Mendaftar',
   smartRename: 'Penggantian nama cerdas',
+  sort: 'Menyortir',
   sortBy: {
     note: 'Catatan',
     pageNumber: 'Nomor Halaman',
@@ -204,6 +217,7 @@ export default {
     recentRead: 'Bacaan Terbaru',
     title: 'Judul'
   },
+  source: 'Sumber',
   status: 'Status',
   statusOptions: {
     disabled: 'Dengan disabilitas',
@@ -263,11 +277,13 @@ export default {
   toc: 'Daftar Isi',
   today: 'Hari ini',
   toolkit: 'Perangkat Alat',
+  trash: 'Sampah',
   tray: {
     openApp: 'Buka PileaX',
     quit: 'KELUAR'
   },
   type: 'Jenis',
+  typeToSearch: 'Ketik untuk mencari',
   unstar: 'Tidak disukai',
   update: 'Memperbarui',
   updater: {

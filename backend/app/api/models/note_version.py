@@ -83,5 +83,6 @@ class NoteVersionPublic(NoteVersionCreate, BaseMixin):
 
 
 class NoteVersionDetails(NoteVersionPublic):
+    role: str | None
     user_name: str
     user_avatar: str | None

@@ -1,5 +1,5 @@
 import { BaseService } from 'src/api/service/remote/base'
-import { POST } from 'src/hooks/useRequest'
+import { DELETE, POST } from 'src/hooks/useRequest'
 
 /**
  * Note Service
@@ -13,6 +13,18 @@ export class NoteService extends BaseService {
 
   duplicate(id: string): Promise<any> {
     return POST({ name: this.apiName, path: '/duplicate', query: { id } })
+  }
+
+  favorite(body: Indexable): Promise<any> {
+    return POST({ name: this.apiName, path: '/favorite', body })
+  }
+
+  deletePermanently(id: string): Promise<any> {
+    return DELETE({ name: this.apiName, path: '/permanently', query: { id } })
+  }
+
+  queryRow(body: Indexable): Promise<any> {
+    return POST({ name: this.apiName, path: '/query/row', body })
   }
 
 }

@@ -17,6 +17,7 @@
     <workspace-invite-dialog v-if="type === 'workspace-invite'" />
     <o-settings-dialog v-if="type === 'settings'" />
     <o-note-history-dialog v-if="type === 'note-history'" />
+    <o-database-side-dialog scrollable v-if="type === 'database-side'" />
   </section>
 </template>
 
@@ -42,6 +43,7 @@ import WorkspaceInviteDialog from './WorkspaceInviteDialog.vue'
 
 import OSettingsDialog from 'src/components/settings/OSettingsDialog.vue'
 import ONoteHistoryDialog from 'src/components/note/o-note-history-dialog/index.vue'
+import ODatabaseSideDialog from 'src/components/database/ODatabaseSideDialog.vue'
 
 const componentStore = useComponentStore()
 

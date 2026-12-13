@@ -1224,10 +1224,10 @@
   resolved "https://registry.npmmirror.com/@protobufjs/utf8/-/utf8-1.1.0.tgz#a777360b5b39a1a2e5106f8e858f2fd2d060c570"
   integrity sha512-Vvn3zZrhQZkkBE8LSuW3em98c0FwgO4nxzv6OdSxPKJIEKY2bGbHn+mhGIPerzI4twdxaP8/0+06HBpwf345Lw==
 
-"@quasar/app-vite@^2.1.0":
-  version "2.6.0"
-  resolved "https://registry.npmmirror.com/@quasar/app-vite/-/app-vite-2.6.0.tgz#426cc97d8c323abc1bebc2bb8d3ee2ea22935392"
-  integrity sha512-531nyqZLJOikKwaCGaN5jLDC37ieX9MBdKxHHxhuII9cfo/GG1pJLISoCVMNK7vpa+BgmSFpKgNe7uU5EyDCdg==
+"@quasar/app-vite@^2.6.2":
+  version "2.6.2"
+  resolved "https://registry.npmjs.org/@quasar/app-vite/-/app-vite-2.6.2.tgz#962201a9bdf17767f694b7d326f2a7d18eac9e2d"
+  integrity sha512-t+z0jh5ogJ5/ClX/rlyD5bfVKaP9Yi8WC5+7NZoiLRnBtD36cX5Z7aWV1wHqD3qfElYHSF0P6dH7A883E+tu/A==
   dependencies:
     "@quasar/render-ssr-error" "1.0.4"
     "@quasar/ssl-certificate" "2.0.0"
@@ -1267,10 +1267,10 @@
     vite "^8.0.1"
     webpack-merge "^6.0.1"
 
-"@quasar/extras@^1.16.4":
-  version "1.17.0"
-  resolved "https://registry.npmmirror.com/@quasar/extras/-/extras-1.17.0.tgz#966c0464a069d15f929d14f51b61fc8efefcf76c"
-  integrity sha512-KqAHdSJfIDauiR1nJ8rqHWT0diqD0QradZKoVIZJAilHAvgwyPIY7MbyR2z4RIMkUIMUSqBZcbshMpEw+9A30w==
+"@quasar/extras@^1.18.0":
+  version "1.18.0"
+  resolved "https://registry.npmjs.org/@quasar/extras/-/extras-1.18.0.tgz#ff62889de6b48e30e5c2f44f8da167e1589b1ff9"
+  integrity sha512-hIqqw56sKGujWA3sTIT1ItlVglD+eA3hAWDVxY4qjA4/BSgYJDHk6ymJCbsDPIJFT7DJsG/F3A67vELXbBAIvA==
 
 "@quasar/render-ssr-error@1.0.4":
   version "1.0.4"
@@ -1400,6 +1400,38 @@
   integrity sha512-4BAffykYOgO+5nzBWYwE3W90sBgLJoUPRWWcL8wlyiM8IB8ipJz3UMJ9KXQd1RKQXpKp8Tutn80HZtWsu2u76w==
   dependencies:
     defer-to-connect "^2.0.0"
+
+"@tanstack/store@^0.11.2":
+  version "0.11.2"
+  resolved "https://registry.npmjs.org/@tanstack/store/-/store-0.11.2.tgz#cea02e554a483c7334a64a3ca2c0e4b703ba8531"
+  integrity sha512-sJ4mjol8uQsHV0gOJzzjwXfh2Fwm+Sz0+8deqiTm4jGbMdjzNSW+xZCFm0kUa870uhd8yi+DpKnZb5Kc4apa0Q==
+
+"@tanstack/table-core@9.3.1":
+  version "9.3.1"
+  resolved "https://registry.npmjs.org/@tanstack/table-core/-/table-core-9.3.1.tgz#21ea78f0a6dc5fc3a8074c255d5f4841c12f8729"
+  integrity sha512-zQvlxSNi2qGM3L4jh85Z6hqMfdIR5qOfD9KHOU32nuKFJGN0RlJ7UvV1lsPb1fPVhpFYI0VP3jJGxLdLDpTKjQ==
+  dependencies:
+    "@tanstack/store" "^0.11.2"
+
+"@tanstack/virtual-core@3.19.11":
+  version "3.19.11"
+  resolved "https://registry.npmjs.org/@tanstack/virtual-core/-/virtual-core-3.19.11.tgz#089fd1a9a92503f8f2329c7e48ceb84178726fc1"
+  integrity sha512-/5iHb0RHBvj8Di59FDs4ESNm45jls33aZAi4zccVXZjc/6ZvwQP6nzEYeT6weXjTf9E6/vrp2JhYWRyO+ZP13A==
+
+"@tanstack/vue-table@^9.3.1":
+  version "9.3.1"
+  resolved "https://registry.npmjs.org/@tanstack/vue-table/-/vue-table-9.3.1.tgz#88437e9094c7762e450c8fe0146f4c74cac37162"
+  integrity sha512-7z7nS4UP91rLZ01suGxQBT611ogfBrs7/E+lsKeYS9XdHSRUAzclFvQ4B10F0bC/Q8BrzgXiNH3QzumK7b0Tow==
+  dependencies:
+    "@tanstack/store" "^0.11.2"
+    "@tanstack/table-core" "9.3.1"
+
+"@tanstack/vue-virtual@^3.13.52":
+  version "3.13.52"
+  resolved "https://registry.npmjs.org/@tanstack/vue-virtual/-/vue-virtual-3.13.52.tgz#d008aaead599ed42e5912d2a9b6b972ec1df6eb8"
+  integrity sha512-qTwG7HNr5o+FPd/u+T05N73A8howtkB9FgQI71VcBzx6J2KsYzlVugRz/0ji17kl26D8SAdKux1Wmk3yhTI1Kw==
+  dependencies:
+    "@tanstack/virtual-core" "3.19.11"
 
 "@tauri-apps/cli-darwin-arm64@2.10.1":
   version "2.10.1"
@@ -1544,6 +1576,13 @@
   version "3.33.0"
   resolved "https://registry.npmjs.org/@tiptap/extension-dropcursor/-/extension-dropcursor-3.33.0.tgz#619eaa40095a752dcdc565841bd952a029a59ce8"
   integrity sha512-ZtnjSMKxNYNRO6vpkOE+PGtwXUZIe0JA3k9Kbpgz+/U3lHBm9eaKWVGcZKsEz3VAUnZfmbNhtO4H6yGLMWCK+Q==
+
+"@tiptap/extension-find-and-replace@3.32.0":
+  version "3.32.0"
+  resolved "https://registry.npmjs.org/@tiptap/extension-find-and-replace/-/extension-find-and-replace-3.32.0.tgz#045801c5bdfe4cab5209092078859964432fb125"
+  integrity sha512-lK6QL1idTB6/koukZAdPx98m9aT1wZPuyyfiajEdV/oLVzvlla7p4MrJYqWz6STDCzUSQsC6wGuaJZfK38A1Ew==
+  dependencies:
+    re2js "^2.8.6"
 
 "@tiptap/extension-floating-menu@3.33.0":
   version "3.33.0"
@@ -2157,6 +2196,24 @@
   dependencies:
     "@types/node" "*"
 
+"@types/linkify-it@^5":
+  version "5.0.0"
+  resolved "https://registry.npmjs.org/@types/linkify-it/-/linkify-it-5.0.0.tgz#21413001973106cda1c3a9b91eedd4ccd5469d76"
+  integrity sha512-sVDA58zAw4eWAffKOaQH5/5j3XeayukzDk+ewSsnv3p4yJEZHCCzMDiZM8e0OUrRvmpGZ85jf4yDHkHsgBNr9Q==
+
+"@types/markdown-it@^14.2.0":
+  version "14.2.0"
+  resolved "https://registry.npmjs.org/@types/markdown-it/-/markdown-it-14.2.0.tgz#4074873f98fbc791131e31d7446b12dfa3a31df9"
+  integrity sha512-NoQ2yGlLWj4wpxMs+TYmRKk3thDrQ97agr7sFqfLsAlvoS8SNQuTrlObhFqG9iugdTtgOE9jpJ6FNM4ZGsa5xQ==
+  dependencies:
+    "@types/linkify-it" "^5"
+    "@types/mdurl" "^2"
+
+"@types/mdurl@^2":
+  version "2.0.0"
+  resolved "https://registry.npmjs.org/@types/mdurl/-/mdurl-2.0.0.tgz#d43878b5b20222682163ae6f897b20447233bdfd"
+  integrity sha512-RGdgjQUZba5p6QEFAVx2OGb8rQDL/cPRG7GiedRzMcJ1tYnUANBncjbSB1NRGwbvjcPeikRABz2nshyPk1bhWg==
+
 "@types/mime-types@^3.0.1":
   version "3.0.1"
   resolved "https://registry.npmmirror.com/@types/mime-types/-/mime-types-3.0.1.tgz#7fb74656179257c27cd48aa503eb918811727115"
@@ -2491,6 +2548,11 @@
     path-browserify "^1.0.1"
     vscode-uri "^3.0.8"
 
+"@vscode/codicons@^0.0.46-24":
+  version "0.0.46-24"
+  resolved "https://registry.npmjs.org/@vscode/codicons/-/codicons-0.0.46-24.tgz#935edbd1cbba2e65f780c9a9809a1f7da718c7d4"
+  integrity sha512-KIDWUYxG6eh+DHRg+3G4bS487T+g1ZkLfB4HylOBbCcHsvLdfLMRM/m92DS1Ljhi8nglLr9ucwwWhHTEAC+DpA==
+
 "@vue/compiler-core@3.5.33":
   version "3.5.33"
   resolved "https://registry.npmmirror.com/@vue/compiler-core/-/compiler-core-3.5.33.tgz#69da5fdbeadb86d5a8511cf4b80e6116c21e00f6"
@@ -2698,135 +2760,150 @@
   resolved "https://registry.npmmirror.com/@xmldom/xmldom/-/xmldom-0.9.10.tgz#a0ad5a26fe8aa996310870726e1704977f769dee"
   integrity sha512-A9gOqLdi6cV4ibazAjcQufGj0B1y/vDqYrcuP6d/6x8P27gRS8643Dj9o1dEKtB6O7fwxb2FgBmJS2mX7gpvdw==
 
-"@yiitap/core@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/core/-/core-0.20.0.tgz#e6e7d2c95bb1e230af54dcf85d0e11b10f7b599e"
-  integrity sha512-RkFtF/gRwygJytGNvmPGYHTwvT6Qlslr/YZ3PnaNIqLOryqhQWb/syZw8VNSuN8aAGFTwMN6SvuACs+IBBaKZQ==
+"@yiitap/core@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/core/-/core-0.21.1.tgz#339acf34aaef8384ac5961cacd1124aa558ce2cf"
+  integrity sha512-EtxZE0w/+YYnwY68KfheUdTkhZbg2UDr5FgMufWRCrjzmznA6z92We3LtIU39Sr5fif6O3U31VjwLeQEt6MuoA==
 
-"@yiitap/extension-ai-block@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-ai-block/-/extension-ai-block-0.20.0.tgz#ab9b175c696e0b64a3a1c7578cfcf62d76c7bf4d"
-  integrity sha512-Mc6UU5KremBdi1lQjfdbS5AyGlxVHiafHmaE7+6tLIZu4z5hlMP3/QKi2XAoyGVVBPEknZxCWHvbUPez9aIgYw==
+"@yiitap/extension-ai-block@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-ai-block/-/extension-ai-block-0.21.1.tgz#ee1d9612ff30ba7cf868f4d2831029760db51cab"
+  integrity sha512-ma9BwUt1GTyRpC0lfkzkF0fuVzhnCH2IKegZeoJkJCQcpm1R1Ak36k9HLoRzfgeur+vzOIUQ8tMWPOEGtpft9w==
 
-"@yiitap/extension-blockquote@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-blockquote/-/extension-blockquote-0.20.0.tgz#5544790426bc9a5aba64a59d7256da787120a237"
-  integrity sha512-x3k8xLpChwgQvvD+rglpVmFo00tvn/TxYoji0nxNzS3ZaKdsSJ9H1X+6xLTNQ6k1WXPOqGkt9HEgehgZ6X5sgw==
+"@yiitap/extension-blockquote@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-blockquote/-/extension-blockquote-0.21.1.tgz#670010fc406ab86481b7c88e0f6f463c90f19532"
+  integrity sha512-uFnyVy7j/qagsOY/5BVBaYoEvOWvNwsOOnpUZo94c0dM/r24g1ogaWX5LdGtU0kxHsJ9c7WdhJ+Kjkc3mpydow==
   dependencies:
     "@tiptap/extension-blockquote" "^3.32.0"
 
-"@yiitap/extension-callout@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-callout/-/extension-callout-0.20.0.tgz#4970eb495ef7cc180227603c99961340bec233ad"
-  integrity sha512-oRf23lgRHjqZFVwwOC4e3in/bA5TavBn5dKLtXFTvFlpQ0r73rwIBQ8MyU2WCPzUj8LaMWb85a50m3C+fmwPJg==
+"@yiitap/extension-callout@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-callout/-/extension-callout-0.21.1.tgz#7b5924d74d5a1e394cf619308fa7f6a94c1a7b9e"
+  integrity sha512-rdE703xkbmXV4v6T/u9aMZu9jsiVm1Yg8uJ1oC02OBYwBBvWuvvHcgrul01jnz86Wr2DfV2tKAGursjpiLYU/g==
 
-"@yiitap/extension-char-command@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-char-command/-/extension-char-command-0.20.0.tgz#2db9a71242bb1acfd2057639242df516c1ee3b4d"
-  integrity sha512-IAdKv6oB8GlrFObUyJGldpltfRLRF/LqCPAYVvAwmaUrqxykJwWpfhG0eK1M9mhDEnqWSNgrdjqLFNlUB/ofig==
+"@yiitap/extension-char-command@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-char-command/-/extension-char-command-0.21.1.tgz#14dbf3c8b9d3ec1fff19743aee8edbe88174b368"
+  integrity sha512-V/wqtCFRIEhCXDDbR4USX7UEkCgyeaRZ+3dlThkVSpnGg5DY/TjPVxEiqoZJ7QomTW+SfJ1G5kFGTeBmGEHVmA==
   dependencies:
     "@tiptap/suggestion" "^3.32.0"
 
-"@yiitap/extension-collapsible-heading@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-collapsible-heading/-/extension-collapsible-heading-0.20.0.tgz#faf1eff17e018365653850c8fea67e23f9a3f47c"
-  integrity sha512-KI3lH5aYuRfA7bGqZQ+ofEIr02SJ9FTTMVV3foBcGKs/1pB8Y20HikbmcT9VEe0puUF/eKpsoHJ22cgFs9nwBQ==
+"@yiitap/extension-collapsible-heading@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-collapsible-heading/-/extension-collapsible-heading-0.21.1.tgz#82b81bbceaa2d7a8e7e5aa405878db2c38e9c9cc"
+  integrity sha512-lxX865Y4Z8LVOqGjHdZayAOMn6qQ5b6S1stcnsJ+KfZW7oinGW5AhO1bQLShVTeq79CDrDRqluxJGB2EwEvuEg==
 
-"@yiitap/extension-color-highlighter@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-color-highlighter/-/extension-color-highlighter-0.20.0.tgz#934d2b872f06c4c3e9d7ed5bf097a0fc8dcbac19"
-  integrity sha512-keKUFkNXCMKYXb2RUQjbXGkLlaVfk2M06Q4SpyApXWByWXDD6MqBghEtBar+yOXwp5vubSWA2PAFfr+5eHGjjA==
+"@yiitap/extension-color-highlighter@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-color-highlighter/-/extension-color-highlighter-0.21.1.tgz#df725cef81bb997c1d5bdebb51655ab8326d98f1"
+  integrity sha512-nnZfzeFKNBmPolVwDkirwIN3/0akXJ0BA5Ur6ndCz5HwetlmRvLz7xDgj2t3sdRv6otHYJLSywsROQZSFftOgA==
 
-"@yiitap/extension-embed@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-embed/-/extension-embed-0.20.0.tgz#dcfed44f792124ecca647694c046827c08a83915"
-  integrity sha512-B/3FguEerdltd+m0Oxy+qWY8gcl3/QTs34ZMjsaqw+QY7VQjAfuGIj7GbeW/Qo1CCTLkNUGOCnoZ3IyzqnTYxg==
+"@yiitap/extension-content-guard@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-content-guard/-/extension-content-guard-0.21.1.tgz#fa0e609802da30786da9cf427c1f86134f2d3767"
+  integrity sha512-qFfwMhPRB53bUCumZtygpqkhQTJjAkFwiXPiAOgyC0HkFJIziYxEXwAK4RKchL2LAWkQf4ZBTA63jXDJccw4rg==
 
-"@yiitap/extension-image@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-image/-/extension-image-0.20.0.tgz#944ecc61cb2a691cb7ec3bf0f10821417217887b"
-  integrity sha512-d2NAcTjTzwNHs+dIPz0O+VSd93KYZWmrWEzz1TzEmNkDqIq+Sw3tfDCk/ZiPH5WNvmFBLQGJY1GP9Ytf+tfcTQ==
+"@yiitap/extension-database@0.21.1", "@yiitap/extension-database@^0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-database/-/extension-database-0.21.1.tgz#4f753742c1866bf5c360b136578d8617970d9cf4"
+  integrity sha512-e5ePU7BWgmBb74PFeXk6FZl0pdZGQii+w6yiHpEZbRyQ1Wuk+UFwWjqYUgthsqKFS4k8iLnWgCKVxwHR6OB+tw==
+
+"@yiitap/extension-embed@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-embed/-/extension-embed-0.21.1.tgz#3f7b9799b1c4880af806c4d38b3e18a1a9f019c3"
+  integrity sha512-Jy7WQTY1t57n2qs+eWCP+2BJUq9GOvDxDV2RzilcQENz2n51jeHswX/eetB4OHj8tEs9IGwzn/Fb5InEzksGIg==
+
+"@yiitap/extension-encrypted@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-encrypted/-/extension-encrypted-0.21.1.tgz#9a12bc3aa031b23e198cf1e61814a8d2fae7dd98"
+  integrity sha512-tFCjKpFrAdJi76JyC0PaaO3XdeQlXKeph9154boS+cC/ZCKyu6rPVUtu2oZ7dMPPdYj94yWUqKgTFECWH2QscQ==
+
+"@yiitap/extension-image@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-image/-/extension-image-0.21.1.tgz#db2383679abe5eb2e606b63a85e9d2ec3f7b2ecd"
+  integrity sha512-eWY3qdTCwLjHExH0L1wyPr1oK3mZB4UpaPOUHzmMD4DVEJbzaalOispN8wSfiBUdca2f8qjNJ9RtzS5vJamh6w==
   dependencies:
     "@tiptap/extension-image" "^3.32.0"
 
-"@yiitap/extension-inline-placeholder@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-inline-placeholder/-/extension-inline-placeholder-0.20.0.tgz#6bc5f504449d61f9a8fe996e67ca2b67973aaae4"
-  integrity sha512-nT6GuIPKtgw2b0u81liWYSqSuGKZRlVTzLJ2qX2oDYHCXQMpPWB4q4fgQeFqO0lzfDUHfuSzZVthW+YJTn7bdA==
+"@yiitap/extension-inline-placeholder@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-inline-placeholder/-/extension-inline-placeholder-0.21.1.tgz#2d1ff264312465086c39c4194ccd2c140397ed85"
+  integrity sha512-yNx4bvFyoO57OezsylpOyPZ/gOrfBHbcIxOCY1YzEL4PawlEBnVvsFKo0TxDEKQU6csDi2IrKu2bFrQ5MydeBA==
 
-"@yiitap/extension-model-viewer@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-model-viewer/-/extension-model-viewer-0.20.0.tgz#ca434b066fa2e4c0c293f34ea19c61a848c50c0b"
-  integrity sha512-n02II6xEp4n1dwkBTJqfOVTGRew/bHX44M8YYep2QdqlhU/MhVYyWV0iVHLfYh1KRlAA9B8eRpSTrv54VzuNgA==
+"@yiitap/extension-model-viewer@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-model-viewer/-/extension-model-viewer-0.21.1.tgz#02e57b6de13d8df4000324502ab4ee3d5c09956b"
+  integrity sha512-I9upYTzgywr9dCdIu6NGAHlz65KHN/B1wSn6GyHgZ2SMrf1yBBsKsLQxWhj2LgC22MMR4Aa+HF3T0yfkgsOEIg==
 
-"@yiitap/extension-multi-column@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-multi-column/-/extension-multi-column-0.20.0.tgz#bbc532039cb73cbaa27b2f92450b64c473732c31"
-  integrity sha512-RT0Wr04scTYZiHlPyYoysxohRJm/YDcsAtstWsiqPyUX5uUYFghoE+cAc5Lwlr5IEb0UXvB4ARdBx8ENRyfROg==
+"@yiitap/extension-multi-column@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-multi-column/-/extension-multi-column-0.21.1.tgz#559c93690efa306a240ffe3665be431dbf92d07a"
+  integrity sha512-Px0TM17WY6kFN7TIOJ/05ojguZns7NpCLGrhG3Ow+sCqcyxna7JdLNf27HXv+bK4GpRqfhyNHeQFLdCZmKJUwQ==
 
-"@yiitap/extension-placeholder@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-placeholder/-/extension-placeholder-0.20.0.tgz#1368a29075da895d63714d5fb4146413d7c91a3a"
-  integrity sha512-mlEjhwxj6qJtGChSedWPaJJ35wJFfyZ0bT+KZzY3VMZQvlGjR6GWXJuHMLAWiO/6lFxSQLBUgE1Y1FjbI2sIRQ==
+"@yiitap/extension-placeholder@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-placeholder/-/extension-placeholder-0.21.1.tgz#1d12ca9e5a5f6e6dad22464944b340094183db11"
+  integrity sha512-yaz8GonAqfhmUgKf7HchiuIdBWBxC2AxsTf+GmwBTsYBNcbKyPgOXroT6mG5TjEGMfpMezL+3sf7PRKelBhU9A==
 
-"@yiitap/extension-selection-decoration@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-selection-decoration/-/extension-selection-decoration-0.20.0.tgz#13fda4e023e9c5b16af598b7ef330089de0df294"
-  integrity sha512-b5oTLtjL3rg/lsmgm7A3MMDDvlY6P9DP7JxsAsaQYDeIVNlzAzD0T6BNQ0EyIbbQ7bYTwsQ0hanrzIkFRrvghw==
+"@yiitap/extension-selection-decoration@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-selection-decoration/-/extension-selection-decoration-0.21.1.tgz#f2b1c5c99c8d3b3fddaf19ee4bb3e93f2dfcb3b5"
+  integrity sha512-qith3eQv46v1tzNFUEQTcF5rLWJ1d2bkDT29bcJCAT63klLNH8/4EjxCy8bXKB6vL9wlhku/48hyGShBdvf+Yg==
 
-"@yiitap/extension-shortcut@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-shortcut/-/extension-shortcut-0.20.0.tgz#1130308ece9f485e16fb39479c001de63faeea34"
-  integrity sha512-hw/rIC1TEMwHifP3/ZHZVP2zCSMQJKnqH4qMXXmRY0GgGZkLJWxU3NrAjxrL+xIGEuWwzAQuu8bHJAIUqmEGMA==
+"@yiitap/extension-shortcut@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-shortcut/-/extension-shortcut-0.21.1.tgz#fe83b8eb954e5f2a877699e2eb9a3fc3d767183d"
+  integrity sha512-EwG2jE8lM5HklHEG1kI8/ZrdI3bOCciMWumE2/dGojoXaTSNxwUAUqrcaqeG3H3HfZwS9r5ocXJt/6kvpBDXdw==
 
-"@yiitap/extension-table-wrapper@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-table-wrapper/-/extension-table-wrapper-0.20.0.tgz#dab025f02edda59b1a7e4b7aeb95d543b8048394"
-  integrity sha512-GvV8sZrosF5A/UyjkDWnTUg7wSTU8e5FLHqCxLD5f2LDms5ZkTeI2zfr+rG99nvrfP4uN8GyLdqXuTTckvl4jQ==
+"@yiitap/extension-table-wrapper@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-table-wrapper/-/extension-table-wrapper-0.21.1.tgz#16849f798f2c1553b505b48dc347e74ce3fa2e2f"
+  integrity sha512-5WbnCzzAX3LgiLobYe+q2rVUhNOQlX76jphpnMOdwaNaUuKX8D9L8ecwFQkKBpzaKOUsYE25f5ERCKYafkaMqw==
 
-"@yiitap/extension-table@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-table/-/extension-table-0.20.0.tgz#519a9a7a9dee25a7ad4fd05eeb63c60b0362c612"
-  integrity sha512-Nb5GcOSWh56SHp5brhlVJnhOrAqqIN6WapxssOeTdoxGnzOijZbyfTkV4IM25alN7VwxmrVdQ6RVVph5Ur/sAw==
+"@yiitap/extension-table@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-table/-/extension-table-0.21.1.tgz#c9c170b3bd6fd73c82dcc88d48e3dc42b64c9341"
+  integrity sha512-8tRU8DkzPKPwQYLCqAf3MgxpZ+oHqLvRg4aHay8+OOiIuCkJaOTj1VKDxVm6gWKN5Cdbe9gLeBLaImfqocKrTw==
   dependencies:
     "@tiptap/extension-table" "^3.32.0"
 
-"@yiitap/extension-task-item@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-task-item/-/extension-task-item-0.20.0.tgz#539a063d5e583b0c9d9951f5267a8e5eaac2679d"
-  integrity sha512-ucV7mIlnZdhC6Kw6sdAmbBKB9We6Behewt5aTAr/NOkekMkeGUZtwUszYmqiPBYNnlZho54flRcOaazAWTxprQ==
+"@yiitap/extension-task-item@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-task-item/-/extension-task-item-0.21.1.tgz#c978fba2db534b6f562ccc9a18c576e3de0ce7c1"
+  integrity sha512-iafOi9IOD/TRtNtgwz+fJ35ZjdXvR58mkGLE4CUGPFnlXCw0shhICA+mgRO5MSKWSnxpYGXcRawsn9cSgvd/kg==
   dependencies:
     "@tiptap/extension-task-item" "^3.32.0"
 
-"@yiitap/extension-toggle-block@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-toggle-block/-/extension-toggle-block-0.20.0.tgz#eed2ec35f7cc1b5cec1e4c476407602feb2e3a8b"
-  integrity sha512-cWnCHjwLBeK2EVmeIPmpkGNen4v5ot+N6rmrvE3ojNTry8Oejjww2eLOITTyO12BHAXrm7tB+Ubo/3dfW1Q2cg==
+"@yiitap/extension-toggle-block@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-toggle-block/-/extension-toggle-block-0.21.1.tgz#a493824ebe83880d496c261e79ebd0144d4beb5f"
+  integrity sha512-KOzhKC41Nf42Pe0L58wGej1tlDZ/0AWDRKAqKMn/hNwXjAzwpsPKAHI5a7UuwCGTdRSlNZ8+LiWUbWpn7nJWqA==
 
-"@yiitap/extension-upload-manager@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-upload-manager/-/extension-upload-manager-0.20.0.tgz#82bcbdf1515c62f265d324a88763d7bf22f03d7e"
-  integrity sha512-/DFgXHzpZCySyzhHI+D3VHQIxLWu+A6QMupDXns86N8lG8HhdoxwaCJYowrqXVVIdMytnkipPFzqGlVOytFyew==
+"@yiitap/extension-upload-manager@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-upload-manager/-/extension-upload-manager-0.21.1.tgz#e331d18eb45f149f67d3f2a3380cae982b386c1a"
+  integrity sha512-yWrgmX3kEI1P7qgv8oIPY9so56Z23i4r2hWdDVCNa9B8O05NmH+CKDl0iTQbm4PiV60jBi2FYjfhZfJXYDEbIg==
 
-"@yiitap/extension-video@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/extension-video/-/extension-video-0.20.0.tgz#a3791b16158a893b61488bac885dfd1d79b460ca"
-  integrity sha512-tTwtgJuXux7C8OKttWN71uP9+4KmH3zSai6fK8QNbjyVAe2FHejpVKlPLlV+1GCNSZvPEsXNyml7RuIfXq9XxQ==
+"@yiitap/extension-video@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/extension-video/-/extension-video-0.21.1.tgz#bcfb6a10b12268d96ca74652dd63c812c922a316"
+  integrity sha512-w80uqYE2e6y1xfQipwW1zg7FVLEKQx4JtIXQ/qjFnmkMTT5ncri8nKmY+cKpovbgVHdUy/tWEQnpnmcIkCDNvw==
 
-"@yiitap/i18n@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/i18n/-/i18n-0.20.0.tgz#c947885a8f3b33b35ed9d138bac642e391d15a6b"
-  integrity sha512-l/tvjF2V1Rdg2ZsNJaeqkMfIqjtZsQscagFm3l8GaoEqv7Hq85ugL7nh0YsHWgQ4BRnysTN7KA7MbNWqDkElKQ==
+"@yiitap/i18n@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/i18n/-/i18n-0.21.1.tgz#dd21bd896c883b7108adc763c3de6e57817c5645"
+  integrity sha512-Kqw4OLuF8bV8j4env7f969KoWITgRQRFP94jlbVM7mYJ4tlow8+s1ntj5pkeKmWboaPGOHiwx0ES8fqIH0kzRg==
 
-"@yiitap/util-emoji@0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/util-emoji/-/util-emoji-0.20.0.tgz#bb73566f23e3123520956c8f92b1c0416dfdfaa7"
-  integrity sha512-6Goeu8zhvIsDRGlACdUBOgyad5GjYcTwY8ZxRHbsZrg1b4AMJwV7udCddxZEQcEF84Xok8EjI9xIHL5UER7Abw==
+"@yiitap/util-emoji@0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/util-emoji/-/util-emoji-0.21.1.tgz#8712bc699bc205c3bddd8fe86348c19b964a3061"
+  integrity sha512-KB4c9lB90hWRsdKCEV86YR6TXqmL8qLGxC9wV1BIrrdO0NsD/vDnRMoudZMpTPe/Kwh5HGW7WryyZcm4B46yUg==
 
-"@yiitap/vue-preset@^0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/vue-preset/-/vue-preset-0.20.0.tgz#aeea7190567ea7a9c4344192b00cf6fecf006d10"
-  integrity sha512-pywtv2gkZ1jNHpm7sTbF8pqsScpL+FlOKIvY2kdovscmSGlVDW6nz2JV/yDEGYgHpj8gLVVDlYWmqX3sOUP/7g==
+"@yiitap/vue-preset@^0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/vue-preset/-/vue-preset-0.21.1.tgz#fe37548c861c4cd4eeaa8ac1ffd2b77c3c4a9a53"
+  integrity sha512-u5BdPKmk8SBtnNG12p8d4+MEPy7uTnz0VelMmE3wn8cjht1O8tiWp/s4TYtF67chDdKFblHNQtKvKqMB1lVuIA==
   dependencies:
     "@tiptap/core" "^3.32.0"
     "@tiptap/extension-audio" "^3.32.0"
@@ -2836,6 +2913,7 @@
     "@tiptap/extension-collaboration-caret" "^3.32.0"
     "@tiptap/extension-details" "^3.32.0"
     "@tiptap/extension-document" "^3.32.0"
+    "@tiptap/extension-find-and-replace" "3.32.0"
     "@tiptap/extension-font-family" "^3.32.0"
     "@tiptap/extension-heading" "^3.32.0"
     "@tiptap/extension-highlight" "^3.32.0"
@@ -2863,34 +2941,37 @@
     "@tiptap/vue-3" "^3.32.0"
     "@tiptap/y-tiptap" "^3.0.2"
     "@types/uuid" "^10.0.0"
-    "@yiitap/core" "0.20.0"
-    "@yiitap/extension-ai-block" "0.20.0"
-    "@yiitap/extension-blockquote" "0.20.0"
-    "@yiitap/extension-callout" "0.20.0"
-    "@yiitap/extension-char-command" "0.20.0"
-    "@yiitap/extension-collapsible-heading" "0.20.0"
-    "@yiitap/extension-color-highlighter" "0.20.0"
-    "@yiitap/extension-embed" "0.20.0"
-    "@yiitap/extension-image" "0.20.0"
-    "@yiitap/extension-inline-placeholder" "0.20.0"
-    "@yiitap/extension-model-viewer" "0.20.0"
-    "@yiitap/extension-multi-column" "0.20.0"
-    "@yiitap/extension-placeholder" "0.20.0"
-    "@yiitap/extension-selection-decoration" "0.20.0"
-    "@yiitap/extension-shortcut" "0.20.0"
-    "@yiitap/extension-table" "0.20.0"
-    "@yiitap/extension-table-wrapper" "0.20.0"
-    "@yiitap/extension-task-item" "0.20.0"
-    "@yiitap/extension-toggle-block" "0.20.0"
-    "@yiitap/extension-upload-manager" "0.20.0"
-    "@yiitap/extension-video" "0.20.0"
-    "@yiitap/i18n" "0.20.0"
-    "@yiitap/util-emoji" "0.20.0"
+    "@yiitap/core" "0.21.1"
+    "@yiitap/extension-ai-block" "0.21.1"
+    "@yiitap/extension-blockquote" "0.21.1"
+    "@yiitap/extension-callout" "0.21.1"
+    "@yiitap/extension-char-command" "0.21.1"
+    "@yiitap/extension-collapsible-heading" "0.21.1"
+    "@yiitap/extension-color-highlighter" "0.21.1"
+    "@yiitap/extension-content-guard" "0.21.1"
+    "@yiitap/extension-database" "0.21.1"
+    "@yiitap/extension-embed" "0.21.1"
+    "@yiitap/extension-encrypted" "0.21.1"
+    "@yiitap/extension-image" "0.21.1"
+    "@yiitap/extension-inline-placeholder" "0.21.1"
+    "@yiitap/extension-model-viewer" "0.21.1"
+    "@yiitap/extension-multi-column" "0.21.1"
+    "@yiitap/extension-placeholder" "0.21.1"
+    "@yiitap/extension-selection-decoration" "0.21.1"
+    "@yiitap/extension-shortcut" "0.21.1"
+    "@yiitap/extension-table" "0.21.1"
+    "@yiitap/extension-table-wrapper" "0.21.1"
+    "@yiitap/extension-task-item" "0.21.1"
+    "@yiitap/extension-toggle-block" "0.21.1"
+    "@yiitap/extension-upload-manager" "0.21.1"
+    "@yiitap/extension-video" "0.21.1"
+    "@yiitap/i18n" "0.21.1"
+    "@yiitap/util-emoji" "0.21.1"
 
-"@yiitap/vue@^0.20.0":
-  version "0.20.0"
-  resolved "https://registry.npmjs.org/@yiitap/vue/-/vue-0.20.0.tgz#38ecb6b7e815b1c7ef68bf05b15e39d645074f8f"
-  integrity sha512-4T60boku0DhCAfNAfdQ9hxz1UsG5J+gn62VsVfX7ps357B41Xo6wvALMqb2tUdQmScQ5aCpNntlfpN02HJBJwA==
+"@yiitap/vue@^0.21.1":
+  version "0.21.1"
+  resolved "https://registry.npmjs.org/@yiitap/vue/-/vue-0.21.1.tgz#18c7135a105d8a958c6a1cc6f3af03c884c96b20"
+  integrity sha512-fciEjJhK0PbLgjZOhbpVWx7AgaCpfE5BohUZws0vOVkTgqVtWHz54aOEeeT1sicjEzApUPljqp8XIQ/lR98Tpw==
   dependencies:
     "@floating-ui/dom" "^1.7.4"
     tippy.js "^6.3.7"
@@ -7157,10 +7238,10 @@ qs@~6.15.1:
   dependencies:
     side-channel "^1.1.0"
 
-quasar@^2.16.0:
-  version "2.19.3"
-  resolved "https://registry.npmmirror.com/quasar/-/quasar-2.19.3.tgz#b32fe557a79f4f8ae5b303f5847f992776d8a321"
-  integrity sha512-z9uEiZfpkkwUGedgVfARRoF7h30qWSZwUfUTLOo/jXCiGL5KYQt5N39XpKVOW0Y7lGF9kSAZuFHvYoPZoMUpfg==
+quasar@^2.36.0:
+  version "2.36.0"
+  resolved "https://registry.npmjs.org/quasar/-/quasar-2.36.0.tgz#ac79c6fedc425134f43ab0be06bd0dc60eae4cb2"
+  integrity sha512-7wWVBvM9TI06HXxJrQ5n2ZajWp0WVYq+UfscbsgxOzziemhU1y0JFlVtCctXBFl79jbamNNUM55piSkYSUM2ww==
 
 queue-microtask@^1.2.2:
   version "1.2.3"
@@ -7186,6 +7267,11 @@ raw-body@~2.5.3:
     http-errors "~2.0.1"
     iconv-lite "~0.4.24"
     unpipe "~1.0.0"
+
+re2js@^2.8.6:
+  version "2.10.0"
+  resolved "https://registry.npmjs.org/re2js/-/re2js-2.10.0.tgz#1ea3017d011b55335efa109b3b8448dc67cfc6e9"
+  integrity sha512-/P6FNnLbHjXJMRF1dPoZoVTyHvFcuVhbDpzml9DPMlbeErYlZ18GueAaG9GhYhAm/9AN7i7Y6crmDrLX0DeJ4Q==
 
 read-binary-file-arch@^1.0.6:
   version "1.0.6"

@@ -1,6 +1,7 @@
 <template>
   <o-note-page ref="notePage"
-               class="page-note"
+               class="page-note pi-note"
+               :class="`role-${currentNote?.role}`"
                :style="`--note-font: ${font}; --note-font-size: ${ styles.smallText ? '85%' : '100%' }`">
     <nav class="row items-center justify-between text-readable note-nav">
       <div class="row items-center">
@@ -10,22 +11,24 @@
           <q-icon name="o_lock" class="q-mr-xs" /> {{ $t('readonly') }}
         </div>
       </div>
-      <note-actions :key="currentNote.id"
+      <note-actions :note-hook="useNote"
+                    :key="currentNote.id"
                     :ydoc="collab.ydoc!"
                     @action="onAction"
-                    @restore="onRestore" />
+                    @restore="onRestore"
+                    split />
     </nav>
 
     <q-scroll-area class="o-scroll-wrapper" @scroll="onScroll">
-      <section class="layout" :class="[pageView]">
-        <note-cover :key="currentNote.id"
+      <section class="layout" :class="[pageView, currentNote.role]">
+        <note-cover :note-hook="useNote" :key="currentNote.id"
                     class="layout-full col-12" @cover="setCover($event)">
         </note-cover>
 
-        <section class="layout-content row justify-center note-meta"
+        <section class="layout-content note-meta"
                 :class="`${pageView} ${currentNote.cover && currentNote.icon ? 'with-cover' : ''}`">
           <section class="note-meta-wrapper">
-            <div class="icon text-readable" v-if="currentNote.icon">
+            <div class="note-icon text-readable" v-if="currentNote.icon">
               <o-icon :name="currentNote.icon" />
               <o-general-icon-menu anchor="bottom left"
                                    self="top left"
@@ -34,11 +37,12 @@
                                    v-if="editable" />
             </div>
           </section>
-          <section class="text-readable note-meta-wrapper" v-if="editable">
+          <section class="text-readable note-meta-wrapper note-meta-actions"
+                   v-if="editable">
             <q-btn icon="sentiment_satisfied_alt"
                    :label="$t('note.addIcon')"
                    flat
-                   @click="addIcon"
+                   @click="addIcon(true)"
                    v-if="!currentNote.icon" />
             <q-btn icon="image"
                    :label="$t('note.cover.add')"
@@ -46,19 +50,36 @@
                    @click="setCover('random')"
                    v-if="!currentNote.cover" />
           </section>
+
+          <section class="row items-center note-title">
+            <div class="col-auto note-icon" v-if="currentNote.icon">
+              <o-icon :name="currentNote.icon" />
+              <o-general-icon-menu anchor="bottom left"
+                                   self="top left"
+                                   :offset="[0, 8]"
+                                   @select="updateIcon"
+                                   v-if="editable" />
+            </div>
+            <q-input ref="title"
+                     :model-value="currentNote.title"
+                     debounce="100"
+                     :placeholder="currentNote.role === 'database'
+                       ? $t('data.database.new')
+                       : $t('title')"
+                     class="col"
+                     borderless dense
+                     :readonly="!editable"
+                     @update:modelValue="onSetTitle"
+                     @keyup.enter="onTitleEnter" />
+          </section>
         </section>
 
-        <section class="layout-content title">
-          <q-input ref="title"
-                   :model-value="currentNote.title"
-                   debounce="100"
-                   placeholder="New page"
-                   class=""
-                   borderless
-                   :readonly="!editable"
-                   @update:modelValue="setTitle"
-                   @keyup.enter="onTitleEnter" />
-        </section>
+        <note-properties :note-id="noteId"
+                         :data-source-id="currentNote.dataSourceId"
+                         :note-hook="useNote"
+                         :note-collab-hook="useNoteCollab"
+                         class="layout-content note-properties"
+                         v-if="currentNote.dataSourceId" />
 
         <YiiEditor ref="yiiEditor"
                    class="layout-content"
@@ -66,7 +87,11 @@
                    v-bind="options"
                    :key="editorKey"
                    @create="onCreate"
-                   v-if="!collab.collabEnabled || collab.collabReady" />
+                   v-if="openNoteId && (!collab.collabEnabled || collab.collabReady)" />
+
+        <note-guide class="layout-content"
+                    :editor="editor"
+                    v-if="editor && !currentNote.contentMarkdown" />
 
         <aside class="layout-right">
           <div class="sticky-top">
@@ -82,19 +107,21 @@
 </template>
 
 <script setup lang="ts">
-import { QInput } from 'quasar'
+import { QInput, debounce } from 'quasar'
 import { useRoute } from 'vue-router'
-import { computed, onActivated, provide, ref, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onActivated, provide, ref, useTemplateRef, watch } from 'vue'
 import { Editor } from '@tiptap/core'
 import {
   YiiEditor,
   ODocToc,
   OStarterKit,
   OAiBlock,
+  OEncryptionKit,
   OUploadManager,
   DefaultBlockMenuOptions,
   type SideMenuAddType,
 } from '@yiitap/vue'
+import { ODatabaseBlock } from 'components/editor/extensions'
 import 'katex/dist/katex.min.css'
 
 import useCommon from 'core/hooks/useCommon'
@@ -110,12 +137,13 @@ import OGeneralIconMenu from 'components/icon/OGeneralIconMenu.vue'
 import NoteBreadcrumbs from 'components/note/NoteBreadcrumbs.vue'
 import NoteActions from 'components/note/NoteActions.vue'
 import NoteCover from 'components/note/NoteCover.vue'
+import NoteGuide from 'components/note/NoteGuide.vue'
+import NoteProperties from 'components/database/properties/index.vue'
 import { router } from 'src/router'
 import { colorById } from 'core/utils/misc'
-import usePermission from 'src/hooks/usePermission'
 import { sanitizeContent } from 'src/utils/note'
 import { getDeviceId } from 'src/utils/auth'
-import { fileService } from 'src/api/service/remote'
+import { fileService, dataSourceService } from 'src/api/service/remote'
 
 const route = useRoute()
 const { showDialog } = useCommon()
@@ -143,15 +171,17 @@ const {
   setTitle,
   throttleUpdateTime,
 } = useNoteCollab()
-const { hasPermission } = usePermission()
 
 const titleRef = useTemplateRef<QInput>('title')
 const notePage = ref<InstanceType<typeof ONotePage>>()
 const yiiEditor = ref<InstanceType<typeof YiiEditor>>()
 const tocRef = ref<InstanceType<typeof ODocToc>>()
+const openNoteId = ref('')
 const parent = ref('')
 const source = ref('')
 const scope = ref('1')
+const role = ref('note')
+const dataSourceId = ref('')
 const loading = ref(false)
 const loaded = ref(false)
 const editorReady = ref(false)
@@ -160,10 +190,20 @@ const headingCollapsible = ref(false)
 const localeAlt = ref(locale.value.toLowerCase())
 
 const options = computed(() => {
-  // console.table(aiOptions.value.provider)
   const extensions = [
-    OStarterKit.configure(),
+    OStarterKit.configure({
+      OContentGuard: true,
+    }),
     OAiBlock.configure(aiOptions.value),
+    ODatabaseBlock.configure({
+      targetId: noteId.value,
+      targetRole: role.value,
+    }),
+    OEncryptionKit.configure({
+      OEncryptionMeta: true,
+      OEncryptedBlock: true,
+      OEncryptedText: false,
+    }),
     OUploadManager.configure({
       onUpload: onUpload,
     }),
@@ -173,6 +213,7 @@ const options = computed(() => {
         enabled: () => headingCollapsible.value,
       },
     },
+    'FindAndReplace',
     'InlineMath',
     'Markdown',
     'OAudio',
@@ -215,8 +256,9 @@ const options = computed(() => {
     darkMode: darkMode.value,
     collaboration: collab.value.collabEnabled,
     showBubbleMenu: true,
+    showFindMenu: true,
     sideMenu: {
-      show: true,
+      show: currentNote.value?.role !== 'database',
       add: 'empty' as SideMenuAddType,
       addMenuOptions: {
         ...DefaultBlockMenuOptions,
@@ -243,7 +285,7 @@ const markdown = computed(() => {
 const editorKey = computed(() => {
   return collab.value.collabEnabled
     ? `collab-${collab.value.ydocId}`
-    : `normal-${noteId.value}`
+    : `normal-${openNoteId.value}`
 })
 
 const pageView = computed(() => {
@@ -285,6 +327,36 @@ function onUpload(file: File, type: string): Promise<string> {
   })
 }
 
+function onSetTitle(val?: any) {
+  setTitle(val)
+  setDatabaseSourceNameThrottle(val)
+}
+
+const setDatabaseSourceNameThrottle = debounce(setDatabaseSourceName, 1000)
+
+function setDatabaseSourceName(val?: any) {
+  if (currentNote.value.role === 'database' && editor.value) {
+    const { state, view } = editor.value
+    const { tr } = state
+    let updated = false
+
+    state.doc.descendants((node, pos) => {
+      if (node.type.name === 'databaseBlock') {
+        tr.setNodeMarkup(pos, undefined, {
+          ...node.attrs,
+          defaultSourceName: val
+        })
+        updated = true
+        return false
+      }
+    })
+    if (updated) {
+      tr.setMeta('addToHistory', false)
+      view.dispatch(tr)
+    }
+  }
+}
+
 function onAction(action: Indexable) {
   switch (action.value) {
     case 'split':
@@ -318,10 +390,11 @@ function onCreate() {
     titleRef.value?.focus()
   }
 
+  const extensions = editor.value?.extensionManager.extensions
 }
 
 function onUpdate({ editor }: { editor: Editor }) {
-  // console.log('update', editorReady.value, loading.value)
+  // console.log('update', editorReady.value, loading.value, currentNote.value)
   // Only update when editor is ready
   if (!editorReady.value) return
 
@@ -398,6 +471,7 @@ async function getAndLoadNote() {
     loading.value = false
     loadingNote(note as Note)
   }).catch((err) => {
+    console.error(err)
     if (err.response.status === 404) {
       createNote()
     }
@@ -418,12 +492,16 @@ async function createNote() {
     id: noteId.value,
     parent: parent.value || '',
     scope: scope.value || '1',
+    role: role.value || 'note',
     title: title,
     content: docNode
   }).then(note => {
     const focusPosition = title === '' ? 'none' : 'end'
-    loadNote(note as Note, docNode, focusPosition, emitUpdate)
-
+    loadNote(note as Note, docNode, {
+      focusPosition,
+      emitUpdate,
+      isCreate: true
+    })
     titleRef.value?.focus()
   }).finally(() => {
     loading.value = false
@@ -442,7 +520,10 @@ function loadingNote(note: Note) {
       loadingChatNote(docNode)
     }
   }
-  loadNote(note, docNode, focusPosition, emitUpdate)
+  loadNote(note, docNode, {
+    focusPosition,
+    emitUpdate
+  })
   notePage.value?.refreshChat(note.id)
 }
 
@@ -481,23 +562,42 @@ function loadingChatNodeCollab() {
   }
 }
 
-function loadNote(note: Note, docNode: Indexable, focus: string,
-                  emitUpdate = false) {
+async function loadNote(
+  note: Note,
+  docNode: Indexable,
+  {
+    focusPosition = 'end',
+    emitUpdate = false,
+    isCreate = false
+  } = {}
+) {
+  openNoteId.value = note.id
+  role.value = note.role
+  await nextTick()
+
   console.debug('Collab', collab.value.collabEnabled)
   if (collab.value.collabEnabled) {
     initCollab()
   } else {
-    setContent(docNode, emitUpdate, focus)
+    setContent(docNode, emitUpdate, focusPosition)
   }
 
   setCurrentNote(note)
   updateEditor()
   editable.value = canEdit(note)
   router.replace({ ...route, query: {} })
+
+  if (isCreate) {
+    initDatabase(note)
+  }
 }
 
 function setContent (docNode: Indexable, emitUpdate = false, focus = 'start') {
-  editor.value?.commands.setContent(docNode, { emitUpdate })
+  if (typeof editor.value?.commands.setContentSafely === 'function') {
+    editor.value?.commands.setContentSafely(docNode, { emitUpdate })
+  } else {
+    editor.value?.commands.setContent(docNode, { emitUpdate })
+  }
 
   if (focus !== 'none') {
     editor.value?.commands.focus(focus as 'start')
@@ -515,6 +615,30 @@ const insertContent = (value: string) => {
   }
 }
 
+const initDatabase = (note: Indexable) => {
+  if (note.role === 'database') {
+    if (dataSourceId.value) {
+      dataSourceService.restore(dataSourceId.value).then(res => {
+        // Insert atom database block
+        editor.value?.chain().focus().insertDatabaseBlock({
+          databaseId: note.id,
+          viewId: res.id
+        }).run()
+      })
+    } else {
+      dataSourceService.init({
+        databaseId: note.id
+      }).then(res => {
+        // Insert atom database block
+        editor.value?.chain().focus().insertDatabaseBlock({
+          databaseId: note.id,
+          viewId: res.id
+        }).run()
+      })
+    }
+  }
+}
+
 watch(locale, (newValue) => {
   localeAlt.value = newValue.toLowerCase()
 })
@@ -528,9 +652,11 @@ onActivated(() => {
   parent.value = route.query.parent as string
   source.value = route.query.source as string
   scope.value = route.query.scope as string
+  role.value = route.query.role as string || 'note'
+  dataSourceId.value = route.query.dataSourceId as string
 
   getAndLoadNote()
-  initNoteAi(noteId.value)
+  initNoteAi(String(noteId.value))
 })
 
 provide('insertContent', insertContent)
@@ -538,147 +664,7 @@ provide('insertContent', insertContent)
 
 <style lang="scss">
 .page-note {
-  .yiitap {
-    .editor-content {
-      padding: 16px 0;
-    }
 
-    .tiptap {
-      font-family: var(--note-font), serif !important;
-      font-size: var(--note-font-size) !important;
-    }
-  }
-
-
-  .note-nav {
-    height: 50px;
-    padding: 0 10px;
-    background: linear-gradient(to right,
-      var(--q-secondary) 30%,
-      transparent 50%,
-      var(--q-secondary) 90%);
-
-    .tag {
-      font-size: 0.8rem;
-      padding: 2px 6px;
-      margin-left: 6px;
-      border-radius: 8px;
-      border: solid 1px var(--q-accent);
-    }
-  }
-
-  .o-scroll-wrapper {
-    top: 50px;
-
-    .layout {
-      display: grid;
-      grid-template-rows:
-        auto
-        1fr;
-
-      &.page {
-        grid-template-columns:
-          [full-start] minmax(50px, 1fr)
-          [content-start] minmax(400px, 900px)
-          [content-end] minmax(50px, 1fr)
-          [full-end];
-      }
-
-      &.full {
-        grid-template-columns:
-          [full-start] minmax(0, 50px)
-          [content-start] 1fr
-          [content-end] minmax(0, 50px)
-          [full-end];
-      }
-    }
-
-    .layout-full {
-      grid-column: full;
-    }
-
-    .layout-content {
-      grid-column: content;
-    }
-
-    .layout-right {
-      position: sticky;
-      top: 0;
-      grid-column: content-end / full-end;
-      grid-row: 2;
-
-      .sticky-top {
-        position: sticky;
-        top: 0;
-      }
-      .o-doc-toc {
-        position: absolute;
-        right: 20px;
-      }
-    }
-
-    .title {
-      margin-top: 10px;
-      padding-inline: 54px;
-      font-family: var(--note-font), serif !important;
-      .q-field {
-        &__native {
-          font-size: 2.85rem;
-          font-weight: 600;
-          line-height: 1.2;
-
-          &::placeholder {
-            color: rgba(0, 0, 0, 0.2);
-          }
-        }
-
-        &__control {
-          padding: 0;
-        }
-      }
-    }
-
-    .note-cover {
-      height: 280px;
-    }
-
-    .note-meta {
-      z-index: 1;
-      &.with-cover {
-        margin-top: -40px;
-      }
-
-      .note-meta-wrapper {
-        width: 100%;
-        padding-inline: 54px;
-
-        .icon {
-          width: 80px;
-          height: 80px;
-          font-size: 80px;
-          line-height: 1.1;
-          &:hover {
-            background: rgba(0,0,0,0.1);
-            border-radius: 4px;
-            cursor: pointer;
-          }
-
-          .o-icon {
-            justify-content: center;
-            font-size: 80px;
-            line-height: 1.1;
-          }
-        }
-        .q-btn {
-          padding: 0 8px;
-
-          .on-left {
-            margin-right: 0;
-          }
-        }
-      }
-    }
-  }
 }
 
 .o-layout:has(.splitHorizontal) {

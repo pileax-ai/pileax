@@ -30,7 +30,6 @@ const color = computed({
     return props.modelValue
   },
   set(value) {
-    console.log('select color', value)
     emit('update:modelValue', value)
   }
 })

@@ -4,6 +4,7 @@ import app from './app'
 import auth from './auth'
 import book from './book'
 import chat from './chat'
+import data from './data'
 import knowledge from './knowledge'
 import note from './note'
 import product from './product'
@@ -18,6 +19,7 @@ export default {
   auth,
   book,
   chat,
+  data,
   knowledge,
   note,
   product,

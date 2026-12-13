@@ -134,6 +134,7 @@ kbd {
   left: 0;
   right: 0;
   bottom: 0;
+  contain: strict;
 }
 
 .o-scroll-wrapper.with-header {
@@ -589,6 +590,16 @@ input:-webkit-autofill:active {
     .code-block-toolbar {
       -webkit-app-region: no-drag !important;
     }
+  }
+
+  .o-field {
+    margin: 0
+  }
+}
+
+.o-find-menu {
+  .o-field {
+    margin: 0
   }
 }
 

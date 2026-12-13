@@ -50,7 +50,7 @@
 </template>
 
 <script setup lang="ts">
-import {onMounted, ref, watch} from 'vue'
+import { onMounted, PropType, ref, watch } from 'vue'
 
 import OCommonPage from 'core/page/template/OCommonPage.vue'
 import OQuerySection from '../section/OQuerySection.vue'
@@ -98,7 +98,7 @@ const props = defineProps({
     }
   },
   columns: {
-    type: Array,
+    type: Array as PropType<Indexable[]>,
     default () {
       return []
     }
@@ -131,45 +131,10 @@ const props = defineProps({
 const emit = defineEmits(['query', 'reset', 'dense', 'visible'])
 
 const fullScreen = ref(false)
-const denseTable = ref(false)
-const vcolumns = ref(false)
 
-function onFullScreen (value) {
+function onFullScreen (value: boolean) {
   fullScreen.value = value
 }
-function onQuery () {
-  emit('query')
-}
-function onReset () {
-  emit('reset')
-}
-function setDense (dense) {
-  denseTable.value = dense
-  emit('dense', dense)
-}
-function columnIcon (item) {
-  return vcolumns.value.indexOf(item.field) >= 0
-      ? 'check_box'
-      : 'check_box_outline_blank'
-}
-
-function toggleColumn (item) {
-  const index = vcolumns.value.indexOf(item.field)
-  if (index >= 0) {
-    vcolumns.value.splice(index, 1)
-  } else {
-    vcolumns.value.push(item.field)
-  }
-  emit('visible', vcolumns.value)
-}
-
-watch(() => props.visibleColumns, (newValue) => {
-  vcolumns.value = newValue
-})
-
-onMounted(() => {
-  denseTable.value = props.dense
-})
 </script>
 
 <style lang="scss">

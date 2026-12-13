@@ -54,7 +54,7 @@ class WorkspaceBookCollectionRepository(BaseRepository[WorkspaceBookCollection])
             WorkspaceBook: ["user_id"],
             Book: ["author", "description", "extension", "isbn", "publisher", "subtitle", "title", "title_pinyin"],
         }
-        filters = DbHelper.build_filters(filter_mapping, query.condition)
+        filters = DbHelper.build_filters(filter_mapping, query.condition, dialect=self.dialect)
 
         # 1.2 or filter
         if title:
@@ -73,7 +73,7 @@ class WorkspaceBookCollectionRepository(BaseRepository[WorkspaceBookCollection])
                 if DbHelper.is_pinyin(title_value):
                     or_condition["title_pinyin__icontains"] = title_value
 
-            or_filter = DbHelper.build_or_filters(filter_mapping, or_condition)
+            or_filter = DbHelper.build_or_filters(filter_mapping, or_condition, dialect=self.dialect)
             if or_filter is not None:
                 filters.append(or_filter)
 

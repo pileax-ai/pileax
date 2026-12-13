@@ -19,11 +19,11 @@ export default {
     underline: '下線'
   },
   annotationType: {
+    ai: 'AI検索',
     all: '全て',
     bookmark: 'ブックマーク',
     highlight: '注釈',
-    note: '注記',
-    search: 'AI検索'
+    note: '注記'
   },
   author: '著者',
   basicInfo: '基本情報',

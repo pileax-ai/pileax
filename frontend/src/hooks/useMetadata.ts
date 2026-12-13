@@ -44,28 +44,30 @@ export default function() {
 
   const StandardColors = computed(() => {
     return [
-      { label: t('appearances.colors.none'), value: '', icon: 'square', color: 'grey', hex: '#9e9e9e' },
-      { label: t('appearances.colors.red'), value: 'red', icon: 'square', color: 'red', hex: '#f44336' },
-      { label: t('appearances.colors.pink'), value: 'pink', icon: 'square', color: 'pink', hex: '#e91e63' },
-      { label: t('appearances.colors.purple'), value: 'purple', icon: 'square', color: 'purple', hex: '#9c27b0' },
-      { label: t('appearances.colors.deepPurple'), value: 'deep-purple', icon: 'square', color: 'deep-purple', hex: '#673ab7' },
-      { label: t('appearances.colors.indigo'), value: 'indigo', icon: 'square', color: 'indigo', hex: '#3f51b5' },
-      { label: t('appearances.colors.blue'), value: 'blue', icon: 'square', color: 'blue', hex: '#2196f3' },
-      { label: t('appearances.colors.lightBlue'), value: 'light-blue', icon: 'square', color: 'light-blue', hex: '#03a9f4' },
-      { label: t('appearances.colors.cyan'), value: 'cyan', icon: 'square', color: 'cyan', hex: '#00bcd4' },
-      { label: t('appearances.colors.teal'), value: 'teal', icon: 'square', color: 'teal', hex: '#009688' },
-      { label: t('appearances.colors.green'), value: 'green', icon: 'square', color: 'green', hex: '#4caf50' },
-      { label: t('appearances.colors.lightGreen'), value: 'light-green', icon: 'square', color: 'light-green', hex: '#8bc34a' },
-      { label: t('appearances.colors.lime'), value: 'lime', icon: 'square', color: 'lime', hex: '#cddc39' },
-      { label: t('appearances.colors.yellow'), value: 'yellow', icon: 'square', color: 'yellow', hex: '#ffeb3b' },
-      { label: t('appearances.colors.amber'), value: 'amber', icon: 'square', color: 'amber', hex: '#ffc107' },
-      { label: t('appearances.colors.orange'), value: 'orange', icon: 'square', color: 'orange', hex: '#ff9800' },
-      { label: t('appearances.colors.deepOrange'), value: 'deep-orange', icon: 'square', color: 'deep-orange', hex: '#ff5722' },
-      { label: t('appearances.colors.brown'), value: 'brown', icon: 'square', color: 'brown', hex: '#795548' },
-      { label: t('appearances.colors.grey'), value: 'grey', icon: 'square', color: 'grey', hex: '#9e9e9e' },
-      { label: t('appearances.colors.blueGrey'), value: 'blue-grey', icon: 'square', color: 'blue-grey', hex: '#607d8b' },
+      { label: t('appearances.colors.none'), value: '', icon: 'mdi-square-rounded', color: 'grey', hex: '#9e9e9e', filters: [''] },
+      { label: t('appearances.colors.red'), value: 'red', icon: 'mdi-square-rounded', color: 'red', hex: '#f44336', filters: ['readable'] },
+      { label: t('appearances.colors.pink'), value: 'pink', icon: 'mdi-square-rounded', color: 'pink', hex: '#e91e63', filters: ['readable'] },
+      { label: t('appearances.colors.purple'), value: 'purple', icon: 'mdi-square-rounded', color: 'purple', hex: '#9c27b0', filters: ['readable'] },
+      { label: t('appearances.colors.deepPurple'), value: 'deep-purple', icon: 'mdi-square-rounded', color: 'deep-purple', hex: '#673ab7', filters: ['readable'] },
+      { label: t('appearances.colors.indigo'), value: 'indigo', icon: 'mdi-square-rounded', color: 'indigo', hex: '#3f51b5', filters: ['readable'] },
+      { label: t('appearances.colors.blue'), value: 'blue', icon: 'mdi-square-rounded', color: 'blue', hex: '#2196f3', filters: ['readable'] },
+      { label: t('appearances.colors.lightBlue'), value: 'light-blue', icon: 'mdi-square-rounded', color: 'light-blue', hex: '#03a9f4', filters: ['readable'] },
+      { label: t('appearances.colors.cyan'), value: 'cyan', icon: 'mdi-square-rounded', color: 'cyan', hex: '#00bcd4', filters: ['readable'] },
+      { label: t('appearances.colors.teal'), value: 'teal', icon: 'mdi-square-rounded', color: 'teal', hex: '#009688', filters: ['readable'] },
+      { label: t('appearances.colors.green'), value: 'green', icon: 'mdi-square-rounded', color: 'green', hex: '#4caf50', filters: ['readable'] },
+      { label: t('appearances.colors.lightGreen'), value: 'light-green', icon: 'mdi-square-rounded', color: 'light-green', hex: '#8bc34a', filters: [''] },
+      { label: t('appearances.colors.lime'), value: 'lime', icon: 'mdi-square-rounded', color: 'lime', hex: '#cddc39', filters: [''] },
+      { label: t('appearances.colors.yellow'), value: 'yellow', icon: 'mdi-square-rounded', color: 'yellow', hex: '#ffeb3b', filters: [''] },
+      { label: t('appearances.colors.amber'), value: 'amber', icon: 'mdi-square-rounded', color: 'amber', hex: '#ffc107', filters: [''] },
+      { label: t('appearances.colors.orange'), value: 'orange', icon: 'mdi-square-rounded', color: 'orange', hex: '#ff9800', filters: ['readable'] },
+      { label: t('appearances.colors.deepOrange'), value: 'deep-orange', icon: 'mdi-square-rounded', color: 'deep-orange', hex: '#ff5722', filters: ['readable'] },
+      { label: t('appearances.colors.brown'), value: 'brown', icon: 'mdi-square-rounded', color: 'brown', hex: '#795548', filters: ['readable'] },
+      { label: t('appearances.colors.grey'), value: 'grey', icon: 'mdi-square-rounded', color: 'grey', hex: '#9e9e9e', filters: [''] },
+      { label: t('appearances.colors.blueGrey'), value: 'blue-grey', icon: 'mdi-square-rounded', color: 'blue-grey', hex: '#607d8b', filters: ['readable'] },
     ]
   })
+
+  const ReadableColors = computed(() => StandardColors.value.filter(c => c.filters.includes('readable')))
 
   const WorkspaceMemberRoles = computed(() => {
     return [
@@ -124,16 +126,93 @@ export default function() {
     ]
   })
 
+  const DateFormats = computed(() => {
+    return [
+      { label: t('data.dateFormat.fullDate'), value: 'MMMM D, YYYY' },
+      { label: t('data.dateFormat.shortDate'), value: 'MMM D' },
+      { label: t('data.dateFormat.mdy'), value: 'MM/DD/YYYY' },
+      { label: t('data.dateFormat.dmy'), value: 'DD/MM/YYYY' },
+      { label: t('data.dateFormat.ymd'), value: 'YYYY/MM/DD' },
+      { label: t('data.dateFormat.relative'), value: 'fromNow' },
+    ]
+  })
+
+  const TimeFormats = computed(() => {
+    return [
+      { label: t('data.timeFormat.hidden'), value: '' },
+      { label: t('data.timeFormat.h12'), value: 'h:mm A' },
+      { label: t('data.timeFormat.h24'), value: 'HH:mm' },
+    ]
+  })
+
+  const Operators = computed((): Indexable[] => {
+    const textFilters = ['text', 'email', 'phone', 'url']
+    return [
+      { label: t('data.operator.is'), value: 'eq', filters: textFilters, default: false },
+      { label: t('data.operator.isNot'), value: 'ne', filters: textFilters, default: false },
+      { label: t('data.operator.is'), value: 'in', filters: ['select'], default: true },
+      { label: t('data.operator.isNot'), value: 'notin', filters: ['select'], default: false },
+      { label: t('data.operator.is'), value: 'anyof', filters: ['multiSelect'], default: true },
+      { label: t('data.operator.isNot'), value: 'noneof', filters: ['multiSelect'], default: false },
+      { label: t('data.operator.contains'), value: 'icontains', filters: textFilters, default: true },
+      { label: t('data.operator.notContain'), value: 'inocontains', filters: textFilters, default: false },
+      { label: t('data.operator.startsWith'), value: 'istartswith', filters: textFilters, default: false },
+      { label: t('data.operator.endsWith'), value: 'iendswith', filters: textFilters, default: false },
+      // { label: t('data.operator.isEmpty'), value: 'isnull', filters: textFilters, default: false },
+      // { label: t('data.operator.isNotEmpty'), value: 'notnull', filters: textFilters, default: false },
+      { label: '=', value: 'eq', filters: ['number'], default: true },
+      { label: '≠', value: 'ne', filters: ['number'], default: true },
+      { label: '>', value: 'gt', filters: ['number'], default: false },
+      { label: '<', value: 'lt', filters: ['number'], default: false },
+      { label: '≥', value: 'ge', filters: ['number'], default: false },
+      { label: '≤', value: 'le', filters: ['number'], default: false },
+      { label: t('data.operator.is'), value: 'eq', filters: ['checkbox'], default: true },
+      { label: t('data.operator.isNot'), value: 'ne', filters: ['checkbox'], default: false },
+    ]
+  })
+
+  const SortOptions = computed((): Indexable[] => {
+    const textFilters = ['text', 'email', 'phone', 'url']
+    const timeFilters = ['createTime', 'updateTime']
+    return [
+      { label: t('data.sort.alphabeticalAsc'), value: 'asc', icon: 'arrow_upward', filters: textFilters },
+      { label: t('data.sort.alphabeticalDesc'), value: 'desc', icon: 'arrow_downward', filters: textFilters },
+      { label: t('data.sort.timeAsc'), value: 'asc', icon: 'arrow_upward', filters: timeFilters },
+      { label: t('data.sort.timeDesc'), value: 'desc', icon: 'arrow_downward', filters: timeFilters },
+    ]
+  })
+
+  const CheckOptions = computed(() => {
+    return [
+      { label: 'Unchecked', value: false },
+      { label: 'Checked', value: true },
+      { label: 'Clear', value: null, separator: true, },
+    ]
+  })
+
+  function getRandomColor(readable = false) {
+    const colors = readable ? ReadableColors.value : StandardColors.value
+    const idx = Math.floor(Math.random() * colors.length)
+    return colors.at(idx)
+  }
+
   return {
     getArrayItem,
+    getRandomColor,
     BookMediaTypes,
     BookAnnotationTypes,
     LLMTypes,
     StandardColors,
+    ReadableColors,
     Status,
     WorkspaceMemberRoles,
     WorkspaceMemberStatus,
     WorkspaceTypes,
     ReadingStatus,
+    DateFormats,
+    TimeFormats,
+    Operators,
+    SortOptions,
+    CheckOptions,
   }
 }

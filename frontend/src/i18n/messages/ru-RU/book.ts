@@ -19,11 +19,11 @@ export default {
     underline: 'Подчеркнуть'
   },
   annotationType: {
+    ai: 'Поиск с использованием ИИ',
     all: 'Все',
     bookmark: 'Добавить в закладки',
     highlight: 'Аннотация',
-    note: 'Примечание',
-    search: 'Поиск с использованием ИИ'
+    note: 'Примечание'
   },
   author: 'Автор',
   basicInfo: 'Основная информация',
