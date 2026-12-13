@@ -7,7 +7,7 @@ from app.api.models.base import BaseApiModel, BaseMixin, BaseSQLModel, JSONStrin
 
 class UserNote(BaseSQLModel, BaseMixin, table=True):
     __tablename__ = "user_note"
-    __table_args__ = (UniqueConstraint("user_id", "note_id", name="unique_user_note"),)
+    __table_args__ = (UniqueConstraint("user_id", "note_id", name="unique_user_note_user_id_note_id"),)
 
     note_id: uuid.UUID = uuid_field()
     user_id: uuid.UUID = uuid_field()

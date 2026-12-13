@@ -1,8 +1,8 @@
 """v0.8.0
 
-Revision ID: 51a56cc79de9
+Revision ID: e3b7eacab30e
 Revises: 3b25996c79ee
-Create Date: 2026-12-05 22:58:10.375446
+Create Date: 2026-12-13 23:57:30.081578
 
 """
 from typing import Sequence, Union
@@ -14,7 +14,7 @@ import sqlalchemy as sa
 import app
 
 # revision identifiers, used by Alembic.
-revision: str = '51a56cc79de9'
+revision: str = 'e3b7eacab30e'
 down_revision: Union[str, None] = '3b25996c79ee'
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -88,7 +88,7 @@ def upgrade() -> None:
     sa.Column('favorite', sa.Integer(), nullable=True),
     sa.Column('extra', app.api.models.base.JSONString(), nullable=True),
     sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('user_id', 'note_id', name='unique_user_note')
+    sa.UniqueConstraint('user_id', 'note_id', name='unique_user_note_user_id_note_id')
     )
     with op.batch_alter_table('note', schema=None) as batch_op:
         batch_op.add_column(sa.Column('status', sa.Integer(), server_default=sa.text('1'), nullable=False))
@@ -126,7 +126,7 @@ def downgrade() -> None:
         batch_op.drop_index('ix_user_book_book_user_removed')
 
     with op.batch_alter_table('note', schema=None) as batch_op:
-        batch_op.add_column(sa.Column('favorite', sa.INTEGER(), nullable=True))
+        batch_op.add_column(sa.Column('favorite', sa.INTEGER(), autoincrement=False, nullable=True))
         batch_op.drop_index('ix_note_workspace_user_status')
         batch_op.drop_index('ix_note_workspace_status_update_time')
         batch_op.drop_index('ix_note_workspace_scope_status')

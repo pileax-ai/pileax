@@ -51,7 +51,9 @@ class NoteRepository(BaseRepository[Note]):
             for field, value in condition.items():
                 if value is not None and value not in ("", []):
                     if hasattr(Note, field):
-                        stmt = stmt.where(getattr(Note, field) == value)
+                        column = getattr(Note, field)
+                        value = DbHelper.coerce_for_column(column, value)
+                        stmt = stmt.where(column == value)
 
         results = self.session.exec(stmt).all()
 

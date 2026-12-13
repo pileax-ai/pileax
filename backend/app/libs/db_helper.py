@@ -47,8 +47,9 @@ class DbHelper:
     @staticmethod
     def _array_overlaps(column, path: str, values: list, dialect: str):
         if dialect == "postgresql":
-            jb = cast(column, JSONB)[path]
-            return jb.op("?|")(cast(ARRAY(PG_TEXT), [str(v) for v in values]))
+            jb = func.jsonb_extract_path(cast(column, JSONB), path)
+            arr = literal([str(v) for v in values], type_=ARRAY(PG_TEXT))
+            return jb.op("?|")(arr)
 
         if dialect == "mysql":
             arr = func.json_array(*values)
@@ -89,6 +90,55 @@ class DbHelper:
             ~overlap,
             DbHelper._json_path_missing(column, path, dialect),
         )
+
+    @staticmethod
+    def coerce_for_column(column, value):
+        if value is None:
+            return value
+
+        try:
+            py_type = column.type.python_type
+        except (AttributeError, NotImplementedError):
+            return value
+
+        def _one(v):
+            if v is None:
+                return v
+
+            if py_type is bool:
+                if isinstance(v, bool):
+                    return v
+                if isinstance(v, str):
+                    s = v.strip().lower()
+                    if s in {"1", "true", "t", "yes", "y", "on"}:
+                        return True
+                    if s in {"0", "false", "f", "no", "n", "off"}:
+                        return False
+                return v
+
+            if py_type is int:
+                if isinstance(v, bool):
+                    return int(v)
+                if isinstance(v, str) and re.fullmatch(r"[+-]?\d+", v.strip()):
+                    return int(v)
+                return v
+
+            if py_type is float:
+                if isinstance(v, str):
+                    try:
+                        return float(v)
+                    except ValueError:
+                        return v
+                return v
+
+            if py_type is str and not isinstance(v, str):
+                return str(v)
+
+            return v
+
+        if isinstance(value, (list, tuple, set)):
+            return [_one(v) for v in value]
+        return _one(value)
 
     @staticmethod
     def get_filters(
@@ -172,6 +222,9 @@ class DbHelper:
             else:
                 text_col = column
                 cmp_col = column
+
+            if not json_path and op in {"eq", "ne", "gt", "lt", "ge", "le", "in", "notin"}:
+                value = DbHelper.coerce_for_column(column, value)
 
             def _esc(v):
                 return str(v).replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
