@@ -57,6 +57,10 @@ export default {
       ring: 'Squillo',
       showNumber: 'Mostra il numero'
     },
+    select: {
+      addOption: 'Aggiungi un\'opzione',
+      selectOption: 'Seleziona un\'opzione o creane una'
+    },
     url: {
       showFull: 'Mostra l\'URL completo'
     },
@@ -99,6 +103,7 @@ export default {
     _: 'Fonte',
     encryption: 'Crittografia',
     existing: 'Fonti di dati esistenti',
+    hideTitle: 'Nascondi il titolo della fonte dati',
     linkto: 'Collegamento a una fonte di dati',
     linktoExisting: 'Collegamento alla fonte di dati esistente',
     new: 'Nuova origine dati vuota',

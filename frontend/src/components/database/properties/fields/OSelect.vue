@@ -6,6 +6,7 @@
             popup-content-class="pi-database-field-select-popup"
             :placeholder="value && value.length ? '' : $t('data.empty')"
             :options="filterOptions"
+            :multiple="multiple"
             :menu-offset="[0, 1]"
             emit-value map-options
             use-chips use-input
@@ -16,7 +17,7 @@
             @blur="focused = false">
     <template #before-options>
       <q-item-label caption class="top">
-        Select an option or create one
+        {{ $t('data.property.select.selectOption') }}
       </q-item-label>
     </template>
     <template #option="scope">
@@ -46,13 +47,13 @@
 
     <template #no-option>
       <q-item-label caption class="top">
-        Select an option or create one
+        {{ $t('data.property.select.selectOption') }}
       </q-item-label>
       <template v-if="inputValue">
-        <o-common-item class="bg-accent" clickable dense>
+        <o-common-item class="bg-accent" clickable dense @click="onCreate">
           <template #main>
             <div class="q-px-sm">
-              Create <o-chip :label="inputValue" dense square />
+              {{ $t('create') }} <o-chip :label="inputValue" dense square />
             </div>
           </template>
         </o-common-item>
@@ -64,6 +65,9 @@
 <script setup lang="ts">
 import { computed, ref, PropType, onBeforeMount, watch } from 'vue'
 import type { QSelect } from 'quasar'
+import { getNewOptionId } from 'src/utils/database'
+import useMetadata from 'src/hooks/useMetadata'
+import { dataPropertyService } from 'src/api/service/remote'
 
 type QSelectFilterUpdate = (
   callbackFn: () => void,
@@ -75,6 +79,10 @@ const props = defineProps({
     type: [String, Array],
     default: ''
   },
+  property: {
+    type: Object as PropType<Indexable>,
+    default: () => ({})
+  },
   options: {
     type: Array as PropType<Indexable[]>,
     default: () => []
@@ -82,10 +90,15 @@ const props = defineProps({
   popupOnFocus: {
     type: Boolean,
     default: false
+  },
+  multiple: {
+    type: Boolean,
+    default: false
   }
 })
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue', 'update-property'])
 
+const { getRandomColor } = useMetadata()
 const selectRef = ref<InstanceType<typeof QSelect>>()
 const show = ref(false)
 const focused = ref(false)
@@ -126,6 +139,40 @@ function onFocus() {
 
 function onShow() {
   show.value = true
+}
+
+function onCreate() {
+  if (!props.property.id) {
+    return
+  }
+
+  // create option
+  const newOption = {
+    label: inputValue.value,
+    value: getNewOptionId(),
+    color: getRandomColor(true)?.color ?? 'blue'
+  }
+
+  const options = [...props.options]
+  options.push(newOption)
+  const config = props.property.config || {}
+  config.options = options
+
+  dataPropertyService.update({
+    id: props.property.id,
+    config: config
+  }).then(res => {
+    emit('update-property', res)
+
+    // update value
+    if (props.multiple) {
+      const current = Array.isArray(value.value) ? value.value : []
+      value.value = [...current, newOption.value]
+    } else {
+      value.value = newOption.value
+    }
+    selectRef.value?.updateInputValue('')
+  })
 }
 
 watch(() => props.options, () => {

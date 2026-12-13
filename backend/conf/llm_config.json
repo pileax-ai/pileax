@@ -1,7 +1,7 @@
 {
-    "version": "0.7.1",
+    "version": "0.8.0",
     "description": "LLM providers and model list",
-    "modified": "2026-10-13T14:51:51Z",
+    "modified": "2026-12-13T14:57:45Z",
     "providers": [
         {
             "name": "Anthropic",
@@ -48,13 +48,6 @@
                     "is_tools": 1
                 },
                 {
-                    "model_name": "claude-opus-4-20250514",
-                    "tags": "LLM,CHAT,IMAGE2TEXT,200k",
-                    "max_tokens": 204800,
-                    "model_type": "chat",
-                    "is_tools": 1
-                },
-                {
                     "model_name": "claude-sonnet-4-6",
                     "tags": "LLM,CHAT,IMAGE2TEXT,200k",
                     "max_tokens": 204800,
@@ -63,13 +56,6 @@
                 },
                 {
                     "model_name": "claude-sonnet-4-5-20250929",
-                    "tags": "LLM,CHAT,IMAGE2TEXT,200k",
-                    "max_tokens": 204800,
-                    "model_type": "chat",
-                    "is_tools": 1
-                },
-                {
-                    "model_name": "claude-3-7-sonnet-20250219",
                     "tags": "LLM,CHAT,IMAGE2TEXT,200k",
                     "max_tokens": 204800,
                     "model_type": "chat",
@@ -87,20 +73,10 @@
             "apikey_url": "https://platform.deepseek.com/api_keys",
             "models": [
                 {
-                    "model_name": "deepseek-v4-flash",
+                    "model_name": "deepseek-flash",
                     "tags": "LLM,CHAT,",
                     "max_tokens": 1000000,
                     "model_type": "chat",
-                    "is_tools": 1
-                },
-                {
-                    "model_name": "deepseek-v4-flash-vision-exp",
-                    "tags": "LLM,CHAT,1M,IMAGE2TEXT",
-                    "max_tokens": 1000000,
-                    "model_type": [
-                        "chat",
-                        "vision"
-                    ],
                     "is_tools": 1
                 },
                 {
@@ -303,7 +279,21 @@
             "apikey_url": "https://platform.openai.com/account/api-keys",
             "models": [
                 {
+                    "model_name": "gpt-5.6",
+                    "tags": "LLM,CHAT,400k,IMAGE2TEXT",
+                    "max_tokens": 400000,
+                    "model_type": "chat",
+                    "is_tools": 1
+                },
+                {
                     "model_name": "gpt-5.6-sol",
+                    "tags": "LLM,CHAT,400k,IMAGE2TEXT",
+                    "max_tokens": 400000,
+                    "model_type": "chat",
+                    "is_tools": 1
+                },
+                {
+                    "model_name": "gpt-5.6-cyber",
                     "tags": "LLM,CHAT,400k,IMAGE2TEXT",
                     "max_tokens": 400000,
                     "model_type": "chat",
@@ -436,7 +426,7 @@
                     "is_tools": 1
                 },
                 {
-                    "model_name": "o4-mini",
+                    "model_name": "o4-mini-high",
                     "tags": "LLM,CHAT,200K,IMAGE2TEXT",
                     "max_tokens": 200000,
                     "model_type": "chat",
@@ -455,13 +445,6 @@
                     "max_tokens": 128000,
                     "model_type": "chat",
                     "is_tools": 1
-                },
-                {
-                    "model_name": "gpt-3.5-turbo",
-                    "tags": "LLM,CHAT,4K",
-                    "max_tokens": 4096,
-                    "model_type": "chat",
-                    "is_tools": 0
                 },
                 {
                     "model_name": "text-embedding-ada-002",
@@ -770,15 +753,6 @@
                     "max_tokens": 30720,
                     "model_type": [
                         "ocr",
-                        "image2text"
-                    ],
-                    "is_tools": 0
-                },
-                {
-                    "model_name": "qwen3.5-397b-a17b",
-                    "max_tokens": 262144,
-                    "model_type": [
-                        "chat",
                         "image2text"
                     ],
                     "is_tools": 0
@@ -1697,74 +1671,9 @@
                     "is_tools": 1
                 },
                 {
-                    "model_name": "kimi-k2.5",
-                    "tags": "LLM,CHAT,256k",
-                    "max_tokens": 256000,
-                    "model_type": "chat",
-                    "is_tools": 1
-                },
-                {
                     "model_name": "kimi-latest",
                     "tags": "LLM,CHAT,8k,32k,128k",
                     "max_tokens": 131072,
-                    "model_type": "chat",
-                    "is_tools": 1
-                },
-                {
-                    "model_name": "moonshot-v1-8k",
-                    "tags": "LLM,CHAT,8k",
-                    "max_tokens": 8192,
-                    "model_type": "chat",
-                    "is_tools": 1
-                },
-                {
-                    "model_name": "moonshot-v1-32k",
-                    "tags": "LLM,CHAT,32k",
-                    "max_tokens": 32768,
-                    "model_type": "chat",
-                    "is_tools": 1
-                },
-                {
-                    "model_name": "moonshot-v1-128k",
-                    "tags": "LLM,CHAT,128k",
-                    "max_tokens": 131072,
-                    "model_type": "chat",
-                    "is_tools": 1
-                },
-                {
-                    "model_name": "moonshot-v1-8k-vision-preview",
-                    "tags": "LLM,IMAGE2TEXT,8k",
-                    "max_tokens": 8192,
-                    "model_type": [
-                        "image2text",
-                        "chat"
-                    ],
-                    "is_tools": 1
-                },
-                {
-                    "model_name": "moonshot-v1-32k-vision-preview",
-                    "tags": "LLM,IMAGE2TEXT,32k",
-                    "max_tokens": 32768,
-                    "model_type": [
-                        "image2text",
-                        "chat"
-                    ],
-                    "is_tools": 1
-                },
-                {
-                    "model_name": "moonshot-v1-128k-vision-preview",
-                    "tags": "LLM,IMAGE2TEXT,128k",
-                    "max_tokens": 131072,
-                    "model_type": [
-                        "image2text",
-                        "chat"
-                    ],
-                    "is_tools": 1
-                },
-                {
-                    "model_name": "moonshot-v1-auto",
-                    "tags": "LLM,CHAT,",
-                    "max_tokens": 128000,
                     "model_type": "chat",
                     "is_tools": 1
                 }

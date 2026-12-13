@@ -57,6 +57,10 @@ export default {
       ring: 'Nhẫn',
       showNumber: 'Hiển thị số'
     },
+    select: {
+      addOption: 'Thêm một tùy chọn',
+      selectOption: 'Chọn một tùy chọn hoặc tạo một tùy chọn mới.'
+    },
     url: {
       showFull: 'Hiển thị URL đầy đủ'
     },
@@ -99,6 +103,7 @@ export default {
     _: 'Nguồn',
     encryption: 'Mã hóa',
     existing: 'Nguồn dữ liệu hiện có',
+    hideTitle: 'Ẩn tiêu đề nguồn dữ liệu',
     linkto: 'Liên kết đến nguồn dữ liệu',
     linktoExisting: 'Liên kết đến nguồn dữ liệu hiện có',
     new: 'Nguồn dữ liệu trống mới',

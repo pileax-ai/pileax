@@ -57,6 +57,10 @@ export default {
       ring: 'Inel',
       showNumber: 'Afișați numărul'
     },
+    select: {
+      addOption: 'Adăugați o opțiune',
+      selectOption: 'Selectați o opțiune sau creați una'
+    },
     url: {
       showFull: 'Afișează adresa URL completă'
     },
@@ -99,6 +103,7 @@ export default {
     _: 'Sursă',
     encryption: 'Criptare',
     existing: 'Surse de date existente',
+    hideTitle: 'Ascundeți titlul sursei de date',
     linkto: 'Legătură către o sursă de date',
     linktoExisting: 'Legătură către sursa de date existentă',
     new: 'Sursă de date nouă și goală',

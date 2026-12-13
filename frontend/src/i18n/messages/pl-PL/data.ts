@@ -57,6 +57,10 @@ export default {
       ring: 'Pierścień',
       showNumber: 'Pokaż numer'
     },
+    select: {
+      addOption: 'Dodaj opcję',
+      selectOption: 'Wybierz opcję lub utwórz ją'
+    },
     url: {
       showFull: 'Pokaż pełny adres URL'
     },
@@ -99,6 +103,7 @@ export default {
     _: 'Źródło',
     encryption: 'Szyfrowanie',
     existing: 'Istniejące źródła danych',
+    hideTitle: 'Ukryj tytuł źródła danych',
     linkto: 'Link do źródła danych',
     linktoExisting: 'Link do istniejącego źródła danych',
     new: 'Nowe puste źródło danych',

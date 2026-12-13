@@ -57,6 +57,10 @@ export default {
       ring: 'Anneau',
       showNumber: 'Afficher le numéro'
     },
+    select: {
+      addOption: 'Ajouter une option',
+      selectOption: 'Sélectionnez une option ou créez-en une.'
+    },
     url: {
       showFull: 'Afficher l\'URL complète'
     },
@@ -99,6 +103,7 @@ export default {
     _: 'Source',
     encryption: 'Cryptage',
     existing: 'Sources de données existantes',
+    hideTitle: 'Masquer le titre de la source de données',
     linkto: 'Lien vers une source de données',
     linktoExisting: 'Lien vers la source de données existante',
     new: 'Nouvelle source de données vide',

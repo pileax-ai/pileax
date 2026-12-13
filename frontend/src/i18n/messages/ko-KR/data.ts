@@ -57,6 +57,10 @@ export default {
       ring: '반지',
       showNumber: '숫자 표시'
     },
+    select: {
+      addOption: '옵션을 추가하세요',
+      selectOption: '옵션을 선택하거나 새 옵션을 만드세요.'
+    },
     url: {
       showFull: '전체 URL 표시'
     },
@@ -99,6 +103,7 @@ export default {
     _: '원천',
     encryption: '암호화',
     existing: '기존 데이터 소스',
+    hideTitle: '데이터 소스 제목 숨기기',
     linkto: '데이터 소스 링크',
     linktoExisting: '기존 데이터 소스 링크',
     new: '새로운 빈 데이터 소스',

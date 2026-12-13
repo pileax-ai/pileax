@@ -57,6 +57,10 @@ export default {
       ring: 'Cincin',
       showNumber: 'Tampilkan nomor'
     },
+    select: {
+      addOption: 'Tambahkan opsi',
+      selectOption: 'Pilih opsi atau buat opsi baru.'
+    },
     url: {
       showFull: 'Tampilkan URL lengkap'
     },
@@ -99,6 +103,7 @@ export default {
     _: 'Sumber',
     encryption: 'Enkripsi',
     existing: 'Sumber data yang ada',
+    hideTitle: 'Sembunyikan judul sumber data',
     linkto: 'Tautan ke sumber data',
     linktoExisting: 'Tautan ke sumber data yang sudah ada',
     new: 'Sumber data kosong baru',

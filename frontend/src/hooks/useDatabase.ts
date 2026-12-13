@@ -5,6 +5,7 @@ import type { ColumnDef } from '@tanstack/vue-table'
 import { ColumnMeta, features, Row } from 'src/types/database'
 import useCommon from 'core/hooks/useCommon'
 import useDatabaseApi from 'src/hooks/useDatabaseApi'
+import useDatabaseProperty from 'src/hooks/useDatabaseProperty'
 import useRowNote from 'src/hooks/useRowNote'
 import { iconByType } from 'src/utils/database'
 
@@ -19,6 +20,7 @@ export default function () {
     onApiAction,
     registerViewState
   } = useDatabaseApi()
+  const { getPropertyType } = useDatabaseProperty()
   const { noteData, setNoteData } = useRowNote()
 
   // Database
@@ -69,7 +71,7 @@ export default function () {
           headerIcon: item.icon || iconByType(item.type),
           editable: true,
         } satisfies ColumnMeta,
-        size: 80,
+        size: getPropertyType(item.type).defaultWidth || 100,
         minSize: 33,
       } as ColumnDef<typeof features, Row, any>
     })

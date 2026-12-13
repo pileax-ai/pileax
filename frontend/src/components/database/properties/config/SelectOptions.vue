@@ -7,7 +7,11 @@
         <q-btn icon="add" size="10px"
                round flat dense
                @click="addingOption = true"
-               v-if="propertyOptions.length" />
+               v-if="propertyOptions.length">
+          <o-tooltip transition>
+            {{ $t('data.property.select.addOption') }}
+          </o-tooltip>
+        </q-btn>
       </div>
     </q-item-label>
     <q-input v-model="option" class="pi-database-field"
@@ -16,7 +20,7 @@
              @keyup.enter.stop="addOption(true)"
              v-if="addingOption" />
     <o-common-item icon="add"
-                   label="Add an option"
+                   :label="$t('data.property.select.addOption')"
                    clickable
                    @click="addingOption = true"
                    v-else-if="!propertyOptions.length" />

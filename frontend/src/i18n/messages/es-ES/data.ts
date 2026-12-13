@@ -57,6 +57,10 @@ export default {
       ring: 'Anillo',
       showNumber: 'Mostrar número'
     },
+    select: {
+      addOption: 'Agregar una opción',
+      selectOption: 'Seleccione una opción o cree una.'
+    },
     url: {
       showFull: 'Mostrar URL completa'
     },
@@ -99,6 +103,7 @@ export default {
     _: 'Fuente',
     encryption: 'Cifrado',
     existing: 'Fuentes de datos existentes',
+    hideTitle: 'Ocultar el título de la fuente de datos',
     linkto: 'Enlace a una fuente de datos',
     linktoExisting: 'Enlace a la fuente de datos existente',
     new: 'Nueva fuente de datos vacía',

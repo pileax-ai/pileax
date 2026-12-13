@@ -57,6 +57,10 @@ export default {
       ring: 'Ring',
       showNumber: 'Nummer anzeigen'
     },
+    select: {
+      addOption: 'Option hinzufügen',
+      selectOption: 'Wählen Sie eine Option aus oder erstellen Sie eine.'
+    },
     url: {
       showFull: 'Vollständige URL anzeigen'
     },
@@ -99,6 +103,7 @@ export default {
     _: 'Quelle',
     encryption: 'Verschlüsselung',
     existing: 'Vorhandene Datenquellen',
+    hideTitle: 'Datenquellentitel ausblenden',
     linkto: 'Link zu einer Datenquelle',
     linktoExisting: 'Link zur bestehenden Datenquelle',
     new: 'Neue leere Datenquelle',

@@ -57,6 +57,10 @@ export default {
       ring: '指輪',
       showNumber: '番号を表示'
     },
+    select: {
+      addOption: 'オプションを追加する',
+      selectOption: 'オプションを選択するか、作成してください。'
+    },
     url: {
       showFull: '完全なURLを表示'
     },
@@ -99,6 +103,7 @@ export default {
     _: 'ソース',
     encryption: '暗号化',
     existing: '既存のデータソース',
+    hideTitle: 'データソースのタイトルを非表示にする',
     linkto: 'データソースへのリンク',
     linktoExisting: '既存のデータソースへのリンク',
     new: '新しい空のデータソース',

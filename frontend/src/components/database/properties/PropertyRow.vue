@@ -28,14 +28,18 @@
                  @blur="onSaveValue"
                  v-else-if="item.type === 'number'" />
         <o-select v-model="values[item.name]"
+                  :property="item"
                   :options="item.config?.options ?? []"
                   dense outlined
-                  @blur="onSaveValue"
+                  @update:modelValue="onSaveValue"
+                  @update-property="emit('edit', $event)"
                   v-else-if="item.type === 'select'" />
         <o-select v-model="values[item.name]"
+                  :property="item"
                   :options="item.config?.options ?? []"
                   dense outlined multiple
-                  @blur="onSaveValue"
+                  @update-property="emit('edit', $event)"
+                  @update:modelValue="onSaveValue"
                   v-else-if="item.type === 'multiSelect'" />
         <q-checkbox v-model="values[item.name]"
                     dense outlined

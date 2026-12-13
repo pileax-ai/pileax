@@ -57,6 +57,10 @@ export default {
       ring: 'Anel',
       showNumber: 'Mostrar número'
     },
+    select: {
+      addOption: 'Adicionar uma opção',
+      selectOption: 'Selecione uma opção ou crie uma.'
+    },
     url: {
       showFull: 'Mostrar URL completa'
     },
@@ -99,6 +103,7 @@ export default {
     _: 'Fonte',
     encryption: 'Criptografia',
     existing: 'Fontes de dados existentes',
+    hideTitle: 'Ocultar título da fonte de dados',
     linkto: 'Link para uma fonte de dados',
     linktoExisting: 'Link para a fonte de dados existente',
     new: 'Nova fonte de dados vazia',

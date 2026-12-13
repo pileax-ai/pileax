@@ -57,6 +57,10 @@ export default {
       ring: '圓圈',
       showNumber: '顯示數字'
     },
+    select: {
+      addOption: '新增選項',
+      selectOption: '選擇或建立一個選項'
+    },
     url: {
       showFull: '顯示完整網址'
     },
