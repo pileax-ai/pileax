@@ -15,7 +15,8 @@
                         :note-collab-hook="noteCollabHook"
                         @delete="onDeleteProperty"
                         @duplicate="onDuplicateProperty(element)"
-                        @edit="onEditProperty" />
+                        @edit="onEditProperty"
+                        @update:modelValue="onValuesChanged" />
         </template>
       </draggable>
     </header>
@@ -72,7 +73,7 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['propertyChanged'])
+const emit = defineEmits(['propertyChanged', 'propertyValues'])
 
 const { currentNote } = props.noteHook()
 const { t } = useCommon()
@@ -124,6 +125,10 @@ function fillValues() {
         break
     }
   }
+}
+
+function onValuesChanged() {
+  emit('propertyValues', values.value)
 }
 
 function getDataSource() {
@@ -205,6 +210,11 @@ function onDragEnd(event: { oldIndex: number, newIndex: number }) {
 }
 
 watch(() => currentNote.value.id, (newValue) => {
+  values.value = currentNote.value.properties || {}
+  fillValues()
+})
+
+watch(() => currentNote.value.properties, (newValue) => {
   values.value = currentNote.value.properties || {}
   fillValues()
 })

@@ -289,6 +289,7 @@ export default function () {
   }
 
   const setProperties = (val?: any, updateMenu = true) => {
+    console.log('setProperties', val)
     setMeta('properties', val || {}, updateMenu)
   }
 

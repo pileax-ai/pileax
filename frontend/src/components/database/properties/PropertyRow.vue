@@ -130,7 +130,6 @@ const props = defineProps({
 const emit = defineEmits(['update:modelValue', 'delete', 'duplicate', 'edit'])
 
 const { currentNote } = props.noteHook()
-const { setProperties } = props.noteCollabHook()
 const secretInputRef = ref<InstanceType<typeof OSecretInput>>()
 const secretRevealed = ref(false)
 
@@ -144,7 +143,7 @@ const values = computed({
 })
 
 function onSaveValue() {
-  setProperties(values.value)
+  emit('update:modelValue', values.value)
 }
 
 function onToggleReveal() {
