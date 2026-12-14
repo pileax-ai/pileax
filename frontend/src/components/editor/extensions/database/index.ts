@@ -1,5 +1,5 @@
 import { VueNodeViewRenderer } from '@tiptap/vue-3'
-import { DatabaseBlock, type DatabaseBlockOptions } from '@yiitap/extension-database'
+import { DatabaseBlock, type DatabaseBlockOptions } from '@yiitap/vue'
 
 import View from './view/index.vue'
 

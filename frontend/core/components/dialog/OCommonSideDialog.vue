@@ -225,7 +225,7 @@ onMounted(() => {
   }
 
   .q-toolbar {
-    min-height: 40px;
+    min-height: 44px;
     padding: 0 8px;
 
     .q-toolbar__title, .actions {

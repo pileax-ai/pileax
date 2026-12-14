@@ -34,7 +34,7 @@ const props = defineProps({
     required: true
   }
 })
-const emit = defineEmits(['cover'])
+const emit = defineEmits(['role'])
 
 
 const { currentNote } = useNote()
@@ -56,7 +56,7 @@ function insertNewDatabase() {
     sourceName: currentNote.value.title,
   }).then(res => {
     // Set note as database
-    setRole('database')
+    emit('role', 'database')
 
     // Insert atom database block
     props.editor?.chain().focus().insertDatabaseBlock({

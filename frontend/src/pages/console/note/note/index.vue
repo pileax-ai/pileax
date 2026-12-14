@@ -91,6 +91,7 @@
 
         <note-guide class="layout-content"
                     :editor="editor"
+                    @role="setRole($event)"
                     v-if="editor && !currentNote.contentMarkdown" />
 
         <aside class="layout-right">
@@ -169,6 +170,7 @@ const {
   updateIcon,
   setCover,
   setTitle,
+  setRole,
   throttleUpdateTime,
 } = useNoteCollab()
 

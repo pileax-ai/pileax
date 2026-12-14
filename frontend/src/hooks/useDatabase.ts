@@ -21,7 +21,7 @@ export default function () {
     registerViewState
   } = useDatabaseApi()
   const { getPropertyType } = useDatabaseProperty()
-  const { noteData, setNoteData } = useRowNote()
+  const { getNoteData, setNoteData } = useRowNote()
 
   // Database
   const columnVisibility = ref<Indexable>({})
@@ -41,7 +41,7 @@ export default function () {
   // --------------------------------------------------------------------------
   const data = computed(() => {
     const key = currentDataSourceId.value
-    const notes = key ? (noteData.value.get(key) ?? []) : []
+    const notes = key ? getNoteData(key) : []
     if (notes.length) return notes
     if (filter.value.length) return []
 

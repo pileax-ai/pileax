@@ -68,6 +68,7 @@
                   :target-scope="`${databaseStates.activeView.source.pageScope}`"
                   :data-source-id="databaseStates.activeView.dataSourceId"
                   role="data_row"
+                  @created="onAction({value: 'created'})"
                   @property-changed="databaseActions.setProperties" />
     </template>
   </o-common-side-dialog>
@@ -137,8 +138,12 @@ const navi = computed(() => {
 
 function onAction(action: Indexable) {
   switch (action.value) {
+    case 'created':
+      databaseActions.value.publishRefresh()
+      break
     case 'delete':
       onHide()
+      databaseActions.value.publishRefresh()
       break
     case 'right':
     case 'standard':

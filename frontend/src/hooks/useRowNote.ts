@@ -115,7 +115,7 @@ export default function () {
     }
 
     if (publish) {
-      publishCollabEvent(CollabEvent.NOTE_REFRESH, note)
+      publishCollabEvent(CollabEvent.ROW_NOTE_REFRESH, note)
     }
     // console.log('refreshNote', note, publish, notes.value)
   }
@@ -234,18 +234,12 @@ export default function () {
       setNoteData(dataSourceId, notes)
     }
 
-    // Remove from opened tabs
-    naviStore.closeOpenedMenu({
-      name: note.title,
-      path: `/note/${note.id}`,
-    } as MenuItem, false)
-
     if (publish) {
       // Remove from database
       await noteService.delete(note.id)
 
       // publish
-      publishCollabEvent(CollabEvent.NOTE_DELETE, note)
+      publishCollabEvent(CollabEvent.ROW_NOTE_DELETE, note)
     }
   }
 
