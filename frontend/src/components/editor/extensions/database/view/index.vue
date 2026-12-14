@@ -33,13 +33,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeMount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { nodeViewProps } from '@tiptap/vue-3'
-import {
-  OBlockPlaceholder,
-  ONodeView,
-} from '@yiitap/vue'
+import { OBlockPlaceholder, ONodeView } from '@yiitap/vue'
 
 import ODatabaseContainer from 'components/database/ODatabaseContainer.vue'
 import ViewTabs from './view-tabs/index.vue'
@@ -58,7 +55,6 @@ const {
   databaseAction,
   databaseViewState,
   databaseViewAction,
-  onApiAction,
 } = useDatabase()
 
 const currentRow = ref<Indexable>({})
@@ -81,7 +77,7 @@ function init() {
       databaseViewAction.getViews(databaseId.value)
     }
 
-    databaseAction.init(targetRole)
+    databaseAction.init(databaseId.value, targetRole)
   }
 
   // console.log('init', { targetId, targetRole })
@@ -100,7 +96,6 @@ function onShowPopover(value: boolean) {
 
 function onSetView(value: Indexable) {
   props.updateAttributes(value)
-  init()
 }
 
 // ----------------------------------------------------------------------------
@@ -123,7 +118,7 @@ function onOpenRow(row: any) {
       ...databaseAction,
       setCurrentRow: (row: any) => {
         currentRow.value = row
-      }
+      },
     }
   })
 }
@@ -136,10 +131,15 @@ function onAction(action: Indexable) {
     case 'updateSort':
       databaseViewAction.updateViewSort(action.sort)
       break
-    default:
-      onApiAction(action)
+    case 'updateProperty':
+      databaseViewAction.updateProperty(action.property)
+      break
   }
 }
+
+watch(databaseId, (newValue) => {
+  init()
+})
 
 watch(defaultSourceName, (newValue) => {
   databaseViewAction.updateDefaultSourceName(newValue, targetId)

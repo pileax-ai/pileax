@@ -1,6 +1,6 @@
-import { computed, markRaw, nextTick, reactive, ref, shallowRef, watch } from 'vue'
-import { ColumnOrderState, useTable } from '@tanstack/vue-table'
+import { computed, markRaw, nextTick, onBeforeMount, onBeforeUnmount, reactive, ref, shallowRef } from 'vue'
 import type { ColumnDef } from '@tanstack/vue-table'
+import { ColumnOrderState, useTable } from '@tanstack/vue-table'
 
 import { ColumnMeta, features, Row } from 'src/types/database'
 import useCommon from 'core/hooks/useCommon'
@@ -8,6 +8,8 @@ import useDatabaseApi from 'src/hooks/useDatabaseApi'
 import useDatabaseProperty from 'src/hooks/useDatabaseProperty'
 import useRowNote from 'src/hooks/useRowNote'
 import { iconByType } from 'src/utils/database'
+import { CollabEvent } from 'src/types/collab'
+import useWorkspaceCollab from 'src/hooks/useWorkspaceCollab'
 
 export default function () {
   const { t } = useCommon()
@@ -17,11 +19,11 @@ export default function () {
     filter,
     sort,
     searchTerm,
-    onApiAction,
     registerViewState
   } = useDatabaseApi()
   const { getPropertyType } = useDatabaseProperty()
-  const { noteData, setNoteData } = useRowNote()
+  const { getNoteData, setNoteData } = useRowNote()
+  const { publishCollabEvent, subscribeCollabEvent } = useWorkspaceCollab()
 
   // Database
   const columnVisibility = ref<Indexable>({})
@@ -29,6 +31,7 @@ export default function () {
   const columnSizing = shallowRef<Record<string, number>>({})
 
   // Database view
+  const databaseId = ref('')
   const database = ref<Indexable>()
   const currentDataSourceId = ref('')
   const views = ref<Indexable[]>([])
@@ -41,7 +44,7 @@ export default function () {
   // --------------------------------------------------------------------------
   const data = computed(() => {
     const key = currentDataSourceId.value
-    const notes = key ? (noteData.value.get(key) ?? []) : []
+    const notes = key ? getNoteData(key) : []
     if (notes.length) return notes
     if (filter.value.length) return []
 
@@ -123,7 +126,9 @@ export default function () {
       columnVisibility.value = updater instanceof Function
         ? updater(columnVisibility.value)
         : updater
-      api.updateViewConfig('columnVisibility', columnVisibility.value)
+      api.updateViewConfig('columnVisibility', columnVisibility.value).then(res => {
+        updateDataView(res)
+      })
     },
     onColumnOrderChange: (updater) => {
       const next =
@@ -131,7 +136,9 @@ export default function () {
           ? updater(columnOrder.value)
           : updater
       columnOrder.value = [...next]
-      api.updateViewConfig('columnOrder', columnOrder.value)
+      api.updateViewConfig('columnOrder', columnOrder.value).then(res => {
+        updateDataView(res)
+      })
     },
     onColumnSizingChange: (updater) => {
       const next =
@@ -178,8 +185,22 @@ export default function () {
     })
   }
 
-  function setProperties(val: Indexable[]) {
+  function setProperties(val: Indexable[], publish = true) {
     properties.value = val
+
+    if (activeView.value?.dataSourceId && publish) {
+      publishCollabEvent(CollabEvent.DATA_SOURCE, {
+        type: 'properties',
+        source: activeView.value?.dataSourceId,
+        data: properties.value
+      } as CollabMeta)
+    }
+  }
+
+  function updateProperty(property: Indexable) {
+    api.updateProperty(property).then(res => {
+      setProperties(properties.value)
+    })
   }
 
   function updateColumnOrder(val: ColumnOrderState) {
@@ -223,7 +244,13 @@ export default function () {
     })
   }
 
-  function updateDataView(view: Indexable) {
+  /**
+   * Update data view
+   * Todo: updateRawData
+   * @param view
+   * @param publish
+   */
+  function updateDataView(view: Indexable, publish = true) {
     const idx = views.value.findIndex(v => v.id === view.id)
     if (idx >= 0) {
       views.value.splice(idx, 1, view)
@@ -231,20 +258,37 @@ export default function () {
     } else {
       views.value.push(view)
     }
+
+    if (publish) {
+      publishCollabEvent(CollabEvent.DATA_VIEW, {
+        type: 'update',
+        source: databaseId.value,
+        data: view
+      })
+    }
   }
 
-  function deleteDataView(id: string): Promise<void> {
-    return new Promise((resolve, reject) => {
-      api.deleteView(id).then(res => {
-        const idx = views.value.findIndex(v => v.id === id)
-        if (idx >= 0) {
-          views.value.splice(idx, 1)
-        }
-        resolve(res)
-      }).catch(err => {
-        reject(err)
-      })
-    })
+  async function deleteDataView(id: string, publish = true): Promise<void> {
+    const idx = views.value.findIndex(v => v.id === id)
+    if (idx >= 0) {
+      views.value.splice(idx, 1)
+    }
+
+    if (publish) {
+      try {
+        await api.deleteView(id)
+
+        publishCollabEvent(CollabEvent.DATA_VIEW, {
+          type: 'delete',
+          source: databaseId.value,
+          data: id
+        })
+      } catch (err) {
+        console.error(err)
+      }
+    }
+
+    return Promise.resolve()
   }
 
   function setActiveView(view: Indexable) {
@@ -399,9 +443,54 @@ export default function () {
   }
 
   // --------------------------------------------------------------------------
+  // Pub & Sub
+  // --------------------------------------------------------------------------
+  const cleanups: Array<() => void> = []
+
+  const register = (event: CollabEvent, cb: (meta: any) => void) => {
+    const unsub = subscribeCollabEvent(event, cb)
+    if (unsub) cleanups.push(unsub)
+  }
+
+  function initSubscriptions() {
+    disposeSubscriptions()
+
+    // Normal note
+    register(CollabEvent.DATA_VIEW, (meta: CollabMeta) => {
+      if (meta.source === databaseId.value) {
+        switch (meta.type) {
+          case 'update':
+            updateDataView(meta.data, false)
+            break
+          case 'delete':
+            deleteDataView(meta.data, false)
+            break
+        }
+      }
+    })
+
+    register(CollabEvent.DATA_SOURCE, (meta: CollabMeta) => {
+      if (meta.source === activeView.value?.dataSourceId) {
+        switch (meta.type) {
+          case 'properties':
+            setProperties(meta.data, false)
+            break
+        }
+      }
+    })
+  }
+
+  function disposeSubscriptions() {
+    cleanups.forEach((fn) => fn())
+    cleanups.length = 0
+  }
+
+
+  // --------------------------------------------------------------------------
   // Group
   // --------------------------------------------------------------------------
-  function init(role = 'database') {
+  function init(id: string, role = 'database') {
+    databaseId.value = id
     targetRole.value = role
     registerViewState(databaseViewState)
   }
@@ -455,7 +544,17 @@ export default function () {
     saveDataView,
     updateViewFilter,
     updateViewSort,
-    updateDefaultSourceName
+    updateDefaultSourceName,
+    updateProperty,
+  })
+
+
+  onBeforeMount(() => {
+    initSubscriptions()
+  })
+
+  onBeforeUnmount(() => {
+    disposeSubscriptions()
   })
 
   return {
@@ -463,6 +562,5 @@ export default function () {
     databaseAction,
     databaseViewState,
     databaseViewAction,
-    onApiAction
   }
 }

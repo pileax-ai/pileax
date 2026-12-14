@@ -395,6 +395,11 @@ watch(() => currentMenu.value, (newValue) => {
           padding-right: 4px;
         }
       }
+
+      .q-btn {
+        min-height: 30px;
+        padding: 0;
+      }
     }
 
     // TODO: :-(

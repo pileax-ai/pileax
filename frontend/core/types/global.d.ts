@@ -31,6 +31,12 @@ declare global {
     type?: string
   }
 
+  interface CollabMeta {
+    type: string,
+    source: string,
+    data: any
+  }
+
   type AppTheme = 'system' | 'light' | 'dark' | 'darkBlue'
 
   const __APP_INFO__: {

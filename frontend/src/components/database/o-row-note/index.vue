@@ -60,7 +60,8 @@
                          :note-hook="useRowNote"
                          :note-collab-hook="useRowNoteCollab"
                          class="layout-content note-properties"
-                         @property-changed="emit('propertyChanged', $event)" />
+                         @property-changed="emit('propertyChanged', $event)"
+                         @property-values="setProperties($event)" />
 
         <YiiEditor ref="yiiEditor"
                    class="layout-content"
@@ -165,6 +166,7 @@ const {
   updateIcon,
   setCover,
   setTitle,
+  setProperties,
   throttleUpdateTime,
 } = useRowNoteCollab()
 

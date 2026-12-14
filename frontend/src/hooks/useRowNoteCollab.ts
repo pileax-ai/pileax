@@ -167,7 +167,7 @@ export default function () {
 
     if (collabEnabled.value) {
       ydoc.value?.transact(() => {
-        // console.debug('setMeta', key, value)
+        // console.debug('[setMeta] properties snapshot:', key, JSON.stringify(value))
         ydoc.value?.getMap('metadata').set(key, value)
       }, `metadata-set-${key}`)
     } else {
@@ -279,12 +279,10 @@ export default function () {
   }
 
   const setTitle = (title?: any, updateMenu = true) => {
-    // console.log('setTitle', title)
     setMeta('title', title || '', updateMenu)
   }
 
   const setRole = (role?: any, updateMenu = true) => {
-    // console.log('setType', title)
     setMeta('role', role || 'note', updateMenu)
   }
 

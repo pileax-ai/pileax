@@ -41,7 +41,6 @@
     "@vuelidate/validators": "^2.0.4",
     "@vueuse/components": "^12.7.0",
     "@vueuse/core": "^12.7.0",
-    "@yiitap/extension-database": "^0.21.1",
     "@yiitap/vue": "^0.21.1",
     "@yiitap/vue-preset": "^0.21.1",
     "axios": "^1.16.1",
@@ -118,7 +117,8 @@
     "vue-tsc": "^2.0.29"
   },
   "resolutions": {
-    "prosemirror-model": "1.25.4"
+    "prosemirror-view": "1.42.9",
+    "prosemirror-model": "1.25.12"
   },
   "engines": {
     "node": "^28 || ^26 || ^24 || ^22 || ^20 || ^18",
