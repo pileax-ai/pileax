@@ -48,7 +48,7 @@
 
     <q-expansion-item class="panel"
                       header-class="panel-header text-tips"
-                      default-opened>
+                      default-opened v-if="workspace.type === 'team'">
       <template #header>
         <div class="row items-center">
           {{ $t('workspace.types.team') }}
@@ -181,6 +181,10 @@ onBeforeMount(() => {
 
   .panel {
     order: 0;
+
+    &:not(:first-child) {
+      margin-top: 2px;
+    }
 
     &.top {
       order: 0;

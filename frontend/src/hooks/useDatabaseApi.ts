@@ -31,24 +31,23 @@ export default function () {
   // --------------------------------------------------------------------------
   // Action
   // --------------------------------------------------------------------------
-  function onApiAction(action: Indexable) {
-    switch (action.value) {
-      case 'updateProperty':
-        updateProperty(action)
-        break
-    }
-  }
-
-  function updateProperty(action: Indexable) {
-    const idx = properties.value.findIndex(p => p.name === action.name)
+  function updateProperty(property: Indexable): Promise<Indexable> {
+    const idx = properties.value.findIndex(p => p.name === property.name)
     if (idx >= 0) {
-      const prop = properties.value.at(idx)
-      dataPropertyService.update({
-        id: prop!.id,
-        [action.propKey]: action.propValue
-      }).then(res => {
-        properties.value.splice(idx, 1, res)
+      return new Promise((resolve, reject) => {
+        const prop = properties.value.at(idx)
+        dataPropertyService.update({
+          id: prop!.id,
+          [property.k]: property.v
+        }).then(res => {
+          properties.value.splice(idx, 1, res)
+          resolve(res)
+        }).catch(err => {
+          reject(err)
+        })
       })
+    } else {
+      return Promise.reject(new Error('Property not found'))
     }
   }
 
@@ -171,16 +170,18 @@ export default function () {
     })
   }
 
-  function updateViewConfig(name: string, value: any) {
+  function updateViewConfig(name: string, value: any): Promise<Indexable> {
     if (activeView.value) {
       const config = activeView.value?.config ?? {}
-      dataViewService.update({
+      return dataViewService.updateDetails({
         id: databaseViewState.value.activeView.id,
         config: {
           ...config,
           [name]: value
         }
       })
+    } else {
+      return Promise.reject(new Error('Active view is not ready'))
     }
   }
   const updateViewConfigDebounce = debounce(updateViewConfig, 1000)
@@ -246,6 +247,7 @@ export default function () {
     // Source
     saveSource,
     updateDefaultSourceName,
+    updateProperty,
   })
 
 
@@ -255,7 +257,6 @@ export default function () {
     filter,
     sort,
     searchTerm,
-    onApiAction,
     registerViewState
   }
 }

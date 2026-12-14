@@ -43,7 +43,7 @@
                   v-else-if="item.type === 'multiSelect'" />
         <q-checkbox v-model="values[item.name]"
                     dense outlined
-                    @blur="onSaveValue"
+                    @update:modelValue="onSaveValue"
                     v-else-if="item.type === 'checkbox'" />
         <o-date-input :property="item"
                       :model-value="(currentNote as Indexable)[item.type]"

@@ -11,7 +11,6 @@
     </template>
     <template #label>
       <div class="row items-center">
-
       </div>
     </template>
     <template #menu>
@@ -33,7 +32,7 @@
                             anchor="bottom left" self="top left"
                             min-width="240px" outline dropdown>
                   <template #menu>
-                    ABC
+                    {{ item.label }}
                   </template>
                 </o-menu-btn>
                 <sort-value-btn :data="item" outline dropdown
@@ -52,7 +51,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeMount, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import draggable from 'vuedraggable'
 import OMenuBtn from 'core/components/menu/OMenuBtn.vue'
 import SortValueBtn from './SortValueBtn.vue'
@@ -133,11 +132,15 @@ function onShow() {
   init()
 }
 
+watch(() => props.columns, () => {
+  init()
+}, { deep: true })
+
 watch(() => props.sort, () => {
   init()
 }, { deep: true })
 
-onBeforeMount(init)
+onMounted(init)
 </script>
 
 <style lang="scss">

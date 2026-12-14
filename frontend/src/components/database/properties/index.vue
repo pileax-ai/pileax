@@ -45,7 +45,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeMount, onBeforeUnmount, ref, watch } from 'vue'
 import draggable from 'vuedraggable'
 
 import AddPropertyMenu from './AddPropertyMenu.vue'
@@ -53,6 +53,9 @@ import PropertyRow from './PropertyRow.vue'
 import { dataPropertyService, dataSourceService } from 'src/api/service/remote'
 import { calcMovedOrderKey, getNewPropertyId, getNewSortKey } from 'src/utils/database'
 import useCommon from 'core/hooks/useCommon'
+import { CollabEvent } from 'src/types/collab'
+import useWorkspaceCollab from 'src/hooks/useWorkspaceCollab'
+import { getDeviceId } from 'src/utils/auth'
 
 const props = defineProps({
   noteId: {
@@ -77,11 +80,14 @@ const emit = defineEmits(['propertyChanged', 'propertyValues'])
 
 const { currentNote } = props.noteHook()
 const { t } = useCommon()
+const { subscribeCollabEvent } = useWorkspaceCollab()
 const dataSource = ref<Indexable>({})
 const properties = ref<Indexable[]>([])
 const showProperties = ref<Indexable[]>([])
 const values = ref<Indexable>({})
 const showAll = ref(false)
+
+const unsubscriber = ref()
 
 const visibleProperties = computed(() => {
   return properties.value.filter(p => (
@@ -131,6 +137,19 @@ function onValuesChanged() {
   emit('propertyValues', values.value)
 }
 
+/**
+ * Notify database properties changed
+ */
+function onPropertiesChanged() {
+  emit('propertyChanged', properties.value)
+}
+
+function onSubscribe(meta: CollabMeta) {
+  if (meta.type === 'properties' && meta.source === props.dataSourceId) {
+    properties.value = meta.data
+  }
+}
+
 function getDataSource() {
   dataSourceService.get(props.dataSourceId).then(res => {
     dataSource.value = res
@@ -154,7 +173,7 @@ function getProperties() {
 
 function onAddProperty(val: Indexable) {
   properties.value.push(val)
-  emit('propertyChanged', properties.value)
+  onPropertiesChanged()
 }
 
 function onDuplicateProperty(val: Indexable) {
@@ -176,7 +195,7 @@ function onDeleteProperty(id: string) {
   const idx = properties.value.findIndex(p => p.id === id)
   if (idx >= 0) {
     properties.value.splice(idx, 1)
-    emit('propertyChanged', properties.value)
+    onPropertiesChanged()
   }
 }
 
@@ -184,7 +203,7 @@ function onEditProperty(val: Indexable) {
   const idx = properties.value.findIndex(p => p.id === val.id)
   if (idx >= 0) {
     properties.value.splice(idx, 1, val)
-    emit('propertyChanged', properties.value)
+    onPropertiesChanged()
   }
 }
 
@@ -227,7 +246,17 @@ watch(showAll, () => {
   updateShowProperties()
 })
 
-onMounted(init)
+onBeforeMount(() => {
+  init()
+
+  unsubscriber.value = subscribeCollabEvent(CollabEvent.DATA_SOURCE, onSubscribe)
+})
+
+onBeforeUnmount(() => {
+  if (unsubscriber.value) {
+    unsubscriber.value()
+  }
+})
 </script>
 
 <style lang="scss">

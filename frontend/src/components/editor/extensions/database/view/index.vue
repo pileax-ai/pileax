@@ -33,7 +33,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeMount, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeMount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { nodeViewProps } from '@tiptap/vue-3'
 import { OBlockPlaceholder, ONodeView } from '@yiitap/vue'
@@ -45,8 +45,6 @@ import PlaceholderMenu from './PlaceholderMenu.vue'
 
 import useDatabase from 'src/hooks/useDatabase'
 import useCommon from 'core/hooks/useCommon'
-import useWorkspaceCollab from 'src/hooks/useWorkspaceCollab'
-import { CollabEvent } from 'src/types/collab'
 
 const props = defineProps(nodeViewProps)
 
@@ -57,9 +55,7 @@ const {
   databaseAction,
   databaseViewState,
   databaseViewAction,
-  onApiAction,
 } = useDatabase()
-const { publishCollabEvent, subscribeCollabEvent } = useWorkspaceCollab()
 
 const currentRow = ref<Indexable>({})
 const menuRef = ref<InstanceType<typeof PlaceholderMenu>>()
@@ -68,8 +64,6 @@ const { targetId, targetRole } = props.extension.options
 const databaseId = computed(() => props.node.attrs.databaseId)
 const viewId = computed(() => props.node.attrs.viewId)
 const defaultSourceName = computed(() => props.node.attrs.defaultSourceName)
-const activeView = computed(() => databaseViewState.activeView)
-const activeDataSourceId = computed(() => activeView.value?.dataSourceId)
 
 const isEmpty = computed(() => {
   return !databaseId.value || !viewId.value
@@ -83,10 +77,10 @@ function init() {
       databaseViewAction.getViews(databaseId.value)
     }
 
-    databaseAction.init(targetRole)
+    databaseAction.init(databaseId.value, targetRole)
   }
 
-  console.log('init', { targetId, targetRole })
+  // console.log('init', { targetId, targetRole })
 }
 
 // ----------------------------------------------------------------------------
@@ -102,7 +96,6 @@ function onShowPopover(value: boolean) {
 
 function onSetView(value: Indexable) {
   props.updateAttributes(value)
-  init()
 }
 
 // ----------------------------------------------------------------------------
@@ -126,7 +119,6 @@ function onOpenRow(row: any) {
       setCurrentRow: (row: any) => {
         currentRow.value = row
       },
-      publishRefresh
     }
   })
 }
@@ -139,27 +131,15 @@ function onAction(action: Indexable) {
     case 'updateSort':
       databaseViewAction.updateViewSort(action.sort)
       break
-    default:
-      onApiAction(action)
+    case 'updateProperty':
+      databaseViewAction.updateProperty(action.property)
+      break
   }
 }
 
-// ----------------------------------------------------------------------------
-// Collab Event
-// ----------------------------------------------------------------------------
-function publishRefresh() {
-  // console.log('publishRefresh')
-  // publishCollabEvent(CollabEvent.DATA_SOURCE_REFRESH, {
-  //   dataSourceId: activeDataSourceId.value
-  // })
-}
-
-function refresh(meta: Indexable) {
-  console.log('refresh', meta)
-  if (meta.dataSourceId === activeDataSourceId.value) {
-    databaseAction.updateRawData()
-  }
-}
+watch(databaseId, (newValue) => {
+  init()
+})
 
 watch(defaultSourceName, (newValue) => {
   databaseViewAction.updateDefaultSourceName(newValue, targetId)
@@ -167,17 +147,7 @@ watch(defaultSourceName, (newValue) => {
 
 watch(() => route.fullPath, hideDialog)
 
-onBeforeMount(() => {
-  init()
-  // subscribeCollabEvent(CollabEvent.DATA_SOURCE_REFRESH, (meta: Indexable) => {
-  //   console.log('DATA_SOURCE_REFRESH', meta)
-  //   refresh(meta)
-  // })
-})
-
-onBeforeUnmount(() => {
-  //
-})
+onMounted(init)
 </script>
 
 <style lang="scss">

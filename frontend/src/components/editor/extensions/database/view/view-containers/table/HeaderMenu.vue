@@ -117,9 +117,11 @@ function onBeforeHide() {
 function saveLabel() {
   emit('action', {
     value: 'updateProperty',
-    name: columnId.value,
-    propKey: 'label',
-    propValue: label.value
+    property: {
+      name: columnId.value,
+      k: 'label',
+      v: label.value
+    }
   } as Indexable)
   labelUpdated.value = false
 }

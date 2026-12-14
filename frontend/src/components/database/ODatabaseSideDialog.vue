@@ -139,11 +139,9 @@ const navi = computed(() => {
 function onAction(action: Indexable) {
   switch (action.value) {
     case 'created':
-      databaseActions.value.publishRefresh()
       break
     case 'delete':
       onHide()
-      databaseActions.value.publishRefresh()
       break
     case 'right':
     case 'standard':

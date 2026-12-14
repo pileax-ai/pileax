@@ -61,7 +61,6 @@ export default function () {
   })
 
   function setCurrentNote(note: Note | null, refresh = true, publish = false, updateMenu = true) {
-    // console.log('setCurrentNote', note)
     if (!note) return
 
     // update current note
@@ -117,7 +116,6 @@ export default function () {
     if (publish) {
       publishCollabEvent(CollabEvent.ROW_NOTE_REFRESH, note)
     }
-    // console.log('refreshNote', note, publish, notes.value)
   }
 
   async function getRecentNotes(size = 1000) {
@@ -274,7 +272,6 @@ export default function () {
 
     // Save a new version every 1/10 minutes
     const  timeDelta = timeDiff(lastVersionTime.value, currentNote.value.updateTime, 'second')
-    // console.log('version time', timeDelta)
     if (lastVersionTime.value && timeDelta < 60) return
 
     // update time

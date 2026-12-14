@@ -29,7 +29,7 @@
                     class="text-readable"
                     inline-label @update:modelValue="query">
               <template v-for="(item, index) in tabs" :key="index">
-                <q-tab v-bind="item" />
+                <q-tab v-bind="item" v-if="item.show" />
               </template>
             </q-tabs>
           </div>
@@ -143,10 +143,12 @@ import useSide from 'src/hooks/useSide'
 import { timeMulti } from 'core/utils/dayjs'
 import { noteService } from 'src/api/service/remote'
 import useCommon from 'core/hooks/useCommon'
+import useWorkspace from 'src/hooks/useWorkspace'
 
 const { t } = useCommon()
 const { noteSideWidth, addNote, } = useNote()
 const { side, closeSide } = useSide()
+const { workspace } = useWorkspace()
 
 const tab = ref('recent')
 const searchRef = ref<InstanceType<typeof QInput>>()
@@ -247,11 +249,11 @@ const features = tableFeatures({
 
 const tabs = computed(() => {
   return [
-    { label: t('recent'), name: 'recent', icon: 'schedule' },
-    { label: t('favorite'), name: 'favorite', icon: 'star' },
-    { label: t('workspace.types.personal'), name: 'personal', icon: 'person' },
-    { label: t('workspace.types.team'), name: 'team', icon: 'domain' },
-    { label: t('share'), name: 'shared', icon: 'share' },
+    { label: t('recent'), name: 'recent', icon: 'schedule', show: true },
+    { label: t('favorite'), name: 'favorite', icon: 'star', show: true },
+    { label: t('workspace.types.personal'), name: 'personal', icon: 'person', show: true },
+    { label: t('workspace.types.team'), name: 'team', icon: 'domain', show: workspace.value.type === 'team' },
+    { label: t('share'), name: 'shared', icon: 'share', show: true },
   ]
 })
 
