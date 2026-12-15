@@ -32,6 +32,9 @@ PileaX is a local-first, all-in-one AI knowledge base that integrates AI chat, s
 ### Main
 ![Screenshot](https://pileax.ai/screenshots/main.gif)
 
+### Database
+![Database](https://pileax.ai/images/en/note/database.gif)
+
 ### Reader
 #### Bookshelf
 ![Screenshot](https://pileax.ai/images/en/reading/bookshelf.webp)
