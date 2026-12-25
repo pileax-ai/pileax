@@ -57,15 +57,15 @@ export default {
       ring: 'Ring',
       showNumber: 'Show number'
     },
+    relation: {
+      limit: 'Limit',
+      limitNo: 'No limit',
+      limitOne: '1 page',
+      related: 'Related to'
+    },
     select: {
       addOption: 'Add an option',
       selectOption: 'Select an option or create one'
-    },
-    relation: {
-      limit: 'Limit',
-      limitOne: '1 page',
-      limitNo: 'No limit',
-      related: 'Related to'
     },
     url: {
       showFull: 'Show full URL'
@@ -103,6 +103,10 @@ export default {
   sort: {
     alphabeticalAsc: 'Sort A → Z',
     alphabeticalDesc: 'Sort Z → A',
+    asc: 'Sort ascending',
+    desc: 'Sort descending',
+    numberAsc: 'Sort low → high',
+    numberDesc: 'Sort high → low',
     timeAsc: 'Sort old → new',
     timeDesc: 'Sort new → old'
   },

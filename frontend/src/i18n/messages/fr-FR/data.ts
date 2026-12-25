@@ -57,6 +57,12 @@ export default {
       ring: 'Anneau',
       showNumber: 'Afficher le numéro'
     },
+    relation: {
+      limit: 'Limite',
+      limitNo: 'Aucune limite',
+      limitOne: '1 page',
+      related: 'Lié à'
+    },
     select: {
       addOption: 'Ajouter une option',
       selectOption: 'Sélectionnez une option ou créez-en une.'
@@ -80,6 +86,7 @@ export default {
     multiSelect: 'Sélection multiple',
     number: 'Nombre',
     phone: 'Téléphone',
+    relation: 'Relation',
     secret: 'Secrète',
     select: 'Sélectionner',
     text: 'Texte',
@@ -96,6 +103,10 @@ export default {
   sort: {
     alphabeticalAsc: 'Trier de A à Z',
     alphabeticalDesc: 'Trier Z → A',
+    asc: 'Trier par ordre croissant',
+    desc: 'Trier par ordre décroissant',
+    numberAsc: 'Trier par ordre décroissant → décroissant',
+    numberDesc: 'Trier par ordre décroissant → décroissant',
     timeAsc: 'Trier les anciens → les nouveaux',
     timeDesc: 'Trier les nouveaux → les anciens'
   },

@@ -57,6 +57,12 @@ export default {
       ring: 'Кольцо',
       showNumber: 'Показать номер'
     },
+    relation: {
+      limit: 'Лимит',
+      limitNo: 'Без ограничений',
+      limitOne: '1 страница',
+      related: 'Связано с'
+    },
     select: {
       addOption: 'Добавить опцию',
       selectOption: 'Выберите вариант или создайте свой.'
@@ -80,6 +86,7 @@ export default {
     multiSelect: 'Множественный выбор',
     number: 'Число',
     phone: 'Телефон',
+    relation: 'Связь',
     secret: 'Секрет',
     select: 'Выбирать',
     text: 'Текст',
@@ -96,6 +103,10 @@ export default {
   sort: {
     alphabeticalAsc: 'Сортировка A → Z',
     alphabeticalDesc: 'Сортировка Z → A',
+    asc: 'Сортировка по возрастанию',
+    desc: 'Сортировать по убыванию',
+    numberAsc: 'Сортировать от низкого к высокому',
+    numberDesc: 'Сортировать сверху вниз',
     timeAsc: 'Сортировать старый → новый',
     timeDesc: 'Сортировка: новое → старое'
   },

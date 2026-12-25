@@ -57,6 +57,12 @@ export default {
       ring: '반지',
       showNumber: '숫자 표시'
     },
+    relation: {
+      limit: '한계',
+      limitNo: '제한 없음',
+      limitOne: '1페이지',
+      related: '~와 관련된'
+    },
     select: {
       addOption: '옵션을 추가하세요',
       selectOption: '옵션을 선택하거나 새 옵션을 만드세요.'
@@ -80,6 +86,7 @@ export default {
     multiSelect: '다중 선택',
     number: '숫자',
     phone: '핸드폰',
+    relation: '관계',
     secret: '비밀',
     select: '선택하다',
     text: '텍스트',
@@ -96,6 +103,10 @@ export default {
   sort: {
     alphabeticalAsc: 'A → Z로 정렬',
     alphabeticalDesc: 'Z → A 정렬',
+    asc: '오름차순 정렬',
+    desc: '내림차순 정렬',
+    numberAsc: '낮은 순서 → 높은 순서로 정렬',
+    numberDesc: '높은 순서에서 낮은 순서로 정렬',
     timeAsc: '오래된 것 → 새로운 것 정렬',
     timeDesc: '최신 정렬 → 기존 정렬'
   },

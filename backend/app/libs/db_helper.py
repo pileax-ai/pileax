@@ -365,15 +365,38 @@ class DbHelper:
         return columns_map, ambiguous_names
 
     @staticmethod
+    def _json_sort_expr(column, path: list[str], dialect: str):
+        """
+        Build an expression used to sort by a JSON path.
+
+        - PostgreSQL: use the jsonb `->` operator so values are compared with
+          type awareness (numbers numerically, strings lexicographically).
+        - MySQL / SQLite: fall back to text sorting, consistent with _json_extract.
+        """
+        if dialect == "postgresql":
+            # Use jsonb `->` to keep type information, so numeric keys sort
+            # numerically instead of lexicographically (e.g. "10" > "9").
+            expr = cast(column, JSONB)
+            for key in path:
+                expr = expr[key]
+            return expr
+
+        # Other dialects sort by text
+        return type_coerce(DbHelper._json_extract(column, path, dialect), String)
+
+    @staticmethod
     def apply_sort(
         stmt: Select,
         models: list[type[SQLModel]],
         sort: SortInput,
         *,
         strict: bool = False,
+        dialect: str = "sqlite",  # New, kept consistent with get_filters
     ) -> Select:
         """
-        Sort, like {"user.name": "asc", "tenant.created_at": "desc"}
+        Sort, like {"user.name": "asc", "tenant.created_at": "desc"}.
+        Also supports JSON path sorting, like {"properties.key": "asc"}
+        and prefixed JSON path, like {"note.properties.key": "asc"}.
         """
         pairs = DbHelper._normalize_sort(sort)
         if not pairs:
@@ -384,25 +407,50 @@ class DbHelper:
         for field, direction in pairs:
             field_snake = StringHelper.to_snake(field)
 
+            # 1. Try to match a plain column directly (including prefixed ones like "user.name")
             column = columns_map.get(field)
             if column is None:
                 column = columns_map.get(field_snake)
 
-            if column is None:
-                if field in ambiguous_names or field_snake in ambiguous_names:
-                    if strict:
-                        raise ValueError(
-                            f"Ambiguous sort field '{field}': "
-                            f"multiple models have column '{field_snake}'. "
-                            f"Use a prefixed name like '<model>.<column>'."
-                        )
-                    continue
-
-                if strict:
-                    raise ValueError(f"Unknown sort field: '{field}'")
+            if column is not None:
+                stmt = stmt.order_by(column.desc() if direction == "desc" else column.asc())
                 continue
 
-            stmt = stmt.order_by(column.desc() if direction == "desc" else column.asc())
+            # 2. Try to interpret the field as a JSON path
+            #    Supports both "properties.key" and "note.properties.key"
+            if "." in field:
+                parts = field.split(".")
+                matched = False
+
+                # Try from the longest prefix to the shortest, to find a JSONString column
+                for i in range(len(parts) - 1, 0, -1):
+                    base = ".".join(parts[:i])
+                    base_snake = StringHelper.to_snake(base)
+
+                    base_column = columns_map.get(base) or columns_map.get(base_snake)
+                    if base_column is not None and isinstance(base_column.type, JSONString):
+                        json_path = parts[i:]
+                        order_expr = DbHelper._json_sort_expr(base_column, json_path, dialect)
+                        stmt = stmt.order_by(order_expr.desc() if direction == "desc" else order_expr.asc())
+                        matched = True
+                        break
+
+                if matched:
+                    continue
+
+            # 3. Not found
+            if field in ambiguous_names or field_snake in ambiguous_names:
+                if strict:
+                    raise ValueError(
+                        f"Ambiguous sort field '{field}': "
+                        f"multiple models have column '{field_snake}'. "
+                        f"Use a prefixed name like '<model>.<column>'."
+                    )
+                continue
+
+            if strict:
+                raise ValueError(f"Unknown sort field: '{field}'")
+            continue
 
         return stmt
 

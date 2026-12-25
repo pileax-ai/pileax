@@ -57,6 +57,12 @@ export default {
       ring: 'Nhẫn',
       showNumber: 'Hiển thị số'
     },
+    relation: {
+      limit: 'Giới hạn',
+      limitNo: 'Không giới hạn',
+      limitOne: '1 trang',
+      related: 'Liên quan đến'
+    },
     select: {
       addOption: 'Thêm một tùy chọn',
       selectOption: 'Chọn một tùy chọn hoặc tạo một tùy chọn mới.'
@@ -80,6 +86,7 @@ export default {
     multiSelect: 'Chọn nhiều',
     number: 'Con số',
     phone: 'Điện thoại',
+    relation: 'Mối quan hệ',
     secret: 'Bí mật',
     select: 'Lựa chọn',
     text: 'Chữ',
@@ -96,6 +103,10 @@ export default {
   sort: {
     alphabeticalAsc: 'Sắp xếp A → Z',
     alphabeticalDesc: 'Sắp xếp Z → A',
+    asc: 'Sắp xếp tăng dần',
+    desc: 'Sắp xếp giảm dần',
+    numberAsc: 'Sắp xếp từ thấp đến cao',
+    numberDesc: 'Sắp xếp từ cao đến thấp',
     timeAsc: 'Sắp xếp theo thứ tự cũ → mới',
     timeDesc: 'Sắp xếp theo thứ tự mới nhất → cũ nhất'
   },

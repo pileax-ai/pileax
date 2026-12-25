@@ -57,6 +57,12 @@ export default {
       ring: 'Inel',
       showNumber: 'Afișați numărul'
     },
+    relation: {
+      limit: 'Limită',
+      limitNo: 'Fără limită',
+      limitOne: '1 pagină',
+      related: 'Legat de'
+    },
     select: {
       addOption: 'Adăugați o opțiune',
       selectOption: 'Selectați o opțiune sau creați una'
@@ -80,6 +86,7 @@ export default {
     multiSelect: 'Selectare multiplă',
     number: 'Număr',
     phone: 'Telefon',
+    relation: 'Raport',
     secret: 'Secret',
     select: 'Selecta',
     text: 'Text',
@@ -96,6 +103,10 @@ export default {
   sort: {
     alphabeticalAsc: 'Sortează A → Z',
     alphabeticalDesc: 'Sortează Z → A',
+    asc: 'Sortare crescătoare',
+    desc: 'Sortare descrescătoare',
+    numberAsc: 'Sortare scăzut → ridicat',
+    numberDesc: 'Sortează sus → jos',
     timeAsc: 'Sortează vechi → nou',
     timeDesc: 'Sortează nou → vechi'
   },

@@ -57,6 +57,12 @@ export default {
       ring: 'Anillo',
       showNumber: 'Mostrar número'
     },
+    relation: {
+      limit: 'Límite',
+      limitNo: 'Sin límite',
+      limitOne: '1 página',
+      related: 'Relacionado con'
+    },
     select: {
       addOption: 'Agregar una opción',
       selectOption: 'Seleccione una opción o cree una.'
@@ -80,6 +86,7 @@ export default {
     multiSelect: 'Selección múltiple',
     number: 'Número',
     phone: 'Teléfono',
+    relation: 'Relación',
     secret: 'Secreto',
     select: 'Seleccionar',
     text: 'Texto',
@@ -96,6 +103,10 @@ export default {
   sort: {
     alphabeticalAsc: 'Ordenar A → Z',
     alphabeticalDesc: 'Ordenar Z → A',
+    asc: 'Ordenar de forma ascendente',
+    desc: 'Ordenar de forma descendente',
+    numberAsc: 'Ordenar de menor a mayor',
+    numberDesc: 'Ordenar de mayor a menor',
     timeAsc: 'Ordenar de antiguo a nuevo',
     timeDesc: 'Ordenar de nuevo a antiguo'
   },

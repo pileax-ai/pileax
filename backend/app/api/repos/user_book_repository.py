@@ -61,7 +61,7 @@ class UserBookRepository(BaseRepository[UserBook]):
             count_stmt = count_stmt.where(*filters)
 
         # 3. Sort
-        stmt = DbHelper.apply_sort(stmt, [UserBook, Book], query.sort)
+        stmt = DbHelper.apply_sort(stmt, [UserBook, Book], query.sort, dialect=self.dialect)
 
         # 4. Pagination
         stmt = DbHelper.apply_pagination(stmt, query.pageIndex, query.pageSize)

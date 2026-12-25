@@ -183,7 +183,7 @@ class WorkspaceBookRepository(BaseRepository[WorkspaceBook]):
             count_stmt = count_stmt.where(*filters)
 
         # 3. Sort
-        stmt = DbHelper.apply_sort(stmt, [WorkspaceBook, Book, UserBook], query.sort)
+        stmt = DbHelper.apply_sort(stmt, [WorkspaceBook, Book, UserBook], query.sort, dialect=self.dialect)
 
         # 4. Pagination
         stmt = DbHelper.apply_pagination(stmt, query.pageIndex, query.pageSize)
@@ -295,7 +295,7 @@ class WorkspaceBookRepository(BaseRepository[WorkspaceBook]):
             stmt = stmt.where(*filters).order_by(group_subq.c.count.desc())
 
         # 4. Sort
-        stmt = DbHelper.apply_sort(stmt, [WorkspaceBook, Book, BookCollection], query.sort)
+        stmt = DbHelper.apply_sort(stmt, [WorkspaceBook, Book, BookCollection], query.sort, dialect=self.dialect)
         # print(stmt.compile(compile_kwargs={"literal_binds": True}))
 
         # 5. Execute Query

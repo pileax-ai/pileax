@@ -174,11 +174,17 @@ export default function() {
   const SortOptions = computed((): Indexable[] => {
     const textFilters = ['text', 'email', 'phone', 'url']
     const timeFilters = ['createTime', 'updateTime']
+    const numberFilters = ['number']
+    const defaultFilters = ['checkbox']
     return [
       { label: t('data.sort.alphabeticalAsc'), value: 'asc', icon: 'arrow_upward', filters: textFilters },
       { label: t('data.sort.alphabeticalDesc'), value: 'desc', icon: 'arrow_downward', filters: textFilters },
       { label: t('data.sort.timeAsc'), value: 'asc', icon: 'arrow_upward', filters: timeFilters },
       { label: t('data.sort.timeDesc'), value: 'desc', icon: 'arrow_downward', filters: timeFilters },
+      { label: t('data.sort.numberAsc'), value: 'asc', icon: 'arrow_upward', filters: numberFilters },
+      { label: t('data.sort.numberDesc'), value: 'desc', icon: 'arrow_downward', filters: numberFilters },
+      { label: t('data.sort.asc'), value: 'asc', icon: 'arrow_upward', filters: defaultFilters },
+      { label: t('data.sort.desc'), value: 'desc', icon: 'arrow_downward', filters: defaultFilters },
     ]
   })
 

@@ -57,6 +57,12 @@ export default {
       ring: 'Anel',
       showNumber: 'Mostrar número'
     },
+    relation: {
+      limit: 'Limite',
+      limitNo: 'Sem limite',
+      limitOne: '1 página',
+      related: 'Relacionado a'
+    },
     select: {
       addOption: 'Adicionar uma opção',
       selectOption: 'Selecione uma opção ou crie uma.'
@@ -80,6 +86,7 @@ export default {
     multiSelect: 'Seleção múltipla',
     number: 'Número',
     phone: 'Telefone',
+    relation: 'Relação',
     secret: 'Segredo',
     select: 'Selecione',
     text: 'Texto',
@@ -96,6 +103,10 @@ export default {
   sort: {
     alphabeticalAsc: 'Ordenar de A a Z',
     alphabeticalDesc: 'Ordenar Z → A',
+    asc: 'Ordenar em ordem crescente',
+    desc: 'Ordenar em ordem decrescente',
+    numberAsc: 'Ordenar de baixo para cima',
+    numberDesc: 'Ordenar por: maior → menor',
     timeAsc: 'Ordenar por: mais antigo → mais novo',
     timeDesc: 'Ordenar por: mais recentes → mais antigos'
   },
