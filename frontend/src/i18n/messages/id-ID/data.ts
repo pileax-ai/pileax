@@ -21,6 +21,13 @@ export default {
     tips: 'Kata sandi utama ini digunakan untuk mengenkripsi semua bidang terenkripsi dalam sumber data. Kuncinya diperoleh menggunakan PBKDF2-SHA256, dan kontennya dienkripsi dengan AES-256-GCM. Kata sandi ini hanya perlu diatur sekali untuk setiap sumber data.',
     verifyPassword: 'Verifikasi kata sandi'
   },
+  gallery: {
+    cardSize: {
+      large: 'Besar',
+      medium: 'Sedang',
+      small: 'Kecil'
+    }
+  },
   layout: {
     _: 'Tata Letak',
     gallery: 'Galeri',
@@ -57,6 +64,12 @@ export default {
       ring: 'Cincin',
       showNumber: 'Tampilkan nomor'
     },
+    relation: {
+      limit: 'Membatasi',
+      limitNo: 'Tidak ada batasan',
+      limitOne: '1 halaman',
+      related: 'Berkaitan dengan'
+    },
     select: {
       addOption: 'Tambahkan opsi',
       selectOption: 'Pilih opsi atau buat opsi baru.'
@@ -80,6 +93,7 @@ export default {
     multiSelect: 'Pilih beberapa',
     number: 'Nomor',
     phone: 'Telepon',
+    relation: 'Hubungan',
     secret: 'Rahasia',
     select: 'Memilih',
     text: 'Teks',
@@ -96,6 +110,10 @@ export default {
   sort: {
     alphabeticalAsc: 'Urutkan A → Z',
     alphabeticalDesc: 'Urutkan Z → A',
+    asc: 'Urutkan secara menaik',
+    desc: 'Urutkan menurun',
+    numberAsc: 'Urutkan dari rendah ke tinggi',
+    numberDesc: 'Urutkan dari tinggi ke rendah',
     timeAsc: 'Urutkan lama → baru',
     timeDesc: 'Urutkan baru → lama'
   },

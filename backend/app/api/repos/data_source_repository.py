@@ -45,7 +45,7 @@ class DataSourceRepository(BaseRepository[DataSource]):
             count_stmt = count_stmt.where(*filters)
 
         # 3. Sort
-        stmt = DbHelper.apply_sort(stmt, [Note, DataSource], query.sort)
+        stmt = DbHelper.apply_sort(stmt, [Note, DataSource], query.sort, dialect=self.dialect)
 
         # 4. Pagination
         stmt = DbHelper.apply_pagination(stmt, query.pageIndex, query.pageSize)

@@ -8,7 +8,7 @@ html {
 
 body {
   font-size: 14px !important;
-  font-family: "Roboto", "-apple-system", "Helvetica Neue", Helvetica, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", Segoe UI Symbol, "system-ui" !important;
+  font-family: Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,SegoeUI,Roboto,HelveticaNeue,Arial,NotoSans,sans-serif,AppleColorEmoji,SegoeUIEmoji,SegoeUISymbol,NotoColorEmoji;
   &.body--gray {
     filter: grayscale(1);
     overflow: hidden;
@@ -506,7 +506,7 @@ input:-webkit-autofill:active {
 // yiitap
 // --------------------------------------------------------------------------------
 .yiitap {
-  font-family: Helvetica, sans-serif, 'system-ui' !important;
+  font-family: Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,SegoeUI,Roboto,HelveticaNeue,Arial,NotoSans,sans-serif,AppleColorEmoji,SegoeUIEmoji,SegoeUISymbol,NotoColorEmoji !important;
 
   .o-dialog {
     background: transparent;

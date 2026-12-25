@@ -21,6 +21,13 @@ export default {
     tips: 'Dieses Masterpasswort dient zur Verschlüsselung aller verschlüsselten Felder in der Datenquelle. Der Schlüssel wird mit PBKDF2-SHA256 generiert, der Inhalt mit AES-256-GCM verschlüsselt. Es muss nur einmal pro Datenquelle festgelegt werden.',
     verifyPassword: 'Passwort bestätigen'
   },
+  gallery: {
+    cardSize: {
+      large: 'Groß',
+      medium: 'Medium',
+      small: 'Klein'
+    }
+  },
   layout: {
     _: 'Layout',
     gallery: 'Galerie',
@@ -57,6 +64,12 @@ export default {
       ring: 'Ring',
       showNumber: 'Nummer anzeigen'
     },
+    relation: {
+      limit: 'Limit',
+      limitNo: 'Keine Grenzen',
+      limitOne: '1 Seite',
+      related: 'Im Zusammenhang mit'
+    },
     select: {
       addOption: 'Option hinzufügen',
       selectOption: 'Wählen Sie eine Option aus oder erstellen Sie eine.'
@@ -80,6 +93,7 @@ export default {
     multiSelect: 'Mehrfachauswahl',
     number: 'Nummer',
     phone: 'Telefon',
+    relation: 'Beziehung',
     secret: 'Geheimnis',
     select: 'Wählen',
     text: 'Text',
@@ -96,6 +110,10 @@ export default {
   sort: {
     alphabeticalAsc: 'Sortieren A → Z',
     alphabeticalDesc: 'Sortiere Z → A',
+    asc: 'Aufsteigend sortieren',
+    desc: 'Sortieren Sie absteigend',
+    numberAsc: 'Sortieren Sie nach niedrig → hoch.',
+    numberDesc: 'Sortieren Sie nach oben → unten',
     timeAsc: 'Sortieren nach alt → neu',
     timeDesc: 'Sortieren nach neu → alt'
   },

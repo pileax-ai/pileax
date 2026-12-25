@@ -56,7 +56,19 @@ const columnMeta = computed(() => column.value.meta as any)
 const columnId = computed(() => getColumnId(column.value))
 const property = computed(() => getProperty(column.value))
 const showFilter = computed(() => property.value?.filter || columnMeta.value?.isPrimaryColumn)
-const showSort = computed(() => ['createTime', 'updateTime'].includes(property.value?.value) || columnMeta.value?.isPrimaryColumn)
+const showSort = computed(() =>
+  [
+    'createTime',
+    'updateTime',
+    'checkbox',
+    'number',
+    'text',
+    'email',
+    'phone',
+    'url',
+  ].includes(property.value?.value)
+  || columnMeta.value?.isPrimaryColumn
+)
 
 const actions = computed(() => {
   return [
@@ -141,7 +153,7 @@ function saveSort(action: Indexable) {
   emit('action', {
     value: 'updateSort',
     sort: {
-      k: columnId.value,
+      k: getFilterKey(column.value),
       v: action.value
     },
   } as Indexable)

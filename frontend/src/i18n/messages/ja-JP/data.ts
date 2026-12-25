@@ -21,6 +21,13 @@ export default {
     tips: 'このマスターパスワードは、データソース内のすべての暗号化フィールドを暗号化するために使用されます。キーはPBKDF2-SHA256を使用して生成され、コンテンツはAES-256-GCMで暗号化されます。データソースごとに一度設定するだけで済みます。',
     verifyPassword: 'パスワードを確認してください'
   },
+  gallery: {
+    cardSize: {
+      large: '大きい',
+      medium: '中くらい',
+      small: '小さい'
+    }
+  },
   layout: {
     _: 'レイアウト',
     gallery: 'ギャラリー',
@@ -57,6 +64,12 @@ export default {
       ring: '指輪',
       showNumber: '番号を表示'
     },
+    relation: {
+      limit: '制限',
+      limitNo: '制限なし',
+      limitOne: '1ページ',
+      related: '関連'
+    },
     select: {
       addOption: 'オプションを追加する',
       selectOption: 'オプションを選択するか、作成してください。'
@@ -80,6 +93,7 @@ export default {
     multiSelect: '複数選択',
     number: '番号',
     phone: '電話',
+    relation: '関係',
     secret: '秘密',
     select: '選択',
     text: '文章',
@@ -96,6 +110,10 @@ export default {
   sort: {
     alphabeticalAsc: '並べ替え（A→Z順）',
     alphabeticalDesc: 'ソート Z → A',
+    asc: '昇順で並べ替え',
+    desc: '降順で並べ替え',
+    numberAsc: '低い順から高い順に並べ替え',
+    numberDesc: '並べ替え：高い→低い',
     timeAsc: '古い順 → 新しい順',
     timeDesc: '新しい順 → 古い順'
   },

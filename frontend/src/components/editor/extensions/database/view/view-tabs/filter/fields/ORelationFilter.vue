@@ -31,7 +31,7 @@
           <template #avatar>
           </template>
           <template #main>
-            <div>
+            <div class="row items-center">
               <q-checkbox :model-value="value.includes(item.value)"
                           @click="onSelectItem(item)" />
               <o-badge v-bind="item" />
@@ -122,6 +122,9 @@ onBeforeMount(() => {
 
   .o-common-item {
     padding: 0 !important;
+  }
+  .q-checkbox__inner {
+    font-size: 32px;
   }
 }
 

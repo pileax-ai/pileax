@@ -21,6 +21,13 @@ export default {
     tips: '이 마스터 암호는 데이터 소스의 모든 암호화 필드를 암호화하는 데 사용됩니다. 암호 키는 PBKDF2-SHA256을 사용하여 생성되며, 콘텐츠는 AES-256-GCM으로 암호화됩니다. 데이터 소스당 한 번만 설정하면 됩니다.',
     verifyPassword: '비밀번호 확인'
   },
+  gallery: {
+    cardSize: {
+      large: '크기가 큰',
+      medium: '중간',
+      small: '작은'
+    }
+  },
   layout: {
     _: '공들여 나열한 것',
     gallery: '갱도',
@@ -57,6 +64,12 @@ export default {
       ring: '반지',
       showNumber: '숫자 표시'
     },
+    relation: {
+      limit: '한계',
+      limitNo: '제한 없음',
+      limitOne: '1페이지',
+      related: '~와 관련된'
+    },
     select: {
       addOption: '옵션을 추가하세요',
       selectOption: '옵션을 선택하거나 새 옵션을 만드세요.'
@@ -80,6 +93,7 @@ export default {
     multiSelect: '다중 선택',
     number: '숫자',
     phone: '핸드폰',
+    relation: '관계',
     secret: '비밀',
     select: '선택하다',
     text: '텍스트',
@@ -96,6 +110,10 @@ export default {
   sort: {
     alphabeticalAsc: 'A → Z로 정렬',
     alphabeticalDesc: 'Z → A 정렬',
+    asc: '오름차순 정렬',
+    desc: '내림차순 정렬',
+    numberAsc: '낮은 순서 → 높은 순서로 정렬',
+    numberDesc: '높은 순서에서 낮은 순서로 정렬',
     timeAsc: '오래된 것 → 새로운 것 정렬',
     timeDesc: '최신 정렬 → 기존 정렬'
   },

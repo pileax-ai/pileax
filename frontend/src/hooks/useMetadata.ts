@@ -174,11 +174,17 @@ export default function() {
   const SortOptions = computed((): Indexable[] => {
     const textFilters = ['text', 'email', 'phone', 'url']
     const timeFilters = ['createTime', 'updateTime']
+    const numberFilters = ['number']
+    const defaultFilters = ['checkbox']
     return [
       { label: t('data.sort.alphabeticalAsc'), value: 'asc', icon: 'arrow_upward', filters: textFilters },
       { label: t('data.sort.alphabeticalDesc'), value: 'desc', icon: 'arrow_downward', filters: textFilters },
       { label: t('data.sort.timeAsc'), value: 'asc', icon: 'arrow_upward', filters: timeFilters },
       { label: t('data.sort.timeDesc'), value: 'desc', icon: 'arrow_downward', filters: timeFilters },
+      { label: t('data.sort.numberAsc'), value: 'asc', icon: 'arrow_upward', filters: numberFilters },
+      { label: t('data.sort.numberDesc'), value: 'desc', icon: 'arrow_downward', filters: numberFilters },
+      { label: t('data.sort.asc'), value: 'asc', icon: 'arrow_upward', filters: defaultFilters },
+      { label: t('data.sort.desc'), value: 'desc', icon: 'arrow_downward', filters: defaultFilters },
     ]
   })
 
@@ -194,6 +200,22 @@ export default function() {
     return [
       { label: t('data.property.relation.limitNo'), value: 'limitNo' },
       { label: t('data.property.relation.limitOne'), value: 'limitOne' },
+    ]
+  })
+
+  const DatabaseLayouts = computed((): Indexable[] => {
+    return [
+      { label: t('data.layout.table'), value: 'table', icon: 'mdi-table' },
+      { label: t('data.layout.gallery'), value: 'gallery', icon: 'grid_view' },
+      { label: t('data.layout.list'), value: 'list', icon: 'view_list' },
+    ]
+  })
+
+  const CardSize = computed((): Indexable[] => {
+    return [
+      { label: t('data.gallery.cardSize.small'), value: 'small', icon: 'mdi-table' },
+      { label: t('data.gallery.cardSize.medium'), value: 'medium', icon: 'grid_view' },
+      { label: t('data.gallery.cardSize.large'), value: 'large', icon: 'view_list' },
     ]
   })
 
@@ -222,5 +244,7 @@ export default function() {
     SortOptions,
     CheckOptions,
     RelationLimits,
+    DatabaseLayouts,
+    CardSize,
   }
 }

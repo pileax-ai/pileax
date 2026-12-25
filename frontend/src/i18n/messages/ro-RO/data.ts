@@ -21,6 +21,13 @@ export default {
     tips: 'Această parolă principală este utilizată pentru a cripta toate câmpurile criptate din sursa de date. Cheia este derivată folosind PBKDF2-SHA256, iar conținutul este criptat cu AES-256-GCM. Trebuie setată o singură dată pentru fiecare sursă de date.',
     verifyPassword: 'Verificați parola'
   },
+  gallery: {
+    cardSize: {
+      large: 'Mare',
+      medium: 'Mediu',
+      small: 'Mic'
+    }
+  },
   layout: {
     _: 'Aspect',
     gallery: 'Galerie',
@@ -57,6 +64,12 @@ export default {
       ring: 'Inel',
       showNumber: 'Afișați numărul'
     },
+    relation: {
+      limit: 'Limită',
+      limitNo: 'Fără limită',
+      limitOne: '1 pagină',
+      related: 'Legat de'
+    },
     select: {
       addOption: 'Adăugați o opțiune',
       selectOption: 'Selectați o opțiune sau creați una'
@@ -80,6 +93,7 @@ export default {
     multiSelect: 'Selectare multiplă',
     number: 'Număr',
     phone: 'Telefon',
+    relation: 'Raport',
     secret: 'Secret',
     select: 'Selecta',
     text: 'Text',
@@ -96,6 +110,10 @@ export default {
   sort: {
     alphabeticalAsc: 'Sortează A → Z',
     alphabeticalDesc: 'Sortează Z → A',
+    asc: 'Sortare crescătoare',
+    desc: 'Sortare descrescătoare',
+    numberAsc: 'Sortare scăzut → ridicat',
+    numberDesc: 'Sortează sus → jos',
     timeAsc: 'Sortează vechi → nou',
     timeDesc: 'Sortează nou → vechi'
   },

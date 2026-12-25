@@ -21,6 +21,13 @@ export default {
     tips: 'Questa password principale viene utilizzata per crittografare tutti i campi crittografati nell\'origine dati. La chiave viene derivata utilizzando PBKDF2-SHA256 e il contenuto viene crittografato con AES-256-GCM. Deve essere impostata una sola volta per ciascuna origine dati.',
     verifyPassword: 'Verifica la password'
   },
+  gallery: {
+    cardSize: {
+      large: 'Grande',
+      medium: 'Mezzo',
+      small: 'Piccolo'
+    }
+  },
   layout: {
     _: 'Disposizione',
     gallery: 'Galleria',
@@ -57,6 +64,12 @@ export default {
       ring: 'Squillo',
       showNumber: 'Mostra il numero'
     },
+    relation: {
+      limit: 'Limite',
+      limitNo: 'Nessun limite',
+      limitOne: '1 pagina',
+      related: 'Correlato a'
+    },
     select: {
       addOption: 'Aggiungi un\'opzione',
       selectOption: 'Seleziona un\'opzione o creane una'
@@ -80,6 +93,7 @@ export default {
     multiSelect: 'Selezione multipla',
     number: 'Numero',
     phone: 'Telefono',
+    relation: 'Relazione',
     secret: 'Segreto',
     select: 'Selezionare',
     text: 'Testo',
@@ -96,6 +110,10 @@ export default {
   sort: {
     alphabeticalAsc: 'Ordina dalla A alla Z',
     alphabeticalDesc: 'Ordina dalla Z alla A',
+    asc: 'Ordina in ordine crescente',
+    desc: 'Ordina in ordine decrescente',
+    numberAsc: 'Ordina dal più basso al più alto',
+    numberDesc: 'Ordina dall\'alto verso il basso',
     timeAsc: 'Ordina dal più vecchio al più recente',
     timeDesc: 'Ordina per data → data'
   },

@@ -21,6 +21,13 @@ export default {
     tips: '此主密碼用於對資料來源所有加密欄位進行加密，使用 PBKDF2-SHA256 衍生金鑰，AES-256-GCM 加密內容。每個資料來源只需設定一次。',
     verifyPassword: '驗證密碼'
   },
+  gallery: {
+    cardSize: {
+      large: '大',
+      medium: '中',
+      small: '小'
+    }
+  },
   layout: {
     _: '佈局',
     gallery: '畫廊',
@@ -57,6 +64,12 @@ export default {
       ring: '圓圈',
       showNumber: '顯示數字'
     },
+    relation: {
+      limit: '限值',
+      limitNo: '無限制',
+      limitOne: '1 頁',
+      related: '關聯到'
+    },
     select: {
       addOption: '新增選項',
       selectOption: '選擇或建立一個選項'
@@ -80,6 +93,7 @@ export default {
     multiSelect: '多選',
     number: '數位',
     phone: '電話',
+    relation: '關係',
     secret: '加密',
     select: '單選',
     text: '文字',
@@ -96,6 +110,10 @@ export default {
   sort: {
     alphabeticalAsc: '按 A → Z 排序',
     alphabeticalDesc: '按 Z → A 排序',
+    asc: '升序排序',
+    desc: '降序排序',
+    numberAsc: '按 "低 → 高" 排序',
+    numberDesc: '按 "高 → 低" 排序',
     timeAsc: '按 "舊 → 新" 排序',
     timeDesc: '按 "新 → 舊" 排序'
   },

@@ -21,6 +21,13 @@ export default {
     tips: 'Ce mot de passe principal sert à chiffrer tous les champs chiffrés de la source de données. La clé est générée à l\'aide de PBKDF2-SHA256 et le contenu est chiffré avec AES-256-GCM. Il n\'est nécessaire de le définir qu\'une seule fois par source de données.',
     verifyPassword: 'Vérifier le mot de passe'
   },
+  gallery: {
+    cardSize: {
+      large: 'Grand',
+      medium: 'Moyen',
+      small: 'Petit'
+    }
+  },
   layout: {
     _: 'Mise en page',
     gallery: 'Galerie',
@@ -57,6 +64,12 @@ export default {
       ring: 'Anneau',
       showNumber: 'Afficher le numéro'
     },
+    relation: {
+      limit: 'Limite',
+      limitNo: 'Aucune limite',
+      limitOne: '1 page',
+      related: 'Lié à'
+    },
     select: {
       addOption: 'Ajouter une option',
       selectOption: 'Sélectionnez une option ou créez-en une.'
@@ -80,6 +93,7 @@ export default {
     multiSelect: 'Sélection multiple',
     number: 'Nombre',
     phone: 'Téléphone',
+    relation: 'Relation',
     secret: 'Secrète',
     select: 'Sélectionner',
     text: 'Texte',
@@ -96,6 +110,10 @@ export default {
   sort: {
     alphabeticalAsc: 'Trier de A à Z',
     alphabeticalDesc: 'Trier Z → A',
+    asc: 'Trier par ordre croissant',
+    desc: 'Trier par ordre décroissant',
+    numberAsc: 'Trier par ordre décroissant → décroissant',
+    numberDesc: 'Trier par ordre décroissant → décroissant',
     timeAsc: 'Trier les anciens → les nouveaux',
     timeDesc: 'Trier les nouveaux → les anciens'
   },

@@ -21,6 +21,13 @@ export default {
     tips: 'Mật khẩu chính này được sử dụng để mã hóa tất cả các trường đã mã hóa trong nguồn dữ liệu. Khóa được tạo bằng PBKDF2-SHA256, và nội dung được mã hóa bằng AES-256-GCM. Mật khẩu này chỉ cần được thiết lập một lần cho mỗi nguồn dữ liệu.',
     verifyPassword: 'Xác minh mật khẩu'
   },
+  gallery: {
+    cardSize: {
+      large: 'Lớn',
+      medium: 'Trung bình',
+      small: 'Bé nhỏ'
+    }
+  },
   layout: {
     _: 'Cách trình bày',
     gallery: 'Phòng trưng bày',
@@ -57,6 +64,12 @@ export default {
       ring: 'Nhẫn',
       showNumber: 'Hiển thị số'
     },
+    relation: {
+      limit: 'Giới hạn',
+      limitNo: 'Không giới hạn',
+      limitOne: '1 trang',
+      related: 'Liên quan đến'
+    },
     select: {
       addOption: 'Thêm một tùy chọn',
       selectOption: 'Chọn một tùy chọn hoặc tạo một tùy chọn mới.'
@@ -80,6 +93,7 @@ export default {
     multiSelect: 'Chọn nhiều',
     number: 'Con số',
     phone: 'Điện thoại',
+    relation: 'Mối quan hệ',
     secret: 'Bí mật',
     select: 'Lựa chọn',
     text: 'Chữ',
@@ -96,6 +110,10 @@ export default {
   sort: {
     alphabeticalAsc: 'Sắp xếp A → Z',
     alphabeticalDesc: 'Sắp xếp Z → A',
+    asc: 'Sắp xếp tăng dần',
+    desc: 'Sắp xếp giảm dần',
+    numberAsc: 'Sắp xếp từ thấp đến cao',
+    numberDesc: 'Sắp xếp từ cao đến thấp',
     timeAsc: 'Sắp xếp theo thứ tự cũ → mới',
     timeDesc: 'Sắp xếp theo thứ tự mới nhất → cũ nhất'
   },

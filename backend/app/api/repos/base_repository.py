@@ -89,7 +89,7 @@ class BaseRepository(Generic[ModelType]):
             count_stmt = count_stmt.where(*filters)
 
         # 3. Sort
-        stmt = DbHelper.apply_sort(stmt, [self.model], query.sort)
+        stmt = DbHelper.apply_sort(stmt, [self.model], query.sort, dialect=self.dialect)
 
         # 4. Pagination
         stmt = DbHelper.apply_pagination(stmt, query.pageIndex, query.pageSize)
@@ -116,7 +116,7 @@ class BaseRepository(Generic[ModelType]):
                 if hasattr(self.model, field):
                     stmt = stmt.where(getattr(self.model, field) == value)
         if sort:
-            stmt = DbHelper.apply_sort(stmt, [self.model], sort)
+            stmt = DbHelper.apply_sort(stmt, [self.model], sort, dialect=self.dialect)
 
         return self.session.exec(stmt).first()
 

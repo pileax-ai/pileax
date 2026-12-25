@@ -31,7 +31,11 @@ export default function () {
   }
 
   function getColumn(columnId: string, columns: ColumnDef<any, any, any>[]) {
-    return columns.find(c => getColumnId(c) === columnId)
+    // Get id from filterKey: such as 'properties.key'
+    const list = columnId.split('.')
+    const id = list.pop()
+
+    return columns.find(c => getColumnId(c) === id)
   }
 
   function getColumnId(col?: ColumnDef<any, any, any>): string {
