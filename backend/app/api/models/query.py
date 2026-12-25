@@ -68,16 +68,16 @@ class PaginationQuery(BaseModel):
 
 class QueryResult(BaseModel, Generic[T]):
     """
-    通用分页查询结果，支持结构不固定的列表数据。
+    Generic paginated query result supporting list items of varying structures.
 
     Attributes:
-        total (int): 总记录数。
-        list (List[Dict[str, Any]]): 当前页的数据列表，每个元素是任意结构的对象。
-        pageSize (int): 每页数量。
-        pageIndex (int): 当前页码。
+        total (int): Total number of records.
+        list (List[T]): Data list for the current page, where each item is of generic type T.
+        pageSize (int): Number of items per page.
+        pageIndex (int): Current page number.
     """
 
-    total: int = Field(..., description="总记录数")
-    list: List[T] = Field(..., description="当前页数据列表")
-    pageSize: int = Field(..., description="每页数量")
-    pageIndex: int = Field(..., description="当前页码")
+    total: int = Field(..., description="Total number of records")
+    list: List[T] = Field(..., description="Data list for the current page")
+    pageSize: int = Field(..., description="Number of items per page")
+    pageIndex: int = Field(..., description="Current page number")

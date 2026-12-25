@@ -2,8 +2,8 @@
   <section class="pi-database-views">
     <source-title v-bind="props" />
 
-    <section class="row justify-between items-center text-readable">
-      <div class="row col items-center text-tips views">
+    <section class="row items-center text-readable">
+      <div class="row col items-center no-wrap text-tips views">
         <draggable :list="tabs"
                    item-key="name"
                    tag="div"
@@ -16,7 +16,7 @@
                    fallback-on-body="true"
                    fallback-class="pi-draggable-fallback-rounded"
                    :animation="300"
-                   class="row items-center tabs"
+                   class="row items-center no-wrap tabs"
                    @end="onDragEnd">
           <template #item="{ element: item }">
             <q-chip v-bind="item"
@@ -136,6 +136,7 @@ import FilterBtn from './filter/FilterBtn.vue'
 import AddFilterBtn from './filter/AddFilterBtn.vue'
 import { calcMovedOrderKey, getNewSortKey } from 'src/utils/database'
 import useCommon from 'core/hooks/useCommon'
+import useDialog from 'core/hooks/useDialog'
 
 const props = defineProps({
   ...nodeViewProps,
@@ -145,6 +146,7 @@ const props = defineProps({
 const emit = defineEmits(['viewChanged', 'new-row'])
 
 const { t } = useCommon()
+const { dialog, sideWidth } = useDialog()
 const tabs = ref<Indexable[]>([])
 const searchRef = ref<InstanceType<typeof QInput>>()
 const searchTerm = ref('')
@@ -291,8 +293,11 @@ onMounted(init)
 <style lang="scss">
 .pi-database-views {
   .views {
+    padding-right: 28px;
+
     .tabs {
       gap: 2px;
+      overflow: hidden;
     }
 
     .q-chip {

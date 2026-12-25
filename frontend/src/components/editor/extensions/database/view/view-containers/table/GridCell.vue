@@ -40,6 +40,24 @@
                   @update:modelValue="onSelectChange" v-else />
       </template>
 
+      <!-- Relation -->
+      <template v-else-if="['relation'].includes(propertyType)">
+        <div v-if="!isEditing" class="cell-tags">
+          <o-chip v-for="v in displayValues" :key="v"
+                  v-bind="getArrayItem(options, v)"
+                  square dense />
+          <span v-if="!displayValues.length" class="placeholder"></span>
+        </div>
+        <o-relation :model-value="displayValue"
+                  class="cell-editor"
+                  :options="options"
+                  autofocus
+                  dense outlined multiple
+                  popup-on-focus
+                  @blur="exitEdit"
+                  @update:modelValue="onSelectChange" v-else />
+      </template>
+
       <!-- Time -->
       <template v-else-if="['createTime', 'updateTime'].includes(propertyType)">
         <o-date-input :property="property"
@@ -174,6 +192,7 @@ import OSelect from 'components/database/properties/fields/OSelect.vue'
 import OSecretInput from 'components/database/properties/fields/OSecretInput.vue'
 import OUrlInput from 'components/database/properties/fields/OUrlInput.vue'
 import OInput from 'components/database/properties/fields/OInput.vue'
+import ORelation from 'components/database/properties/fields/ORelation.vue'
 import useCommon from 'core/hooks/useCommon'
 
 type Props = {

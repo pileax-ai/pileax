@@ -14,7 +14,7 @@
         <div class="row items-center text-lowercase options"
              v-if="valueNotEmpty">: {{ operatorItem.label }}
           <template v-if="property">
-            <div class="row items-center options" v-if="['select', 'multiSelect'].includes(propertyType)">
+            <div class="row items-center options" v-if="['select', 'multiSelect', 'relation'].includes(propertyType)">
               <template v-for="(item, index) in item.v" :key="index">
                 <o-chip v-bind="getArrayItem(property.config?.options, item)" square dense />
               </template>
@@ -70,6 +70,11 @@
                            class="pi-database-fields"
                            @update:modelValue="onSave"
                            v-if="['select', 'multiSelect'].includes(propertyType)" />
+          <o-relation-filter v-model="value"
+                           :property="property"
+                           class="pi-database-fields"
+                           @update:modelValue="onSave"
+                           v-else-if="['relation'].includes(propertyType)" />
           <o-checkbox-filter v-model="value"
                    class="pi-database-field"
                    @update:modelValue="onSave"
@@ -116,6 +121,7 @@ import OCommonItem from 'core/components/list/OCommonItem.vue'
 import OMenuBtn from 'core/components/menu/OMenuBtn.vue'
 import OSelectFilter from './fields/OSelectFilter.vue'
 import OCheckboxFilter from './fields/OCheckboxFilter.vue'
+import ORelationFilter from './fields/ORelationFilter.vue'
 
 import useMetadata from 'src/hooks/useMetadata'
 import { getArrayItem } from 'src/app/metadata'
@@ -208,7 +214,11 @@ onBeforeMount(init)
     gap: 4px;
 
     .o-chip {
-      margin: 0
+      margin: 0;
+
+      .q-icon {
+        font-size: 1rem;
+      }
     }
   }
 }

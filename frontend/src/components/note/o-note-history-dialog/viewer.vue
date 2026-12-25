@@ -47,6 +47,7 @@ import * as Y from 'yjs'
 import { base64ToUint8Array } from 'core/utils/format'
 import { yXmlFragmentToProseMirrorRootNode } from '@tiptap/y-tiptap'
 import { ODatabaseBlock } from 'components/editor/extensions'
+import { getFonts } from 'src/utils/note'
 
 const props = defineProps({
   ydoc: {
@@ -111,16 +112,7 @@ const styles: Indexable = computed(() => {
   }
 })
 
-const font = computed(() => {
-  switch (styles.value.font) {
-    case 'serif':
-      return 'Lyon-Text, Georgia, ui-serif, SimSun, serif'
-    case 'mono':
-      return 'iawriter-mono, Nitti, Menlo, Courier, monospace'
-    default:
-      return ''
-  }
-})
+const font = computed(() => getFonts(styles.value.font))
 
 function previewVersion() {
   if (editor.value) {

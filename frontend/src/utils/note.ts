@@ -43,3 +43,14 @@ export const sanitizeContent = (node: JSONContent): JSONContent => {
 
   return newNode
 }
+
+export const getFonts = (name: string) => {
+  switch (name) {
+    case 'serif':
+      return 'Lyon-Text, Georgia, ui-serif, SimSun, serif'
+    case 'mono':
+      return 'iawriter-mono, Nitti, Menlo, Courier, monospace, system-ui'
+    default:
+      return 'system-ui'
+  }
+}

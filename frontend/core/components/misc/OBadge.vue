@@ -1,6 +1,9 @@
 <template>
   <q-badge class="o-badge" :color="bgColor" :text-color="textColor">
-    <q-icon :name="icon" class="q-mr-xs" v-if="icon" />
+    <q-icon :name="icon"
+            class="q-mr-xs"
+            :class="{ 'emoji': !isIcon(icon) }"
+            v-if="icon" />
     {{ label }}
     <slot></slot>
   </q-badge>
@@ -9,6 +12,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Dark } from 'quasar'
+import { isIcon } from 'core/utils/misc'
 const props = defineProps({
   color: {
     type: String,
@@ -40,6 +44,10 @@ const textColor = computed(() => {
 .o-badge {
   padding: 4px;
   border-radius: 2px;
-  margin: 4px
+  margin: 4px;
+
+  .q-icon.emoji {
+    transform: translateY(-2px);
+  }
 }
 </style>

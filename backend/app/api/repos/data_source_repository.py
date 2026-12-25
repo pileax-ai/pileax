@@ -30,7 +30,7 @@ class DataSourceRepository(BaseRepository[DataSource]):
     def query_details(self, query: PaginationQuery) -> QueryResult:
         # 1. Filters
         filter_mapping = {
-            DataSource: ["workspace_id", "user_id", "name"],
+            DataSource: ["id", "workspace_id", "user_id", "name"],
             Note: ["title"],
         }
         filters = DbHelper.build_filters(filter_mapping, query.condition, dialect=self.dialect)

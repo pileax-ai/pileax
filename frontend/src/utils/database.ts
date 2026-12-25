@@ -18,6 +18,7 @@ export const iconByType = (type?: string): string => {
     case 'url':           return 'link'
     case 'email':         return 'o_mail'
     case 'phone':         return 'call'
+    case 'relation':      return 'arrow_outward'
     case 'createTime':    return 'schedule'
     case 'updateTime':    return 'schedule'
     case 'secret':        return 'security'

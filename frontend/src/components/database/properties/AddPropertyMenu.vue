@@ -4,7 +4,7 @@
           min-width="300px"
           :offset="[0, 2]" @before-show="onShow">
     <section>
-      <nav>
+      <nav v-if="view === 'main'">
         <header>
           <q-input v-model="label" class="pi-database-field"
                    outlined dense autofocus>
@@ -17,6 +17,9 @@
         <property-type-view :data-source="dataSource"
                             @selected="onSelectedType" />
       </nav>
+      <data-source-view :data-source="dataSource"
+                        @selected="onSelectedRelation"
+                        v-if="view === 'relation'" />
     </section>
   </o-menu>
 </template>
@@ -29,6 +32,8 @@ import { dataPropertyService } from 'src/api/service/remote'
 import OMenu from 'core/components/menu/OMenu.vue'
 
 import PropertyTypeView from './views/PropertyTypeView.vue'
+import DataSourceView from './views/DataSourceView.vue'
+
 import { getNewPropertyId, getNewSortKey } from 'src/utils/database'
 
 const props = defineProps({
@@ -49,13 +54,35 @@ const emit = defineEmits(['add-property'])
 
 const { t } = useCommon()
 const menuRef = ref<InstanceType<typeof OMenu>>()
+const view = ref('main')
 const label = ref('')
+const propertyTypeItem = ref<Indexable>({})
 
 function onShow() {
+  view.value = 'main'
   label.value = ''
 }
 
 function onSelectedType(val: Indexable) {
+  switch (val.value) {
+    case 'relation':
+      view.value = val.value
+      propertyTypeItem.value = val
+      break
+    default:
+      addProperty(val)
+      break
+  }
+}
+
+function onSelectedRelation(source: Indexable) {
+  addProperty({...propertyTypeItem.value, label: source.name}, {
+    targetSource: source.id,
+    limit: 'limitOne'
+  })
+}
+
+function addProperty(val: Indexable, config = {}) {
   dataPropertyService.save({
     dataSourceId: props.dataSourceId,
     type: val.value,
@@ -63,6 +90,7 @@ function onSelectedType(val: Indexable) {
     label: label.value || val.label,
     sortKey: getNewSortKey(props.properties as any),
     config: {
+      ...config,
       visibility: 'show'
     }
   }).then(res => {
@@ -70,6 +98,7 @@ function onSelectedType(val: Indexable) {
     menuRef.value?.close()
   })
 }
+
 </script>
 
 <style lang="scss">
