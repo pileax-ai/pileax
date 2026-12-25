@@ -142,7 +142,7 @@ import NoteGuide from 'components/note/NoteGuide.vue'
 import NoteProperties from 'components/database/properties/index.vue'
 import { router } from 'src/router'
 import { colorById } from 'core/utils/misc'
-import { sanitizeContent } from 'src/utils/note'
+import { getFonts, sanitizeContent } from 'src/utils/note'
 import { getDeviceId } from 'src/utils/auth'
 import { fileService, dataSourceService } from 'src/api/service/remote'
 
@@ -158,7 +158,7 @@ const {
   saveNote,
   saveNoteRemote,
   setCurrentNote,
-  canEdit
+  canEdit,
 } = useNote()
 const { aiOptions, initNoteAi } = useNoteAi()
 const {
@@ -304,16 +304,7 @@ const styles: Indexable = computed(() => {
   }
 })
 
-const font = computed(() => {
-  switch (styles.value.font) {
-    case 'serif':
-      return 'Lyon-Text, Georgia, ui-serif, SimSun, serif'
-    case 'mono':
-      return 'iawriter-mono, Nitti, Menlo, Courier, monospace'
-    default:
-      return ''
-  }
-})
+const font = computed(() => getFonts(styles.value.font))
 
 function onUpload(file: File, type: string): Promise<string> {
   return new Promise((resolve, reject) => {

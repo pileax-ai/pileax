@@ -1,5 +1,9 @@
 <template>
-  <q-chip class="o-chip" :color="bgColor" :text-color="textColor">
+  <q-chip class="o-chip"
+          :class="{ 'no-icon': !icon, 'emoji': !isIcon(icon) }"
+          :icon="icon"
+          :color="bgColor"
+          :text-color="textColor">
     {{ label }}
     <slot></slot>
   </q-chip>
@@ -8,12 +12,17 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Dark } from 'quasar'
+import { isIcon } from 'core/utils/misc'
 const props = defineProps({
   color: {
     type: String,
     default: 'blue'
   },
   label: {
+    type: String,
+    default: ''
+  },
+  icon: {
     type: String,
     default: ''
   },
@@ -34,6 +43,18 @@ const textColor = computed(() => {
   }
   &:last-child {
     margin-right: 0;
+  }
+
+  &.no-icon {
+    .q-icon {
+      display: none;
+    }
+  }
+
+  &.emoji {
+    .q-icon {
+      transform: translateY(-2px);
+    }
   }
 }
 </style>

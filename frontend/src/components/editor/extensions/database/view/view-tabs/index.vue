@@ -3,8 +3,7 @@
     <source-title v-bind="props" />
 
     <section class="row items-center text-readable">
-      <div class="row items-center text-tips views"
-           :class="dialog.type === 'database-side' ? 'col-auto' : 'col'">
+      <div class="row col items-center no-wrap text-tips views">
         <draggable :list="tabs"
                    item-key="name"
                    tag="div"
@@ -17,7 +16,7 @@
                    fallback-on-body="true"
                    fallback-class="pi-draggable-fallback-rounded"
                    :animation="300"
-                   class="row items-center tabs"
+                   class="row items-center no-wrap tabs"
                    @end="onDragEnd">
           <template #item="{ element: item }">
             <q-chip v-bind="item"
@@ -298,6 +297,7 @@ onMounted(init)
 
     .tabs {
       gap: 2px;
+      overflow: hidden;
     }
 
     .q-chip {

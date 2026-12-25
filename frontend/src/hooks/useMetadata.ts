@@ -152,8 +152,8 @@ export default function() {
       { label: t('data.operator.isNot'), value: 'ne', filters: textFilters, default: false },
       { label: t('data.operator.is'), value: 'in', filters: ['select'], default: true },
       { label: t('data.operator.isNot'), value: 'notin', filters: ['select'], default: false },
-      { label: t('data.operator.is'), value: 'anyof', filters: ['multiSelect'], default: true },
-      { label: t('data.operator.isNot'), value: 'noneof', filters: ['multiSelect'], default: false },
+      { label: t('data.operator.is'), value: 'anyof', filters: ['multiSelect', 'relation'], default: true },
+      { label: t('data.operator.isNot'), value: 'noneof', filters: ['multiSelect', 'relation'], default: false },
       { label: t('data.operator.contains'), value: 'icontains', filters: textFilters, default: true },
       { label: t('data.operator.notContain'), value: 'inocontains', filters: textFilters, default: false },
       { label: t('data.operator.startsWith'), value: 'istartswith', filters: textFilters, default: false },
@@ -190,6 +190,13 @@ export default function() {
     ]
   })
 
+  const RelationLimits = computed(() => {
+    return [
+      { label: t('data.property.relation.limitNo'), value: 'limitNo' },
+      { label: t('data.property.relation.limitOne'), value: 'limitOne' },
+    ]
+  })
+
   function getRandomColor(readable = false) {
     const colors = readable ? ReadableColors.value : StandardColors.value
     const idx = Math.floor(Math.random() * colors.length)
@@ -214,5 +221,6 @@ export default function() {
     Operators,
     SortOptions,
     CheckOptions,
+    RelationLimits,
   }
 }

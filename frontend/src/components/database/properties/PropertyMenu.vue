@@ -92,6 +92,9 @@
           <template v-else-if="['url'].includes(property.type)">
             <url-options :property="property" @update="updateProperty" />
           </template>
+          <template v-else-if="['relation'].includes(property.type)">
+            <relation-options :property="property" @update="updateProperty" />
+          </template>
 
           <!-- Common Actions -->
           <template v-for="(item, index) in commonActions" :key="index">
@@ -131,6 +134,7 @@ import DatetimeOptions from './config/DatetimeOptions.vue'
 import NumberOptions from './config/NumberOptions.vue'
 import SelectOptions from './config/SelectOptions.vue'
 import UrlOptions from './config/UrlOptions.vue'
+import RelationOptions from './config/RelationOptions.vue'
 
 const props = defineProps({
   property: {

@@ -55,7 +55,7 @@ export default function () {
   }
 
   function getDefaultFilterValue(propertyType: string): any {
-    return ['select', 'multiSelect'].includes(propertyType) ? [] : null
+    return ['select', 'multiSelect', 'relation'].includes(propertyType) ? [] : null
   }
 
   function getFilterColumns(columns: ColumnDef<any, any, any>[]) {

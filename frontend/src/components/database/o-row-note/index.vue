@@ -114,9 +114,10 @@ import NoteCover from 'components/note/NoteCover.vue'
 import NoteProperties from 'components/database/properties/index.vue'
 import { router } from 'src/router'
 import { colorById } from 'core/utils/misc'
-import { sanitizeContent } from 'src/utils/note'
+import { getFonts, sanitizeContent } from 'src/utils/note'
 import { getDeviceId } from 'src/utils/auth'
 import { fileService } from 'src/api/service/remote'
+import { ODatabaseBlock } from 'components/editor/extensions'
 
 const props = defineProps({
   id: {
@@ -156,7 +157,7 @@ const {
   saveNote,
   saveNoteRemote,
   setCurrentNote,
-  canEdit
+  canEdit,
 } = useRowNote()
 const {
   noteId,
@@ -188,6 +189,10 @@ const options = computed(() => {
   const extensions = [
     OStarterKit.configure(),
     OAiBlock.configure(aiOptions.value),
+    ODatabaseBlock.configure({
+      targetId: props.id,
+      targetRole: props.role,
+    }),
     OUploadManager.configure({
       onUpload: onUpload,
     }),
@@ -283,17 +288,7 @@ const styles: Indexable = computed(() => {
     headingCollapsible: false,
   }
 })
-
-const font = computed(() => {
-  switch (styles.value.font) {
-    case 'serif':
-      return 'Lyon-Text, Georgia, ui-serif, SimSun, serif'
-    case 'mono':
-      return 'iawriter-mono, Nitti, Menlo, Courier, monospace'
-    default:
-      return ''
-  }
-})
+const font = computed(() => getFonts(styles.value.font))
 
 function onUpload(file: File, type: string): Promise<string> {
   return new Promise((resolve, reject) => {

@@ -61,6 +61,12 @@ export default {
       addOption: '添加选项',
       selectOption: '选择或创建一个选项'
     },
+    relation: {
+      limit: '限值',
+      limitOne: '1 页',
+      limitNo: '无限制',
+      related: '关联到'
+    },
     url: {
       showFull: '显示完整网址'
     },
@@ -80,6 +86,7 @@ export default {
     multiSelect: '多选',
     number: '数字',
     phone: '电话',
+    relation: '关系',
     secret: '加密',
     select: '单选',
     text: '文本',

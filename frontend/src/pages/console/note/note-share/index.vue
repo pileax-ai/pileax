@@ -88,6 +88,7 @@ import { noteShareService } from 'src/api/service/remote'
 import { NoteDefaultIcon } from 'core/constants/constant'
 import useCommon from 'core/hooks/useCommon'
 import { createEmojiFavicon } from 'core/utils/url'
+import { getFonts } from 'src/utils/note'
 
 const { t } = useCommon()
 const route = useRoute()
@@ -145,16 +146,7 @@ const styles: Indexable = computed(() => {
   }
 })
 
-const font = computed(() => {
-  switch (styles.value.font) {
-    case 'serif':
-      return 'Lyon-Text, Georgia, ui-serif, SimSun, serif'
-    case 'mono':
-      return 'iawriter-mono, Nitti, Menlo, Courier, monospace'
-    default:
-      return ''
-  }
-})
+const font = computed(() => getFonts(styles.value.font))
 
 function onScroll(info: any) {
   const event: Event | undefined = undefined

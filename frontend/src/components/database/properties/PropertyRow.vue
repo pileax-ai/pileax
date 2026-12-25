@@ -41,6 +41,13 @@
                   @update-property="emit('edit', $event)"
                   @update:modelValue="onSaveValue"
                   v-else-if="item.type === 'multiSelect'" />
+        <o-relation v-model="values[item.name]"
+                  :property="item"
+                  :options="item.config?.options ?? []"
+                  dense outlined
+                  @update-property="emit('edit', $event)"
+                  @update:modelValue="onSaveValue"
+                  v-else-if="item.type === 'relation'" />
         <q-checkbox v-model="values[item.name]"
                     dense outlined
                     @update:modelValue="onSaveValue"
@@ -104,6 +111,7 @@ import OSelect from './fields/OSelect.vue'
 import OUrlInput from './fields/OUrlInput.vue'
 import OInput from './fields/OInput.vue'
 import OSecretInput from './fields/OSecretInput.vue'
+import ORelation from './fields/ORelation.vue'
 
 const props = defineProps({
   modelValue: {

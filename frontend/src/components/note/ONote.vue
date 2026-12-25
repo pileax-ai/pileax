@@ -111,7 +111,7 @@ import OGeneralIconMenu from 'components/icon/OGeneralIconMenu.vue'
 import NoteCover from 'components/note/NoteCover.vue'
 import { router } from 'src/router'
 import { colorById } from 'core/utils/misc'
-import { sanitizeContent } from 'src/utils/note'
+import { getFonts, sanitizeContent } from 'src/utils/note'
 import { getDeviceId } from 'src/utils/auth'
 import { fileService } from 'src/api/service/remote'
 import { ODatabaseBlock } from 'components/editor/extensions'
@@ -275,16 +275,7 @@ const styles: Indexable = computed(() => {
   }
 })
 
-const font = computed(() => {
-  switch (styles.value.font) {
-    case 'serif':
-      return 'Lyon-Text, Georgia, ui-serif, SimSun, serif'
-    case 'mono':
-      return 'iawriter-mono, Nitti, Menlo, Courier, monospace'
-    default:
-      return ''
-  }
-})
+const font = computed(() => getFonts(styles.value.font))
 
 function onUpload(file: File, type: string): Promise<string> {
   return new Promise((resolve, reject) => {

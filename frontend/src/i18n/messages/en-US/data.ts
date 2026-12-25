@@ -61,6 +61,12 @@ export default {
       addOption: 'Add an option',
       selectOption: 'Select an option or create one'
     },
+    relation: {
+      limit: 'Limit',
+      limitOne: '1 page',
+      limitNo: 'No limit',
+      related: 'Related to'
+    },
     url: {
       showFull: 'Show full URL'
     },
@@ -80,6 +86,7 @@ export default {
     multiSelect: 'Multi-select',
     number: 'Number',
     phone: 'Phone',
+    relation: 'Relation',
     secret: 'Secret',
     select: 'Select',
     text: 'Text',
