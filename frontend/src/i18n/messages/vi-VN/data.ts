@@ -21,6 +21,13 @@ export default {
     tips: 'Mật khẩu chính này được sử dụng để mã hóa tất cả các trường đã mã hóa trong nguồn dữ liệu. Khóa được tạo bằng PBKDF2-SHA256, và nội dung được mã hóa bằng AES-256-GCM. Mật khẩu này chỉ cần được thiết lập một lần cho mỗi nguồn dữ liệu.',
     verifyPassword: 'Xác minh mật khẩu'
   },
+  gallery: {
+    cardSize: {
+      large: 'Lớn',
+      medium: 'Trung bình',
+      small: 'Bé nhỏ'
+    }
+  },
   layout: {
     _: 'Cách trình bày',
     gallery: 'Phòng trưng bày',

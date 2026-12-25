@@ -21,6 +21,13 @@ export default {
     tips: '此主密碼用於對資料來源所有加密欄位進行加密，使用 PBKDF2-SHA256 衍生金鑰，AES-256-GCM 加密內容。每個資料來源只需設定一次。',
     verifyPassword: '驗證密碼'
   },
+  gallery: {
+    cardSize: {
+      large: '大',
+      medium: '中',
+      small: '小'
+    }
+  },
   layout: {
     _: '佈局',
     gallery: '畫廊',

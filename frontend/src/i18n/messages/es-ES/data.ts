@@ -21,6 +21,13 @@ export default {
     tips: 'Esta contraseña maestra se utiliza para cifrar todos los campos cifrados en la fuente de datos. La clave se deriva mediante PBKDF2-SHA256 y el contenido se cifra con AES-256-GCM. Solo es necesario configurarla una vez por fuente de datos.',
     verifyPassword: 'Verificar contraseña'
   },
+  gallery: {
+    cardSize: {
+      large: 'Grande',
+      medium: 'Medio',
+      small: 'Pequeño'
+    }
+  },
   layout: {
     _: 'Disposición',
     gallery: 'Galería',

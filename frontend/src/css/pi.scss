@@ -117,7 +117,7 @@
     padding: 8px 8px;
     .q-item {
       padding: 4px 8px;
-      min-height: unset;
+      min-height: 32px;
       border-radius: 4px;
 
       &:not(:first-child) {
@@ -1060,6 +1060,7 @@
       //text-overflow: ellipsis;
       white-space: nowrap;
       border-right: 1px solid var(--p-table-border-color);
+      background: var(--q-secondary);
 
       &:has(.tree-cell) {
         padding-left: 0;
@@ -1143,7 +1144,7 @@
       .cell-tags {
         display: flex;
         align-items: center;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         gap: 4px;
         cursor: text;
 
@@ -1246,6 +1247,201 @@
       }
     }
   }
+
+  &-gallery {
+    padding: 4px 2px;
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+
+      &.large {
+        grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      }
+
+      &.medium {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      }
+    }
+
+    .gallery-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+      background: var(--q-secondary);
+      border: 1px solid var(--p-table-border-color);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+
+      &:hover {
+        border-color: transparent;
+        box-shadow:
+          0 0 0 1px rgba(15, 15, 15, 0.08),
+          0 4px 12px rgba(15, 15, 15, 0.12);
+
+        .card-open {
+          visibility: visible;
+        }
+      }
+
+      .card-cover {
+        position: relative;
+        flex-shrink: 0;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: var(--q-accent);
+
+        img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          user-select: none;
+          border-radius: 0;
+        }
+
+        .card-open {
+          position: absolute;
+          top: 8px;
+          right: 8px;
+          z-index: 2;
+          height: 24px;
+          min-width: unset;
+          padding: 0 6px;
+          border-radius: 6px;
+          background: var(--q-secondary);
+          color: var(--p-text-readable);
+          box-shadow:
+            0 0 0 1px rgba(15, 15, 15, 0.12),
+            0 3px 3px rgba(15, 15, 15, 0.2);
+          font-size: 12px;
+          text-transform: uppercase;
+          visibility: hidden;
+
+          .o-icon {
+            width: 16px;
+            height: 16px;
+          }
+
+          .label {
+            margin: 0 2px;
+          }
+        }
+      }
+
+      .card-body {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+        padding: 10px 12px 12px;
+      }
+
+      .card-title {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.4;
+
+        .o-icon {
+          flex-shrink: 0;
+          width: 1.1rem;
+          height: 1.1rem;
+          font-size: 1.1rem;
+        }
+
+        .title-text {
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+      }
+
+      .card-properties {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+      }
+
+      .card-property {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px;
+        min-width: 0;
+        min-height: 20px;
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--p-text-readable);
+
+        .o-chip {
+          max-width: 100%;
+          margin: 0;
+
+          .q-chip__content {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+        }
+
+        .property-text {
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .checkbox-icon {
+          font-size: 1rem;
+          color: var(--p-text-tertiary);
+
+          &.checked {
+            color: var(--q-primary);
+          }
+        }
+      }
+
+      &.new-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        border-style: dashed;
+        border-color: var(--p-outline);
+        background: transparent;
+        font-size: 14px;
+        color: var(--p-text-tertiary);
+
+        .q-icon {
+          font-size: 1.2rem;
+        }
+
+        &:hover {
+          background: var(--p-row-hover-color);
+          border-color: var(--p-outline);
+          box-shadow: none;
+          color: var(--p-text-readable);
+        }
+      }
+    }
+
+    &.side-shown {
+      .gallery-card.active {
+        border-color: transparent;
+        box-shadow: 0 0 0 1px var(--q-primary);
+      }
+    }
+  }
 }
 
 // Draggable
@@ -1299,7 +1495,7 @@
 
     .tiptap {
       padding-inline: var(--content-padding);
-      font-family: var(--note-font), 'system-ui', serif !important;
+      font-family: var(--note-font) !important;
       font-size: var(--note-font-size) !important;
     }
   }
@@ -1427,7 +1623,7 @@
 
       .note-title {
         gap: 12px;
-        font-family: var(--note-font), serif !important;
+        font-family: var(--note-font) !important;
         .q-field {
           &__native {
             font-size: 2.6rem;

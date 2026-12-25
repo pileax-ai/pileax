@@ -21,6 +21,13 @@ export default {
     tips: 'Essa senha mestra é usada para criptografar todos os campos criptografados na fonte de dados. A chave é derivada usando PBKDF2-SHA256 e o conteúdo é criptografado com AES-256-GCM. Ela precisa ser definida apenas uma vez por fonte de dados.',
     verifyPassword: 'Confirme a senha.'
   },
+  gallery: {
+    cardSize: {
+      large: 'Grande',
+      medium: 'Médio',
+      small: 'Pequeno'
+    }
+  },
   layout: {
     _: 'Layout',
     gallery: 'Galeria',

@@ -21,6 +21,13 @@ export default {
     tips: 'To hasło główne służy do szyfrowania wszystkich zaszyfrowanych pól w źródle danych. Klucz jest generowany za pomocą algorytmu PBKDF2-SHA256, a zawartość jest szyfrowana algorytmem AES-256-GCM. Hasło należy ustawić tylko raz dla każdego źródła danych.',
     verifyPassword: 'Zweryfikuj hasło'
   },
+  gallery: {
+    cardSize: {
+      large: 'Duży',
+      medium: 'Średni',
+      small: 'Mały'
+    }
+  },
   layout: {
     _: 'Układ',
     gallery: 'Galeria',

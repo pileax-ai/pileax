@@ -66,6 +66,7 @@ class NoteBase(BaseApiModel):
     content_markdown: str | None = None
     icon: str | None = None
     cover: str | None = None
+    content_cover: str | None = None
     styles: dict | None = None
     last_edit_by: uuid.UUID | None = None
     scope: int | None = Scope.OWNER
@@ -91,7 +92,6 @@ class NoteCreate(NoteBase):
 class NoteUpdate(NoteBase):
     id: uuid.UUID
     properties: dict | None = None
-    content_cover: str | None = None
     status: int | None = None
 
 
@@ -138,4 +138,7 @@ class NoteRow(BaseApiModel, BaseMixin):
     parent: uuid.UUID | None = None
     title: str | None = None
     icon: str | None = None
+    content_cover: str | None = None
+    cover: str | None = None
+    styles: dict | None = None
     properties: dict | None = None

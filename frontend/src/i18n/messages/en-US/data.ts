@@ -21,6 +21,13 @@ export default {
     tips: 'This master password is used to encrypt all encrypted fields in the data source. The key is derived using PBKDF2-SHA256, and content is encrypted with AES-256-GCM. It only needs to be set once per data source.',
     verifyPassword: 'Verify password'
   },
+  gallery: {
+    cardSize: {
+      large: 'Large',
+      medium: 'Medium',
+      small: 'Small'
+    }
+  },
   layout: {
     _: 'Layout',
     gallery: 'Gallery',

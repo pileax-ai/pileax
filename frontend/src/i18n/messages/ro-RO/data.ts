@@ -21,6 +21,13 @@ export default {
     tips: 'Această parolă principală este utilizată pentru a cripta toate câmpurile criptate din sursa de date. Cheia este derivată folosind PBKDF2-SHA256, iar conținutul este criptat cu AES-256-GCM. Trebuie setată o singură dată pentru fiecare sursă de date.',
     verifyPassword: 'Verificați parola'
   },
+  gallery: {
+    cardSize: {
+      large: 'Mare',
+      medium: 'Mediu',
+      small: 'Mic'
+    }
+  },
   layout: {
     _: 'Aspect',
     gallery: 'Galerie',

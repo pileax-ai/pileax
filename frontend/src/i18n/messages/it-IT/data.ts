@@ -21,6 +21,13 @@ export default {
     tips: 'Questa password principale viene utilizzata per crittografare tutti i campi crittografati nell\'origine dati. La chiave viene derivata utilizzando PBKDF2-SHA256 e il contenuto viene crittografato con AES-256-GCM. Deve essere impostata una sola volta per ciascuna origine dati.',
     verifyPassword: 'Verifica la password'
   },
+  gallery: {
+    cardSize: {
+      large: 'Grande',
+      medium: 'Mezzo',
+      small: 'Piccolo'
+    }
+  },
   layout: {
     _: 'Disposizione',
     gallery: 'Galleria',

@@ -22,18 +22,19 @@
       <view-tabs v-bind="{ ...props, ...databaseState, ...databaseViewState }"
                  @new-row="onNewRow" />
       <o-database-container>
-        <table-view v-bind="{ ...props, ...databaseState, ...databaseViewState, targetRole }"
-                    @action="onAction"
-                    @new-row="onNewRow"
-                    @open-row="onOpenRow"
-                    :class="{ 'side-shown': dialog.type === 'database-side' }" />
+        <component :is="viewContainer"
+                   v-bind="{ ...props, ...databaseState, ...databaseViewState, targetRole }"
+                   @action="onAction"
+                   @new-row="onNewRow"
+                   @open-row="onOpenRow"
+                   :class="{ 'side-shown': dialog.type === 'database-side' }" />
       </o-database-container>
     </template>
   </o-node-view>
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeMount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeMount, onMounted, ref, watch, type Component } from 'vue'
 import { useRoute } from 'vue-router'
 import { nodeViewProps } from '@tiptap/vue-3'
 import { OBlockPlaceholder, ONodeView } from '@yiitap/vue'
@@ -41,6 +42,7 @@ import { OBlockPlaceholder, ONodeView } from '@yiitap/vue'
 import ODatabaseContainer from 'components/database/ODatabaseContainer.vue'
 import ViewTabs from './view-tabs/index.vue'
 import TableView from './view-containers/table/index.vue'
+import GalleryView from './view-containers/gallery/index.vue'
 import PlaceholderMenu from './PlaceholderMenu.vue'
 
 import useDatabase from 'src/hooks/useDatabase'
@@ -67,6 +69,16 @@ const defaultSourceName = computed(() => props.node.attrs.defaultSourceName)
 
 const isEmpty = computed(() => {
   return !databaseId.value || !viewId.value
+})
+
+const VIEW_CONTAINERS: Record<string, Component> = {
+  table: TableView,
+  gallery: GalleryView,
+}
+
+const viewContainer = computed(() => {
+  const layout = databaseViewState.activeView?.layout || 'table'
+  return VIEW_CONTAINERS[layout] ?? TableView
 })
 
 function init() {

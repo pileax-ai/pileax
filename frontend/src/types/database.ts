@@ -29,6 +29,9 @@ export type Row = {
   id: string
   title: string
   icon: string
+  cover?: string
+  styles?: Indexable
+  properties?: Indexable
   createTime: string
   updateTime: string
   children?: Row[]
@@ -43,6 +46,14 @@ export interface ColumnMeta {
     | 'date'
     | 'checkbox'
     | 'actions'
+    | 'url'
+    | 'email'
+    | 'phone'
+    | 'relation'
+    | 'secret'
+    | 'status'
+    | 'createTime'
+    | 'updateTime'
   filterKey: string
   options?: Array<{ label: string; value: string; color?: string }>
   editable?: boolean

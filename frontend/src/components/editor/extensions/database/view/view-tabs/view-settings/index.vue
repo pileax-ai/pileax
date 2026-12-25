@@ -62,6 +62,7 @@ import VisibilityView from './VisibilityView.vue'
 import useCommon from 'core/hooks/useCommon'
 import { databaseProps, databaseViewProps } from 'src/types/database'
 import OMenu from 'core/components/menu/OMenu.vue'
+import useMetadata from 'src/hooks/useMetadata'
 
 const props = defineProps({
   defaultView: {
@@ -74,6 +75,7 @@ const props = defineProps({
 const emit = defineEmits(['action'])
 
 const { t } = useCommon()
+const { DatabaseLayouts, getArrayItem } = useMetadata()
 const menuRef = ref<InstanceType<typeof OMenu>>()
 const view = ref<Indexable>({})
 const currentView = ref('main')
@@ -87,6 +89,7 @@ const VIEW_MAP: Record<string, Component> = {
 } as const
 
 const viewComponent = computed(() => VIEW_MAP[currentView.value])
+const layout = computed(() => props.activeView.layout)
 
 const actions = computed(() => {
   return [
@@ -94,6 +97,7 @@ const actions = computed(() => {
       label: t('data.layout._'),
       value: 'layout',
       icon: 'mdi-table',
+      sideLabel: getArrayItem(DatabaseLayouts.value, layout.value).label
     },
     {
       label: t('data.property.visibility'),

@@ -3,22 +3,30 @@
                    :title="$t('data.layout._')"
                    @back="emit('back')">
     <div class="row items-center layouts">
-      <template v-for="(item, _index) in layouts" :key="_index">
+      <template v-for="(item, _index) in DatabaseLayouts" :key="_index">
         <q-btn v-bind="item" flat stack class="col"
                :class="{ 'text-primary selected': item.value === layout }"
                @click="onSelectLayout(item)">
         </q-btn>
       </template>
     </div>
+
+    <q-separator class="bg-accent" />
+    <component :is="viewContainer"
+               v-bind="{ ...props }" />
+
   </o-child-section>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { type Component, computed, onMounted } from 'vue'
 
 import OChildSection from 'core/page/section/OChildSection.vue'
+import GalleryOptions from './options/GalleryOptions.vue'
+
 import { databaseProps, databaseViewProps } from 'src/types/database'
 import useCommon from 'core/hooks/useCommon'
+import useMetadata from 'src/hooks/useMetadata'
 
 const props = defineProps({
   ...databaseProps,
@@ -27,15 +35,17 @@ const props = defineProps({
 const emit = defineEmits(['back', 'next'])
 
 const { t } = useCommon()
-const layout = computed(() => props.activeView.layout)
+const { DatabaseLayouts } = useMetadata()
 
-const layouts = computed((): Indexable[] => {
-  return [
-    { label: t('data.layout.table'), value: 'table', icon: 'mdi-table' },
-    { label: t('data.layout.gallery'), value: 'gallery', icon: 'grid_view' },
-    { label: t('data.layout.list'), value: 'list', icon: 'view_list' },
-  ]
+const VIEW_CONTAINERS: Record<string, Component> = {
+  gallery: GalleryOptions,
+}
+
+const viewContainer = computed(() => {
+  return VIEW_CONTAINERS[layout.value] ?? null
 })
+
+const layout = computed(() => props.activeView.layout)
 
 function onSelectLayout(item: Indexable) {
   props.viewActions.saveDataView({

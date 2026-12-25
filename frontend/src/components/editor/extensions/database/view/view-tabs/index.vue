@@ -3,7 +3,8 @@
     <source-title v-bind="props" />
 
     <section class="row items-center text-readable">
-      <div class="row col items-center no-wrap text-tips views">
+      <div class="row items-center no-wrap text-tips views"
+           :class="dialog.type === 'database-side' && targetRole === 'database' ? '' : 'col'">
         <draggable :list="tabs"
                    item-key="name"
                    tag="div"
@@ -122,7 +123,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { type Component, computed, onMounted, ref, watch } from 'vue'
 import draggable from 'vuedraggable'
 import { nodeViewProps } from '@tiptap/vue-3'
 import { databaseProps, databaseViewProps } from 'src/types/database'
@@ -155,6 +156,7 @@ const showFilter = ref(false)
 const menuRefs = ref<Record<string, InstanceType<typeof ViewMenu> | null>>({})
 const viewSettingMenuRef = ref<InstanceType<typeof ViewSettingsMenu>>()
 
+const { targetRole } = props.extension.options
 const databaseId = computed(() => props.node.attrs.databaseId)
 
 const viewId = computed({
@@ -207,12 +209,24 @@ function setNewActiveView() {
   }
 }
 
+const LAYOUT_ICONS: Record<string, string> = {
+  table: 'mdi-table',
+  gallery: 'grid_view',
+  list: 'view_list',
+}
+
+const LAYOUT_LABELS: Record<string, string> = {
+  table: 'data.layout.table',
+  gallery: 'data.layout.gallery',
+  list: 'data.layout.list',
+}
+
 function updateTabs() {
   tabs.value = props.views.map(item => {
     return {
-      label: item.name || t('data.layout.table'),
+      label: item.name || t(LAYOUT_LABELS[item.layout] ?? 'data.layout.table'),
       name: item.id,
-      icon: item.icon || 'mdi-table',
+      icon: item.icon || LAYOUT_ICONS[item.layout] || 'mdi-table',
       id: item.id,
       sortKey: item.sortKey,
       source: item.source,

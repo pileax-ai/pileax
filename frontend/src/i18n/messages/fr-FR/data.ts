@@ -21,6 +21,13 @@ export default {
     tips: 'Ce mot de passe principal sert à chiffrer tous les champs chiffrés de la source de données. La clé est générée à l\'aide de PBKDF2-SHA256 et le contenu est chiffré avec AES-256-GCM. Il n\'est nécessaire de le définir qu\'une seule fois par source de données.',
     verifyPassword: 'Vérifier le mot de passe'
   },
+  gallery: {
+    cardSize: {
+      large: 'Grand',
+      medium: 'Moyen',
+      small: 'Petit'
+    }
+  },
   layout: {
     _: 'Mise en page',
     gallery: 'Galerie',

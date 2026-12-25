@@ -21,6 +21,13 @@ export default {
     tips: 'Dieses Masterpasswort dient zur Verschlüsselung aller verschlüsselten Felder in der Datenquelle. Der Schlüssel wird mit PBKDF2-SHA256 generiert, der Inhalt mit AES-256-GCM verschlüsselt. Es muss nur einmal pro Datenquelle festgelegt werden.',
     verifyPassword: 'Passwort bestätigen'
   },
+  gallery: {
+    cardSize: {
+      large: 'Groß',
+      medium: 'Medium',
+      small: 'Klein'
+    }
+  },
   layout: {
     _: 'Layout',
     gallery: 'Galerie',

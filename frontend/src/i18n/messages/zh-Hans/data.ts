@@ -21,6 +21,13 @@ export default {
     tips: '该主密码用于对数据源所有加密字段进行加密，使用 PBKDF2-SHA256 派生密钥，AES-256-GCM 加密内容。每个数据源只需设置一次。',
     verifyPassword: '验证密码'
   },
+  gallery: {
+    cardSize: {
+      large: '大',
+      medium: '中',
+      small: '小'
+    }
+  },
   layout: {
     _: '布局',
     gallery: '画廊',

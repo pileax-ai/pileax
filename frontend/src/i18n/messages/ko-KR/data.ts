@@ -21,6 +21,13 @@ export default {
     tips: '이 마스터 암호는 데이터 소스의 모든 암호화 필드를 암호화하는 데 사용됩니다. 암호 키는 PBKDF2-SHA256을 사용하여 생성되며, 콘텐츠는 AES-256-GCM으로 암호화됩니다. 데이터 소스당 한 번만 설정하면 됩니다.',
     verifyPassword: '비밀번호 확인'
   },
+  gallery: {
+    cardSize: {
+      large: '크기가 큰',
+      medium: '중간',
+      small: '작은'
+    }
+  },
   layout: {
     _: '공들여 나열한 것',
     gallery: '갱도',

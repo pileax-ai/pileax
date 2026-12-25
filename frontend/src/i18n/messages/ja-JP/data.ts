@@ -21,6 +21,13 @@ export default {
     tips: 'このマスターパスワードは、データソース内のすべての暗号化フィールドを暗号化するために使用されます。キーはPBKDF2-SHA256を使用して生成され、コンテンツはAES-256-GCMで暗号化されます。データソースごとに一度設定するだけで済みます。',
     verifyPassword: 'パスワードを確認してください'
   },
+  gallery: {
+    cardSize: {
+      large: '大きい',
+      medium: '中くらい',
+      small: '小さい'
+    }
+  },
   layout: {
     _: 'レイアウト',
     gallery: 'ギャラリー',

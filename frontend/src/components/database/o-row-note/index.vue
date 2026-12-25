@@ -355,9 +355,20 @@ function updateNote() {
     saveNote({
       id: noteId.value,
       content: noteJson,
-      contentMarkdown: markdown.value?.serialize(noteJson)
+      contentMarkdown: markdown.value?.serialize(noteJson),
+      contentCover: getContentCover()
     }, true)
   }
+}
+
+function getContentCover() {
+  let cover = currentNote.value.cover
+  const firstImage = editor.value!.$node('image')
+  if (firstImage) {
+    cover = firstImage.node.attrs.src
+  }
+
+  return cover
 }
 
 async function getAndLoadNote() {

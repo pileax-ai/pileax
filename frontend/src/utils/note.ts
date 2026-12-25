@@ -47,10 +47,10 @@ export const sanitizeContent = (node: JSONContent): JSONContent => {
 export const getFonts = (name: string) => {
   switch (name) {
     case 'serif':
-      return 'Lyon-Text, Georgia, ui-serif, SimSun, serif'
+      return 'Lyon-Text, Georgia, "Songti SC", ui-serif, SimSun, "Noto Serif SC", serif'
     case 'mono':
-      return 'iawriter-mono, Nitti, Menlo, Courier, monospace, system-ui'
+      return 'iawriter-mono, Nitti, Menlo, Courier, monospace'
     default:
-      return 'system-ui'
+      return 'Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,SegoeUI,Roboto,HelveticaNeue,Arial,NotoSans,sans-serif,AppleColorEmoji,SegoeUIEmoji,SegoeUISymbol,NotoColorEmoji'
   }
 }

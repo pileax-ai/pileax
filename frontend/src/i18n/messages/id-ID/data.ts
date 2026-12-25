@@ -21,6 +21,13 @@ export default {
     tips: 'Kata sandi utama ini digunakan untuk mengenkripsi semua bidang terenkripsi dalam sumber data. Kuncinya diperoleh menggunakan PBKDF2-SHA256, dan kontennya dienkripsi dengan AES-256-GCM. Kata sandi ini hanya perlu diatur sekali untuk setiap sumber data.',
     verifyPassword: 'Verifikasi kata sandi'
   },
+  gallery: {
+    cardSize: {
+      large: 'Besar',
+      medium: 'Sedang',
+      small: 'Kecil'
+    }
+  },
   layout: {
     _: 'Tata Letak',
     gallery: 'Galeri',

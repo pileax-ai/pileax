@@ -136,9 +136,9 @@ function deleteView() {
 }
 
 function duplicateView() {
-  const { databaseId, dataSourceId, name, icon, type, filter, sort, config, sortKey } = props.view.data
+  const { databaseId, dataSourceId, name, icon, layout, filter, sort, config, sortKey } = props.view.data
   props.viewActions.saveDataView({
-    databaseId, dataSourceId, name, icon, type, filter, sort, config, sortKey
+    databaseId, dataSourceId, name, icon, layout, filter, sort, config, sortKey
   }).then(res => {
     emit('duplicate', res.id)
     menuRef.value?.close()

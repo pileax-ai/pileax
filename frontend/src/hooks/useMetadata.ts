@@ -203,6 +203,22 @@ export default function() {
     ]
   })
 
+  const DatabaseLayouts = computed((): Indexable[] => {
+    return [
+      { label: t('data.layout.table'), value: 'table', icon: 'mdi-table' },
+      { label: t('data.layout.gallery'), value: 'gallery', icon: 'grid_view' },
+      { label: t('data.layout.list'), value: 'list', icon: 'view_list' },
+    ]
+  })
+
+  const CardSize = computed((): Indexable[] => {
+    return [
+      { label: t('data.gallery.cardSize.small'), value: 'small', icon: 'mdi-table' },
+      { label: t('data.gallery.cardSize.medium'), value: 'medium', icon: 'grid_view' },
+      { label: t('data.gallery.cardSize.large'), value: 'large', icon: 'view_list' },
+    ]
+  })
+
   function getRandomColor(readable = false) {
     const colors = readable ? ReadableColors.value : StandardColors.value
     const idx = Math.floor(Math.random() * colors.length)
@@ -228,5 +244,7 @@ export default function() {
     SortOptions,
     CheckOptions,
     RelationLimits,
+    DatabaseLayouts,
+    CardSize,
   }
 }
