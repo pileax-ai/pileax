@@ -67,6 +67,7 @@
                   :target-id="databaseStates.activeView.source.targetId"
                   :target-scope="`${databaseStates.activeView.source.pageScope}`"
                   :data-source-id="databaseStates.activeView.dataSourceId"
+                  :template-id="templateId"
                   role="data_row"
                   @created="onAction({value: 'created'})"
                   @property-changed="databaseActions.setProperties" />
@@ -107,12 +108,14 @@ const views = computed(() => {
 
 function initRow() {
   currentRow.value = data.value
+  templateId.value = data.value.templateId || ''
 }
 
 // ----------------------------------------------------------------------------
 // Database
 // ----------------------------------------------------------------------------
 const currentRow = ref<Indexable>({})
+const templateId = ref('')
 const databaseStates = computed(() => dialog.value.states)
 const databaseActions = computed(() => dialog.value.actions)
 const data = computed(() => dialog.value.data)
@@ -169,7 +172,6 @@ function naviPrevious() {
   const currentIndex = currentRow.value.index
   if (currentIndex > 0 && rows.value[currentIndex - 1]) {
     currentRow.value = rows.value[currentIndex - 1]
-    databaseActions.value.setCurrentRow(currentRow.value)
   }
 }
 
@@ -179,7 +181,6 @@ function naviNext() {
     && currentIndex < rows.value.length - 1
     && rows.value[currentIndex + 1]) {
     currentRow.value = rows.value[currentIndex + 1]
-    databaseActions.value.setCurrentRow(currentRow.value)
   }
 }
 </script>

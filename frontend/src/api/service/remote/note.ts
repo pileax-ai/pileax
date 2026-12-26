@@ -27,6 +27,14 @@ export class NoteService extends BaseService {
     return POST({ name: this.apiName, path: '/query/row', body })
   }
 
+  queryTemplate(body: Indexable): Promise<any> {
+    return POST({ name: this.apiName, path: '/query/template', body })
+  }
+
+  createFromTemplate(body: Indexable): Promise<any> {
+    return POST({ name: this.apiName, path: '/template', body })
+  }
+
 }
 
 export const noteService = new NoteService()

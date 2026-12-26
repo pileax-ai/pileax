@@ -105,7 +105,6 @@ function onAction (action: Indexable) {
 
 function onBlur() {
   editable.value = false
-  console.log('input', name.value)
   chatConversationService.save({
     id: props.item.id,
     name: name.value

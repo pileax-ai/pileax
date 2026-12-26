@@ -241,7 +241,6 @@ const rules = {
 const v$ = useVuelidate(rules, form)
 
 function load () {
-  console.log('load')
   actions.initForm(apiName)
 
   id.value = props.bookId

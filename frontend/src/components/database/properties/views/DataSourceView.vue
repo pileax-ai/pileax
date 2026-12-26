@@ -8,7 +8,6 @@
                      size="1rem"
                      icon-class="source"
                      clickable
-                     dense
                      @click="emit('selected', item.original)" />
     </template>
   </section>

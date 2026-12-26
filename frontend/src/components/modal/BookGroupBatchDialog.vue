@@ -197,7 +197,6 @@ function onConfirm() {
   const collection = results.value[selected.value]!
   if (collection) {
     if (collection.id === groupId.value) {
-      console.log('unchanged')
       onOk()
     } else {
       const body = {
@@ -219,7 +218,6 @@ function initData() {
     results.value = res
 
     const idx = results.value.findIndex((e: Indexable) => e.id === groupId.value)
-    console.log('init', idx, groupId.value, res)
     if (idx > 0) {
       selected.value = idx
     }

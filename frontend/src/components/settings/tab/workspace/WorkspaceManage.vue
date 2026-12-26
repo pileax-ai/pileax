@@ -218,7 +218,6 @@ const onEditWorkspace = (item: Indexable) => {
 }
 
 const onClose = (item: Indexable) => {
-  console.log('item', item)
   if (workspace.value.id === item.id) {
     setWorkspace(item)
   }

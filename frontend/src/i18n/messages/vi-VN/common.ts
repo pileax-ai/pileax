@@ -200,6 +200,7 @@ export default {
   search: 'Tìm kiếm',
   searchResults: 'Kết quả tìm kiếm',
   select: 'Lựa chọn',
+  setDefault: 'Đặt làm mặc định',
   settings: 'Cài đặt',
   share: 'Chia sẻ',
   shareQrcode: 'Quét mã QR hoặc sao chép liên kết để chia sẻ.',

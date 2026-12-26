@@ -2,6 +2,7 @@ export default {
   database: {
     _: '資料庫',
     add: '新增資料庫',
+    emptyPage: '空白',
     new: '新資料庫',
     newPage: '新頁面'
   },
@@ -130,6 +131,7 @@ export default {
     template: {
       _: '範本',
       empty: '空白模板',
+      new: '新模板',
       templateFor: '用於 {source} 的模板'
     }
   },

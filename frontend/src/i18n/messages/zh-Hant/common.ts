@@ -200,6 +200,7 @@ export default {
   search: '搜尋',
   searchResults: '搜尋結果',
   select: '選擇',
+  setDefault: '設為預設',
   settings: '設定',
   share: '分享',
   shareQrcode: '掃一掃二維碼或複製連結分享',

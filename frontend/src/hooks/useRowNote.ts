@@ -100,14 +100,16 @@ export default function () {
     const dataSourceId = note.dataSourceId
     if (!dataSourceId) return
 
-    const notes = noteStore.value.getNoteData(dataSourceId)
-    const idx = notes.findIndex((n) => n.id === note.id)
-    if (idx >= 0) {
-      notes.splice(idx, 1, note)
-    } else {
-      notes.push(note)
+    if (note.role === 'data_row') {
+      const notes = noteStore.value.getNoteData(dataSourceId)
+      const idx = notes.findIndex((n) => n.id === note.id)
+      if (idx >= 0) {
+        notes.splice(idx, 1, note)
+      } else {
+        notes.push(note)
+      }
+      setNoteData(dataSourceId, notes)
     }
-    setNoteData(dataSourceId, notes)
 
     if (note.id === currentNote.value.id) {
       setCurrentNote(note, false, false, updateMenu)
@@ -156,6 +158,17 @@ export default function () {
   function saveNoteRemote(data: Indexable, updateMenu = true): Promise<Indexable> {
     return new Promise((resolve, reject) => {
       noteService.save(data).then(res => {
+        refreshNote(res, true, updateMenu)
+        resolve(res)
+      }).catch(err => {
+        reject(err)
+      })
+    })
+  }
+
+  function createFromTemplate(data: Indexable, updateMenu = true): Promise<Indexable> {
+    return new Promise((resolve, reject) => {
+      noteService.createFromTemplate(data).then(res => {
         refreshNote(res, true, updateMenu)
         resolve(res)
       }).catch(err => {
@@ -433,6 +446,7 @@ export default function () {
     addNote,
     openNote,
     beforeDeleteNote,
+    createFromTemplate,
     saveNote,
     saveNoteRemote,
     saveNoteMarkdown,

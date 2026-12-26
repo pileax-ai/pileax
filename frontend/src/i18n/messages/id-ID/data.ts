@@ -2,6 +2,7 @@ export default {
   database: {
     _: 'Basis data',
     add: 'Tambahkan basis data',
+    emptyPage: 'Kosong',
     new: 'Basis data baru',
     newPage: 'Lembaran baru'
   },
@@ -130,6 +131,7 @@ export default {
     template: {
       _: 'Templat',
       empty: 'Templat kosong',
+      new: 'Templat baru',
       templateFor: 'Templat untuk {source}'
     },
     templateFor: 'Templat untuk {source}'

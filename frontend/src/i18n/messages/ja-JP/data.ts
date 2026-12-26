@@ -2,6 +2,7 @@ export default {
   database: {
     _: 'データベース',
     add: 'データベースを追加する',
+    emptyPage: '空の',
     new: '新しいデータベース',
     newPage: '新しいページ'
   },
@@ -130,6 +131,7 @@ export default {
     template: {
       _: 'テンプレート',
       empty: '空のテンプレート',
+      new: '新しいテンプレート',
       templateFor: '{source} のテンプレート'
     },
     templateFor: '{source} のテンプレート'

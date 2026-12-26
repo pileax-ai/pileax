@@ -54,6 +54,11 @@ async def query_row(query: PaginationQuery, controller: NoteController = Depends
     return controller.query_row(query)
 
 
+@router.api_post("/query/template", response_model=QueryResult[NoteRow])
+async def query_template(query: PaginationQuery, controller: NoteController = Depends()) -> Any:
+    return controller.query_template(query)
+
+
 @router.api_get("/all", response_model=list[NoteSimple])
 async def find_all(request: Request, controller: NoteController = Depends()) -> Any:
     condition: dict[str, Any] = {key: value for key, value in request.query_params.items() if value != ""}
@@ -68,3 +73,8 @@ async def duplicated(id: uuid.UUID, controller: NoteController = Depends()) -> A
 @router.api_post("/favorite", response_model=NotePublic)
 async def favorite(item_in: NoteFavorite, controller: NoteController = Depends()) -> Any:
     return controller.favorite(item_in)
+
+
+@router.api_post("/template", response_model=NotePublic)
+async def create_from_template(item_in: NoteCreate, controller: NoteController = Depends()) -> Any:
+    return controller.create_from_template(item_in)

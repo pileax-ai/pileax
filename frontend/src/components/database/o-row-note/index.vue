@@ -71,6 +71,11 @@
                    @create="onCreate"
                    v-if="!collab.collabEnabled || collab.collabReady" />
 
+        <row-note-guide class="layout-content"
+                        :editor="editor"
+                        @template="onCreateFromTemplate($event, currentNote.title)"
+                        v-if="editor?.isEmpty && role === 'data_row'" />
+
         <aside class="layout-right">
           <div class="sticky-top">
             <o-doc-toc ref="tocRef"
@@ -99,8 +104,12 @@ import {
   type SideMenuAddType,
 } from '@yiitap/vue'
 import 'katex/dist/katex.min.css'
+import ONotePage from 'components/page/ONotePage.vue'
+import OGeneralIconMenu from 'components/icon/OGeneralIconMenu.vue'
+import NoteCover from 'components/note/NoteCover.vue'
+import NoteProperties from 'components/database/properties/index.vue'
+import RowNoteGuide from 'components/database/o-row-note/RowNoteGuide.vue'
 
-import useCommon from 'core/hooks/useCommon'
 import useSetting from 'core/hooks/useSetting'
 import useApi from 'src/hooks/useApi'
 import useNoteAi from 'src/hooks/useNoteAi'
@@ -108,10 +117,6 @@ import useRowNote from 'src/hooks/useRowNote'
 import useRowNoteCollab from 'src/hooks/useRowNoteCollab'
 import useAccount from 'src/hooks/useAccount'
 import type { Note } from 'src/types/note'
-import ONotePage from 'components/page/ONotePage.vue'
-import OGeneralIconMenu from 'components/icon/OGeneralIconMenu.vue'
-import NoteCover from 'components/note/NoteCover.vue'
-import NoteProperties from 'components/database/properties/index.vue'
 import { router } from 'src/router'
 import { colorById } from 'core/utils/misc'
 import { getFonts, sanitizeContent } from 'src/utils/note'
@@ -128,6 +133,10 @@ const props = defineProps({
     type: String,
     default: 'data_row'
   },
+  templateId: {
+    type: String,
+    default: ''
+  },
   targetId: {
     type: String,
     required: true
@@ -139,13 +148,12 @@ const props = defineProps({
   dataSourceId: {
     type: String,
     required: true
-  }
+  },
 })
 
 const emit = defineEmits(['created', 'propertyChanged'])
 
 const route = useRoute()
-const { showDialog } = useCommon()
 const { darkMode, locale } = useSetting()
 const { account } = useAccount()
 const { getFileUrl } = useApi()
@@ -154,6 +162,7 @@ const {
   noteStore,
   currentNote,
   noteService,
+  createFromTemplate,
   saveNote,
   saveNoteRemote,
   setCurrentNote,
@@ -385,27 +394,52 @@ async function getAndLoadNote() {
 }
 
 async function createNote() {
-  const docNode = { type: 'doc', content: [] } as Indexable
-  let emitUpdate = false
-  let title = ''
-  if (source.value === 'chat') {
-    loading.value = false
-    emitUpdate = true
-    title = noteStore.value.chatToNote.message
-    loadingChatNote(docNode)
+  if (props.templateId) {
+    onCreateFromTemplate(props.templateId)
+  } else {
+    const docNode = { type: 'doc', content: [] } as Indexable
+    let emitUpdate = false
+    let title = ''
+    if (source.value === 'chat') {
+      loading.value = false
+      emitUpdate = true
+      title = noteStore.value.chatToNote.message
+      loadingChatNote(docNode)
+    }
+    saveNoteRemote({
+      id: noteId.value,
+      parent: parent.value || '',
+      scope: scope.value || '1',
+      title: title,
+      content: docNode,
+      type: 'inline',
+      role: props.role,
+      dataSourceId: props.dataSourceId,
+    }).then(note => {
+      loadNote(note as Note, docNode, 'none', emitUpdate)
+
+      titleRef.value?.focus()
+      emit('created', note)
+    }).finally(() => {
+      loading.value = false
+    })
   }
-  saveNoteRemote({
+}
+
+function onCreateFromTemplate(templateId: string, title = '') {
+  createFromTemplate({
     id: noteId.value,
     parent: parent.value || '',
     scope: scope.value || '1',
     title: title,
-    content: docNode,
     type: 'inline',
     role: props.role,
     dataSourceId: props.dataSourceId,
+    styles: {
+      templateId
+    }
   }).then(note => {
-    const focusPosition = title === '' ? 'none' : 'end'
-    loadNote(note as Note, docNode, focusPosition, emitUpdate)
+    loadNote(note as Note, note.content, 'none', false)
 
     titleRef.value?.focus()
     emit('created', note)
@@ -417,7 +451,7 @@ async function createNote() {
 function loadingNote(note: Note) {
   parent.value = note.parent
   const docNode = note.content
-  let focusPosition = 'start'
+  let focusPosition = 'none'
   let emitUpdate = false
   if (source.value ===  'chat') {
     if (docNode.type === 'doc') {

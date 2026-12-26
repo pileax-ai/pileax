@@ -1060,7 +1060,7 @@
       //text-overflow: ellipsis;
       white-space: nowrap;
       border-right: 1px solid var(--p-table-border-color);
-      background: var(--q-secondary);
+      overflow: hidden;
 
       &:has(.tree-cell) {
         padding-left: 0;
@@ -1421,6 +1421,7 @@
         background: transparent;
         font-size: 14px;
         color: var(--p-text-tertiary);
+        min-height: 80px;
 
         .q-icon {
           font-size: 1.2rem;
@@ -1487,8 +1488,13 @@
 .pi-note {
   --content-padding: 54px;
 
+  &.role-note {
+    .yiitap {
+      min-height: calc(100vh - 360px);
+    }
+  }
+
   .yiitap {
-    min-height: calc(100vh - 360px);
     .editor-content {
       padding: 8px 0;
     }
@@ -1646,7 +1652,7 @@
       }
     }
 
-    .note-properties {
+    .note-properties, .row-note-guide {
       padding-inline: calc(var(--content-padding) - 8px);
     }
 

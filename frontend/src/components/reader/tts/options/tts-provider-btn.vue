@@ -105,7 +105,6 @@ const onSelect = (item: Indexable) => {
 }
 
 const onSelectLLM = (item: Indexable) => {
-  console.log('llm', item)
   onSelect({ label: 'LLM', value: 'llm' })
   setTTSModel({
     modelProvider: item.provider,

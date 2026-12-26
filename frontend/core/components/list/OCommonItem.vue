@@ -150,7 +150,7 @@ const props = defineProps({
 
  .q-item__section--side {
    font-size: 0.8rem;
-   padding-right: 0px;
+   padding-right: 0;
  }
 
   &.padding {
@@ -161,7 +161,7 @@ const props = defineProps({
     background: var(--q-accent);
   }
 
-  &.round {
+  &.round, &.rounded {
     border-radius: 4px;
   }
 

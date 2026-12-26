@@ -170,7 +170,6 @@ async function onSubmit() {
 
 function checkInit() {
   authService.getInit().then(res => {
-    console.log('res', res)
     isSuper.value = !res.init
   })
 }

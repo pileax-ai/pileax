@@ -2,6 +2,7 @@ export default {
   database: {
     _: 'Base de datos',
     add: 'Agregar una base de datos',
+    emptyPage: 'Vacío',
     new: 'Nueva base de datos',
     newPage: 'Nueva página'
   },
@@ -130,6 +131,7 @@ export default {
     template: {
       _: 'Plantilla',
       empty: 'Plantilla vacía',
+      new: 'Nueva plantilla',
       templateFor: 'Plantilla para {source}'
     },
     templateFor: 'Plantilla para {source}'

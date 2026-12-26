@@ -2,6 +2,7 @@ export default {
   database: {
     _: 'Cơ sở dữ liệu',
     add: 'Thêm cơ sở dữ liệu',
+    emptyPage: 'Trống',
     new: 'Cơ sở dữ liệu mới',
     newPage: 'Trang mới'
   },
@@ -130,6 +131,7 @@ export default {
     template: {
       _: 'Bản mẫu',
       empty: 'Mẫu trống',
+      new: 'Mẫu mới',
       templateFor: 'Mẫu cho {source}'
     },
     templateFor: 'Mẫu cho {source}'

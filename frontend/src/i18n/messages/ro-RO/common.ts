@@ -200,6 +200,7 @@ export default {
   search: 'Căutare',
   searchResults: 'Rezultate căutare',
   select: 'Selecta',
+  setDefault: 'Setare ca implicită',
   settings: 'Setări',
   share: 'Distribuie',
   shareQrcode: 'Scanați codul QR sau copiați linkul pentru a-l distribui.',

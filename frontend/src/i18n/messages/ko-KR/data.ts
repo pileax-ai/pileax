@@ -2,6 +2,7 @@ export default {
   database: {
     _: '데이터 베이스',
     add: '데이터베이스를 추가하세요',
+    emptyPage: '비어 있는',
     new: '새로운 데이터베이스',
     newPage: '새 페이지'
   },
@@ -130,6 +131,7 @@ export default {
     template: {
       _: '주형',
       empty: '빈 템플릿',
+      new: '새 템플릿',
       templateFor: '{source}용 템플릿'
     },
     templateFor: '{source}용 템플릿'

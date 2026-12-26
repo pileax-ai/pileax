@@ -200,6 +200,7 @@ export default {
   search: 'Suchen',
   searchResults: 'Suchergebnisse',
   select: 'Wählen',
+  setDefault: 'Als Standard festlegen',
   settings: 'Einstellungen',
   share: 'Aktie',
   shareQrcode: 'Scannen Sie den QR-Code oder kopieren Sie den Link, um ihn zu teilen.',

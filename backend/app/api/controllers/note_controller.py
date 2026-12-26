@@ -43,6 +43,39 @@ class NoteController(BaseController[Note, NoteCreate, NoteUpdate]):
         self.user_note_service.favorite(obj.id, self.user.id, item_in.favorite)
         return self.get(item_in.id)
 
+    def create_from_template(self, item_in: NoteCreate) -> Any:
+        """
+        Create note from template
+        """
+        styles = item_in.styles
+        if styles is None or styles.get("templateId") is None:
+            return self.save(item_in)
+
+        template_id = styles.get("templateId")
+        note = super().get(uuid.UUID(template_id), raise_exception=False)
+        if note is None:
+            return self.save(item_in)
+
+        return super().save(
+            NoteCreate(
+                id=item_in.id,
+                parent=item_in.parent,
+                scope=item_in.scope,
+                role=item_in.role,
+                type=item_in.type,
+                data_source_id=item_in.data_source_id,
+                styles=(note.styles or {}) | styles,
+                title=item_in.title or f"{note.title}(1)",
+                content=note.content,
+                content_markdown=note.content_markdown,
+                content_cover=note.content_cover,
+                doc=note.doc,
+                icon=note.icon,
+                cover=note.cover,
+                properties=note.properties,
+            )
+        )
+
     def duplicate(self, id: uuid.UUID) -> Note:
         note = super().get(id)
         return super().save(
@@ -51,11 +84,16 @@ class NoteController(BaseController[Note, NoteCreate, NoteUpdate]):
                 title=f"{note.title}(1)",
                 content=note.content,
                 content_markdown=note.content_markdown,
+                content_cover=note.content_cover,
                 icon=note.icon,
                 cover=note.cover,
                 styles=note.styles,
                 doc=note.doc,
                 scope=note.scope,
+                role=note.role,
+                type=note.type,
+                data_source_id=note.data_source_id,
+                properties=note.properties,
             )
         )
 
@@ -90,6 +128,15 @@ class NoteController(BaseController[Note, NoteCreate, NoteUpdate]):
         2. Note shared by team
         """
         query.condition["role"] = NoteRole.DATA_ROW.value
+        return super().query(query)
+
+    def query_template(self, query: PaginationQuery) -> QueryResult[Note]:
+        """
+        Query row notes in current workspace
+        1. Note created by myself
+        2. Note shared by team
+        """
+        query.condition["role"] = NoteRole.TEMPLATE_ROW.value
         return super().query(query)
 
     def find_all_by_workspace(self, condition: Optional[dict[str, object]] = None) -> list:

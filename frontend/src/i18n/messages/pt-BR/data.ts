@@ -2,6 +2,7 @@ export default {
   database: {
     _: 'Banco de dados',
     add: 'Adicionar um banco de dados',
+    emptyPage: 'Vazio',
     new: 'Novo banco de dados',
     newPage: 'Nova página'
   },
@@ -130,6 +131,7 @@ export default {
     template: {
       _: 'Modelo',
       empty: 'Modelo vazio',
+      new: 'Novo modelo',
       templateFor: 'Modelo para {source}'
     },
     templateFor: 'Modelo para {source}'

@@ -92,7 +92,7 @@
         <note-guide class="layout-content"
                     :editor="editor"
                     @role="setRole($event)"
-                    v-if="editor && !currentNote.contentMarkdown" />
+                    v-if="editor?.isEmpty" />
 
         <aside class="layout-right">
           <div class="sticky-top">

@@ -200,6 +200,7 @@ export default {
   search: '搜索',
   searchResults: '搜索结果',
   select: '选择',
+  setDefault: '设为默认',
   settings: '设置',
   share: '分享',
   shareQrcode: '扫一扫二维码或复制链接分享',
