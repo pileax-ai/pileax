@@ -96,7 +96,6 @@ const side = reactive<Indexable>({
 })
 
 const onUpdateName = () => {
-  console.log('name', name.value)
   setAccount({ ...account.value, name: name.value })
   userService.save({ id: account.value.id, name: name.value })
 }

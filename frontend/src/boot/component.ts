@@ -9,6 +9,7 @@ import OField from 'core/components/form/field/OField.vue'
 import OIcon from 'core/components/icon/OIcon.vue'
 import OLink from 'core/components/misc/OLink.vue'
 import OMenu from 'core/components/menu/OMenu.vue'
+import OPopup from 'core/components/menu/OPopup.vue'
 import ONoData from 'core/components/misc/ONoData.vue'
 import ORefreshBtn from 'core/components/button/ORefreshBtn.vue'
 import OQueryPage from 'core/page/template/OQueryPage.vue'
@@ -29,6 +30,7 @@ const globalComponents :Indexable = {
   'o-icon': OIcon,
   'o-link': OLink,
   'o-menu': OMenu,
+  'o-popup': OPopup,
   'o-no-data': ONoData,
   'o-query-page': OQueryPage,
   'o-refresh-btn': ORefreshBtn,

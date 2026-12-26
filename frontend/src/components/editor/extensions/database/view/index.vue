@@ -20,7 +20,9 @@
     </o-block-placeholder>
     <template v-else>
       <view-tabs v-bind="{ ...props, ...databaseState, ...databaseViewState }"
-                 @new-row="onNewRow" />
+                 @new-row="onNewRow"
+                 @new-template="onNewTemplate"
+                 @open-template="onOpenTemplate" />
       <o-database-container>
         <component :is="viewContainer"
                    v-bind="{ ...props, ...databaseState, ...databaseViewState, targetRole }"
@@ -59,7 +61,6 @@ const {
   databaseViewAction,
 } = useDatabase()
 
-const currentRow = ref<Indexable>({})
 const menuRef = ref<InstanceType<typeof PlaceholderMenu>>()
 
 const { targetId, targetRole } = props.extension.options
@@ -113,12 +114,11 @@ function onSetView(value: Indexable) {
 // ----------------------------------------------------------------------------
 // Not Empty
 // ----------------------------------------------------------------------------
-function onNewRow() {
-  onOpenRow({})
+function onNewRow(row = {}) {
+  onOpenRow(row)
 }
-function onOpenRow(row: any) {
-  currentRow.value = row
 
+function onOpenRow(row: any) {
   showDialog({
     type: 'database-side',
     data: row,
@@ -128,9 +128,24 @@ function onOpenRow(row: any) {
     },
     actions: {
       ...databaseAction,
-      setCurrentRow: (row: any) => {
-        currentRow.value = row
-      },
+    }
+  })
+}
+
+function onNewTemplate() {
+  onOpenTemplate({})
+}
+
+function onOpenTemplate(row: Indexable) {
+  showDialog({
+    type: 'database-template',
+    data: row,
+    states: {
+      ...databaseState,
+      ...databaseViewState
+    },
+    actions: {
+      ...databaseAction,
     }
   })
 }

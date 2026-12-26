@@ -200,6 +200,7 @@ export default {
   search: 'Поиск',
   searchResults: 'Результаты поиска',
   select: 'Выбирать',
+  setDefault: 'Установлено по умолчанию',
   settings: 'Настройки',
   share: 'Делиться',
   shareQrcode: 'Отсканируйте QR-код или скопируйте ссылку, чтобы поделиться ею.',

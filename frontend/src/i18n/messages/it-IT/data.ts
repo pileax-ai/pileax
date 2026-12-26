@@ -2,6 +2,7 @@ export default {
   database: {
     _: 'Schermata',
     add: 'Aggiungi un database',
+    emptyPage: 'Vuoto',
     new: 'Nuovo database',
     newPage: 'Nuova pagina'
   },
@@ -130,6 +131,7 @@ export default {
     template: {
       _: 'Modello',
       empty: 'Modello vuoto',
+      new: 'Nuovo modello',
       templateFor: 'Modello per {source}'
     },
     templateFor: 'Modello per {source}'

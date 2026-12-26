@@ -200,6 +200,7 @@ export default {
   search: 'Search',
   searchResults: 'Search Results',
   select: 'Select',
+  setDefault: 'Set as default',
   settings: 'Settings',
   share: 'Share',
   shareQrcode: 'Scan the QR code or copy the link to share.',

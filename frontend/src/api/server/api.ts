@@ -57,7 +57,6 @@ export const orderedUrls = () => {
     },
     {}
   )
-  console.log('ordered', ordered)
   return ordered
 }
 

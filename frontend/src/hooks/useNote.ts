@@ -257,7 +257,6 @@ export default function () {
 
 
   function beforeDeletePermanently(note: Indexable, { callback = () => {} } = {}) {
-    console.log('aa', note)
     confirm(t('deleteConfirm'),
       {
         icon: note.icon,

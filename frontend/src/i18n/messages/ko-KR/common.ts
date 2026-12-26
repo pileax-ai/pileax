@@ -200,6 +200,7 @@ export default {
   search: '찾다',
   searchResults: '검색 결과',
   select: '선택하다',
+  setDefault: '기본값으로 설정',
   settings: '설정',
   share: '공유하다',
   shareQrcode: 'QR 코드를 스캔하거나 링크를 복사하여 공유하세요.',

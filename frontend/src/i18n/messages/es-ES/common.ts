@@ -200,6 +200,7 @@ export default {
   search: 'Buscar',
   searchResults: 'Resultados de la búsqueda',
   select: 'Seleccionar',
+  setDefault: 'Establecer como predeterminado',
   settings: 'Ajustes',
   share: 'Compartir',
   shareQrcode: 'Escanea el código QR o copia el enlace para compartir.',

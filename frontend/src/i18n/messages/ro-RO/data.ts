@@ -2,6 +2,7 @@ export default {
   database: {
     _: 'Bază de date',
     add: 'Adăugați o bază de date',
+    emptyPage: 'Gol',
     new: 'Bază de date nouă',
     newPage: 'Pagină nouă'
   },
@@ -130,6 +131,7 @@ export default {
     template: {
       _: 'Șablon',
       empty: 'Șablon gol',
+      new: 'Șablon nou',
       templateFor: 'Șablon pentru {source}'
     },
     templateFor: 'Șablon pentru {source}'

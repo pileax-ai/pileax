@@ -73,7 +73,6 @@ function onColor(color: Indexable) {
 }
 
 function saveLabel() {
-  console.log('label', label.value)
   emit('changed', {
     ...props.item,
     label: label.value

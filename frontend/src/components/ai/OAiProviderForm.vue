@@ -57,7 +57,6 @@ const config = ref<Indexable[]>([])
 
 function initConfig() {
   config.value = props.provider.config || []
-  console.log('config', config.value)
   getConfig()
 }
 

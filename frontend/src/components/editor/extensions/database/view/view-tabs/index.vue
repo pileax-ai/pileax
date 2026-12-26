@@ -75,37 +75,15 @@
           <o-tooltip transition>{{ $t('settings') }}</o-tooltip>
           <view-settings-menu ref="viewSettingMenuRef" v-bind="props" />
         </q-btn>
-        <q-btn-dropdown :label="$t('new')"
-                        class="bg-primary text-white"
-                        content-class="pi-menu"
-                        color="white"
-                        split hover flat
-                        :menu-offset="[0, 4]"
-                        aria-haspopup="menu"
-                        @click="emit('new-row')">
-          <q-list role="menu" style="min-width: 320px;">
-            <q-item-label class="text-tips q-py-sm">
-              {{ $t('data.source.template.templateFor', { source: activeView.source.name }) }}
-            </q-item-label>
 
-            <o-common-item icon="mdi-file-outline"
-                           :label="$t('data.database.newPage')"
-                           clickable closable
-                           @click="emit('new-row')" />
-            <o-common-item icon="mdi-file-outline"
-                           :label="$t('data.source.template.empty')"
-                           clickable closable
-                           @click="emit('new-row')" />
-
-            <template v-if="false">
-              <q-separator class="bg-accent" />
-
-              <o-common-item icon="add" label="New template" clickable closable />
-            </template>
-          </q-list>
-        </q-btn-dropdown>
+        <template-menu v-bind="props"
+                       @new-row="emit('new-row', $event)"
+                       @new-template="emit('new-template')"
+                       @open-template="emit('open-template', $event)" />
       </div>
     </section>
+
+    <!-- Filters and Sorts -->
     <section class="row items-center filters" v-if="showFilter && table">
       <template v-if="sort.length">
         <sort-btn v-bind="props" flat rounded dense />
@@ -132,9 +110,11 @@ import { QInput } from 'quasar'
 import ViewSettingsMenu from './view-settings/index.vue'
 import SourceTitle from './SourceTitle.vue'
 import ViewMenu from './ViewMenu.vue'
+import TemplateMenu from './TemplateMenu.vue'
 import SortBtn from './sort/SortBtn.vue'
 import FilterBtn from './filter/FilterBtn.vue'
 import AddFilterBtn from './filter/AddFilterBtn.vue'
+
 import { calcMovedOrderKey, getNewSortKey } from 'src/utils/database'
 import useCommon from 'core/hooks/useCommon'
 import useDialog from 'core/hooks/useDialog'
@@ -144,7 +124,7 @@ const props = defineProps({
   ...databaseProps,
   ...databaseViewProps
 })
-const emit = defineEmits(['viewChanged', 'new-row'])
+const emit = defineEmits(['viewChanged', 'new-row', 'new-template', 'open-template'])
 
 const { t } = useCommon()
 const { dialog, sideWidth } = useDialog()

@@ -200,6 +200,7 @@ export default {
   search: 'Mencari',
   searchResults: 'Hasil Pencarian',
   select: 'Memilih',
+  setDefault: 'Tetapkan sebagai default',
   settings: 'Pengaturan',
   share: 'Membagikan',
   shareQrcode: 'Pindai kode QR atau salin tautan untuk dibagikan.',

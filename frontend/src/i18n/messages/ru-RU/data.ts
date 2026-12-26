@@ -2,6 +2,7 @@ export default {
   database: {
     _: 'База данных',
     add: 'Добавить базу данных',
+    emptyPage: 'Пустой',
     new: 'Новая база данных',
     newPage: 'Новая страница'
   },
@@ -130,6 +131,7 @@ export default {
     template: {
       _: 'Шаблон',
       empty: 'Пустой шаблон',
+      new: 'Новый шаблон',
       templateFor: 'Шаблон для {source}'
     },
     templateFor: 'Шаблон для {source}'

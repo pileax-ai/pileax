@@ -30,6 +30,7 @@ class NoteRole(StrEnum):
     NOTE = "note"
     DATABASE = "database"
     DATA_ROW = "data_row"
+    TEMPLATE_ROW = "template_row"
 
 
 class NoteType(StrEnum):

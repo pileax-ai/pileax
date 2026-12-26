@@ -106,7 +106,6 @@ const onSelectLocation = () => {
   ipcService.showDialog({
     properties: ['openDirectory']
   }).then(async (result: any) => {
-    console.log('openDirectory', result)
     location.value = result.filePaths[0]
     loading.value = false
   }).catch((err: any) => {
@@ -132,7 +131,6 @@ const onOk = async () => {
     location: location.value,
     type: type.value
   }
-  console.log('options', options)
   migrating.value = true
   ipcService.migrateLibrary(options).then((res: Indexable) => {
     console.log('migrateLibrary', res)

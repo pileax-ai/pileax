@@ -2,6 +2,7 @@ export default {
   database: {
     _: 'Baza danych',
     add: 'Dodaj bazę danych',
+    emptyPage: 'Pusty',
     new: 'Nowa baza danych',
     newPage: 'Nowa strona'
   },
@@ -130,6 +131,7 @@ export default {
     template: {
       _: 'Szablon',
       empty: 'Pusty szablon',
+      new: 'Nowy szablon',
       templateFor: 'Szablon dla {source}'
     },
     templateFor: 'Szablon dla {source}'

@@ -32,8 +32,17 @@ class DataViewBase(BaseApiModel):
     data_source_id: uuid.UUID | None = None
     filter: dict | None = None
     sort: dict | None = None
-    config: dict | None = None
     sort_key: float | None = None
+
+    """
+    config:
+      columnSizing: dict
+      columnOrder: list
+      columnVisibility: dict
+      cardSize: str
+      templateId: uuid.UUID
+    """
+    config: dict | None = None
 
 
 class DataViewCreate(DataViewBase):
